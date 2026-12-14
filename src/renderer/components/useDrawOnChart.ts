@@ -1,6 +1,6 @@
-import { getInstanceByDom } from 'echarts/core';
 import { useEffect, useRef, type RefObject } from 'react';
 import { strokeEstimates, type DrawPoint } from './drawEstimate';
+import { loadedECharts } from './echartsLoader';
 
 interface DrawOptions {
   /** Drawing is on only while the actual values are still hidden. */
@@ -32,7 +32,7 @@ export const useDrawOnChart = (canvas: RefObject<HTMLDivElement | null>, options
     let furthest = -1;
     let drawing = false;
     const pointOf = (event: PointerEvent): DrawPoint | null => {
-      const chart = getInstanceByDom(element);
+      const chart = loadedECharts()?.getInstanceByDom(element);
       if (!chart) return null;
       const box = element.getBoundingClientRect();
       const pixel = [event.clientX - box.left, event.clientY - box.top];

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ComponentType } from '../types';
 import {
@@ -25,7 +25,7 @@ afterAll(() => {
 });
 
 describe('new charts draw with the real ECharts setup', () => {
-  it('mounts each chart without throwing', () => {
+  it('mounts each chart without throwing', async () => {
     render(
       <>
         <BulletChartPart
@@ -129,7 +129,9 @@ describe('new charts draw with the real ECharts setup', () => {
       </>,
     );
     for (const id of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
-      expect(screen.getByTestId(`${id}-canvas`).querySelector('svg')).not.toBeNull();
+      await waitFor(() =>
+        expect(screen.getByTestId(`${id}-canvas`).querySelector('svg')).not.toBeNull(),
+      );
     }
   });
 });

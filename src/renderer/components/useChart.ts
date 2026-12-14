@@ -1,52 +1,10 @@
-import {
-  BarChart,
-  CustomChart,
-  GaugeChart,
-  HeatmapChart,
-  LineChart,
-  PieChart,
-  RadarChart,
-  SankeyChart,
-  ScatterChart,
-  SunburstChart,
-  TreemapChart,
-} from 'echarts/charts';
-import {
-  GridComponent,
-  LegendComponent,
-  MarkLineComponent,
-  RadarComponent,
-  TooltipComponent,
-  VisualMapComponent,
-} from 'echarts/components';
-import { init, use, type EChartsCoreOption, type EChartsType } from 'echarts/core';
-import { SVGRenderer } from 'echarts/renderers';
+import type { EChartsCoreOption, EChartsType } from 'echarts/core';
 import { useEffect, useRef } from 'react';
 import { withFocus, type ChartEvent, type LinkedBinding } from './linkedHighlight';
 import type { MorphBinding } from './packedBubbleMorph';
+import { loadECharts } from './echartsLoader';
 import { whenVisible } from './whenVisible';
 import { toEChartsTheme, useChartTheme, type ChartTheme } from '../../theme';
-
-use([
-  BarChart,
-  CustomChart,
-  GaugeChart,
-  HeatmapChart,
-  LineChart,
-  PieChart,
-  RadarChart,
-  SankeyChart,
-  ScatterChart,
-  SunburstChart,
-  TreemapChart,
-  GridComponent,
-  LegendComponent,
-  MarkLineComponent,
-  RadarComponent,
-  TooltipComponent,
-  VisualMapComponent,
-  SVGRenderer,
-]);
 
 /**
  * Draws a catalogue chart into the returned ref's element with ECharts (SVG renderer). `part` is
@@ -77,50 +35,63 @@ export const useChart = <Part>(
   useEffect(() => {
     const element = host.current;
     if (!element || theme === null) return undefined;
-    const chart: EChartsType = init(element, toEChartsTheme(theme), { renderer: 'svg' });
-    let frame: number | null = null;
-    // The chart is drawn the first time it is on screen, so its entrance (bars growing, a donut
-    // sweeping round) is seen and not spent below the fold.
-    const draw = () => {
-      instance.current = chart;
-      const option = buildOption(part, theme);
-      const start = morph?.from(theme);
-      chart.setOption(
-        binding.current ? withFocus(option, binding.current.focus) : (start ?? option),
-      );
-      // The layout is recorded once the chart has settled on it, never in the cleanup: a remount that
-      // cleans up before the frame fires must not make the next chart think it starts from here.
-      frame = start
-        ? window.requestAnimationFrame(() => {
-            chart.setOption(option);
-            morph?.remember();
-          })
-        : null;
-      if (!start) morph?.remember();
-      applyHighlight(chart, binding.current);
-    };
-    const stopWaiting = whenVisible(element, draw);
-    if (onClick) chart.on('click', (event) => onClick(String(event.name)));
-    if (isLinked) {
-      const entityOf = (event: ChartEvent) => binding.current?.entityOf(event);
-      chart.on('mouseover', (event: ChartEvent) => {
-        const entity = entityOf(event);
-        if (entity !== undefined) binding.current?.hover(entity);
-      });
-      chart.on('mouseout', () => binding.current?.hover(null));
-      chart.on('click', (event: ChartEvent) => {
-        const entity = entityOf(event);
-        if (entity !== undefined) binding.current?.toggle(entity);
-      });
-    }
-    const observer = new ResizeObserver(() => chart.resize());
-    observer.observe(element);
+    let cancelled = false;
+    let teardown: (() => void) | undefined;
+    // ECharts loads on first use; a cleanup that runs before it arrives simply never mounts the chart.
+    loadECharts()
+      .then(({ init }) => {
+        if (cancelled) return;
+        const chart: EChartsType = init(element, toEChartsTheme(theme), { renderer: 'svg' });
+        let frame: number | null = null;
+        // The chart is drawn the first time it is on screen, so its entrance (bars growing, a donut
+        // sweeping round) is seen and not spent below the fold.
+        const draw = () => {
+          instance.current = chart;
+          const option = buildOption(part, theme);
+          const start = morph?.from(theme);
+          chart.setOption(
+            binding.current ? withFocus(option, binding.current.focus) : (start ?? option),
+          );
+          // The layout is recorded once the chart has settled on it, never in the cleanup: a remount that
+          // cleans up before the frame fires must not make the next chart think it starts from here.
+          frame = start
+            ? window.requestAnimationFrame(() => {
+                chart.setOption(option);
+                morph?.remember();
+              })
+            : null;
+          if (!start) morph?.remember();
+          applyHighlight(chart, binding.current);
+        };
+        const stopWaiting = whenVisible(element, draw);
+        if (onClick) chart.on('click', (event) => onClick(String(event.name)));
+        if (isLinked) {
+          const entityOf = (event: ChartEvent) => binding.current?.entityOf(event);
+          chart.on('mouseover', (event: ChartEvent) => {
+            const entity = entityOf(event);
+            if (entity !== undefined) binding.current?.hover(entity);
+          });
+          chart.on('mouseout', () => binding.current?.hover(null));
+          chart.on('click', (event: ChartEvent) => {
+            const entity = entityOf(event);
+            if (entity !== undefined) binding.current?.toggle(entity);
+          });
+        }
+        const observer = new ResizeObserver(() => chart.resize());
+        observer.observe(element);
+        teardown = () => {
+          stopWaiting();
+          if (frame !== null) window.cancelAnimationFrame(frame);
+          observer.disconnect();
+          chart.dispose();
+          instance.current = null;
+        };
+      })
+      // A failed load leaves the canvas empty; every part also prints its data as text beside the canvas.
+      .catch(() => undefined);
     return () => {
-      stopWaiting();
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      observer.disconnect();
-      chart.dispose();
-      instance.current = null;
+      cancelled = true;
+      teardown?.();
     };
   }, [part, buildOption, onClick, isLinked, morph, theme]);
   const active = linked?.active ?? null;

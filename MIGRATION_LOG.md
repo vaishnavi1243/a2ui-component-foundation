@@ -187,3 +187,22 @@ Decision by the project owner: skip reconnecting ARKA for now. ARKA keeps its ow
 comparison depend on Phase 6 and wait with it; the foundation's own validation (typecheck, lint, tests, build, packed
 consumer) is complete as of Phase 5. To resume: confirm a TASK ID and branch (ADR-0010), then ARKA selects
 `data-theme="arka"` and imports from the package.
+
+## 2026-12-14 ECharts loads on demand
+
+`useChart` now loads ECharts through `echartsLoader` (dynamic import of core, charts, components and the SVG renderer,
+registered once; a failed load can be retried) and mounts the chart when it arrives; cleanup before arrival mounts
+nothing. `useDrawOnChart` reads the loaded module instead of importing it. A chart therefore draws one tick later on
+first use; the parts already print their data as text beside the canvas, which is what a failed load leaves.
+
+Measured: shared chart-parts chunk 1,142 kB to 130 kB; ECharts is now five lazy chunks (about 1.1 MB, fetched when the
+first chart draws). Example consumer entry chunk 1,471 kB (449 kB gzip) to 733 kB (200 kB gzip). Vega stays its own lazy
+chunk.
+
+Tests: two tests that assumed a synchronous chart now wait for it; async waits in the test setup have an 8 s budget
+because the first dynamic import is slow under a busy parallel run (three full runs stable, 289 tests). Typecheck, lint
+and build clean; `pnpm verify:consumer` OK; playground checked in the browser (charts draw, lazy chunks requested, no
+console errors).
+
+Remaining weight in the entry chunk is the A2UI SDK, zod 3 and the renderer table; a per-component registry would be the
+next lever and is not done.

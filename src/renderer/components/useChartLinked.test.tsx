@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { LinkedBinding } from './linkedHighlight';
 
@@ -31,13 +31,16 @@ const Probe = ({ linked }: { linked?: LinkedBinding }) => {
 };
 
 describe('useChart linked highlight', () => {
-  it('dispatches highlight with the entity name, downplays when cleared, and wires the events', () => {
+  it('dispatches highlight with the entity name, downplays when cleared, and wires the events', async () => {
     chart.dispatchAction.mockClear();
     chart.on.mockClear();
     const { rerender } = render(<Probe linked={binding(null)} />);
-    expect(chart.setOption).toHaveBeenCalledWith({
-      series: [{ type: 'pie', emphasis: { focus: 'self' } }],
-    });
+    // ECharts loads on first use, so the chart exists a moment after the first render.
+    await waitFor(() =>
+      expect(chart.setOption).toHaveBeenCalledWith({
+        series: [{ type: 'pie', emphasis: { focus: 'self' } }],
+      }),
+    );
     rerender(<Probe linked={binding('BU-01')} />);
     expect(chart.dispatchAction).toHaveBeenCalledWith({
       type: 'highlight',
@@ -49,10 +52,12 @@ describe('useChart linked highlight', () => {
     expect(chart.on.mock.calls.map(([event]) => event)).toEqual(['mouseover', 'mouseout', 'click']);
   });
 
-  it('dispatches nothing and wires no events without a binding', () => {
+  it('dispatches nothing and wires no events without a binding', async () => {
     chart.dispatchAction.mockClear();
     chart.on.mockClear();
+    chart.setOption.mockClear();
     render(<Probe />);
+    await waitFor(() => expect(chart.setOption).toHaveBeenCalled());
     expect(chart.dispatchAction).not.toHaveBeenCalled();
     expect(chart.on).not.toHaveBeenCalled();
   });
