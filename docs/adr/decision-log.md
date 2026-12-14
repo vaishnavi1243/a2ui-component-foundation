@@ -158,3 +158,21 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 - Decision: reviewed; it only re-addresses a `createSurface` as `updateDataModel` + `updateComponents` and compares
   component ids. It knows no ARKA concept, so it moves as is with its test.
 - Status: accepted.
+
+## ADR-0018 ARKA adopts the foundation behind a flag, one engine at a time
+
+- Context: Phase 6 reconnects ARKA. ARKA's renderer had uncommitted work (charts drawn when first on screen, staggered
+  answer reveal) that a switch must not lose, and replacing ARKA's renderer outright is not non-destructive (ADR-0010).
+  The two packages each bundle their own copy of the A2UI SDK, which registers custom elements when imported; loading
+  both into one page throws a tag-name collision (found by the first side-by-side test).
+- Decision: ARKA (branch `feat/arka-350-a2ui-foundation-adoption`, TASK ARKA-350, confirmed by the user) depends on the
+  foundation by a local `file:` directory and gets an engine seam in Ask ARKA: `a2uiEngine`, chosen at build time by
+  `VITE_A2UI_FOUNDATION_ENABLED` (off by default, effective only with `VITE_A2UI_ENABLED`). Exactly one engine is
+  imported (`await import`), and the build drops the other. The foundation engine joins ARKA's pinned catalogue document
+  to the foundation's renderers with `buildCatalog`, and draws under `data-theme="arka"`. ARKA's own renderer and catalogue
+  packages are untouched.
+- Consequences: the in-view and reveal behaviour was already in the foundation (copied from ARKA's working tree in
+  Phase 3), so nothing needed porting. A `file:` dependency is for local development only: it is not CI-ready and the
+  lockfile points outside the repository until the package is hosted (ADR-0003 chose versioned-package consumption, no
+  registry yet). The visual and behavioural comparison with a real answer is Phase 7.
+- Status: accepted.

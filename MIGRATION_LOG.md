@@ -257,3 +257,28 @@ Text mirror the protocol's own components; the rest are this catalogue's additio
 
 Not done: a separate entry point for the extensions. They already load on demand (and Vega's engine is its own chunk),
 so an entry point would add an import path without removing downloaded code.
+
+## 2026-12-14 Phase 6: ARKA reconnected behind a flag
+
+ARKA branch `feat/arka-350-a2ui-foundation-adoption` (from `feat/arka-350-p9c-story-states-a11y-e2e`, TASK ARKA-350, user
+confirmed; nothing committed, pushed or deployed in ARKA). Changes in `apps/web-workspace` only:
+
+- `package.json` and `pnpm-lock.yaml`: `a2ui-component-foundation` as `file:` dependency (a directory, so React resolves from
+  ARKA, not from the foundation).
+- `features/ask-arka/a2uiEngine/`: `a2uiEngine` (picks one engine by `VITE_A2UI_FOUNDATION_ENABLED`, a top-level `await import`),
+  `catalogEngine` (today's `@arka/a2ui-catalog`), `foundationEngine` (pinned catalogue document narrowed, `buildCatalog`,
+  foundation styles and the `arka` theme), the engine type, and a contract test run once per engine.
+- `useA2uiAnswer` and `A2uiAnswerSurface` go through the engine; the processor is now made inside the refusing `try`, so an
+  engine whose catalogue cannot be joined falls back to the legacy surface instead of crashing the page.
+- `vite-env.d.ts`: the new flag.
+
+Found on the way: both SDK copies register the same custom elements, so both engines cannot load in one page; tests run one
+engine per file and the build keeps one chunk (flag off: only `catalogEngine`; on: only `foundationEngine`, verified from
+real builds).
+
+Checks (ARKA): type check clean; engine tests 9, hook and surface tests green; full web-workspace suite 6164 passed, 2 failed
+(structure rule: fixed here by giving each engine its own folder; types rule: `componentGallery/.../gallerySurface.ts` from
+another session's untracked work, not mine); oxlint no errors (inherited warnings); production builds with the flag off and on.
+
+NOT done: a real answer drawn by the foundation engine in the browser. In mock mode Ask ARKA still calls the Gateway
+(403), so the comparison needs the full stack: Phase 7.
