@@ -98,8 +98,8 @@ Known limitations:
   behaviour: `react/no-array-index-key`, `jsx-a11y/prefer-tag-over-role`, `vitest/require-mock-type-parameters`,
   `typescript/no-non-null-assertion`, `no-explicit-any`, `no-nested-ternary`, `triple-slash-reference`, and a false
   positive on ECharts' `use()` in `useChart.ts`. To burn down.
-- The built bundle is large (index.js 1.1 MB, gzip 323 kB) because ECharts, Vega and vega-embed are bundled in. Splitting
-  Vega-Lite and Flourish into lazy entries is a later optimisation.
+- The shared chart chunk is large (1.1 MB, gzip 323 kB), mostly ECharts. (Phase 3 note corrected in Phase 5: Vega is
+  not part of it; see below.)
 - Charts were checked in jsdom only; the visual comparison against ARKA in a browser is Phase 5 and 7.
 - Category folders (`core`, `charts`, `storytelling`) are not created yet: the code sits under `src/renderer` as in ARKA
   to keep the move reviewable. Regrouping is a rename-only step planned with the playground.
@@ -170,8 +170,9 @@ Checks (foundation): typecheck clean; `pnpm test` 38 files, 289 tests; `pnpm lin
 Known limitations:
 
 - A consumer that imports the A2UI entry gets all chart libraries: a single bar chart built to 1.47 MB (449 kB gzip),
-  because the renderer table references every component. Splitting Vega-Lite and Flourish into lazy chunks, or a
-  per-component renderer registry, is the next size optimisation. Not done.
+  because the renderer table references every component. Correction: Vega-Lite is already split (`vega-embed` is its own
+  chunk, loaded by a dynamic import only when a Vega chart renders); the weight in the main chunk is ECharts. Loading
+  ECharts lazily, or a per-component renderer registry, is the real size lever and is not done.
 - The playground and the component docs use ARKA's published catalogue document as their demo document (a test
   fixture); the library ships no document.
 - The playground is checked by hand and by the sample tests, not by its own automated browser test.
