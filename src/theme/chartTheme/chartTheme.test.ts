@@ -13,6 +13,14 @@ describe('readChartTheme', () => {
     document.body.replaceChildren();
   });
 
+  it('draws chart text in --chart-font when a theme sets one, else in the page font', () => {
+    expect(readChartTheme(themed({ '--font-family-sans': 'Inter' })).fontFamily).toBe('Inter');
+    expect(
+      readChartTheme(themed({ '--font-family-sans': 'Inter', '--chart-font': 'sans-serif' }))
+        .fontFamily,
+    ).toBe('sans-serif');
+  });
+
   it('reads the palette, axes, tooltip and meaning colours from the element', () => {
     const element = themed({
       '--chart-1': '#111111',

@@ -1,6 +1,7 @@
 import { chartMotion } from './chartMotion';
 import type { EChartsCoreOption } from 'echarts/core';
 import type { StackedBarChartComponent } from '../types';
+import { CHART_FALLBACK, type ChartTheme } from '../../theme';
 
 const GRID = { left: 16, right: 24, top: 56, bottom: 8, containLabel: true } as const;
 const STACK_NAME = 'total';
@@ -11,7 +12,10 @@ const LABEL_FONT_SIZE = 10;
  * segment per series. Parsed numbers size the segments only; labels and tooltips print the given
  * strings, and no total is computed.
  */
-export const stackedBarChartOption = (part: StackedBarChartComponent): EChartsCoreOption => {
+export const stackedBarChartOption = (
+  part: StackedBarChartComponent,
+  theme: ChartTheme = CHART_FALLBACK,
+): EChartsCoreOption => {
   const horizontal = part.orientation === 'HORIZONTAL';
   const categoryAxis = { type: 'category', data: part.categories };
   const valueAxis = { type: 'value', name: part.unit, nameLocation: 'end' };
@@ -40,6 +44,9 @@ export const stackedBarChartOption = (part: StackedBarChartComponent): EChartsCo
       label: {
         show: true,
         fontSize: LABEL_FONT_SIZE,
+        // The value sits inside a coloured segment, so it takes the theme's on-fill colour, not the axis label's.
+        color: theme.labelOnFill,
+        textBorderWidth: 0,
         formatter: (item: { dataIndex: number }) => given(seriesIndex, item.dataIndex),
       },
       // Dense stacks would print labels over each other: the ones that do not fit are dropped, and

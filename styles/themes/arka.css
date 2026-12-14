@@ -47,6 +47,8 @@
   --shadow-sm-value: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md-value: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 
+  /* ARKA's charts use ECharts' own default font, not the page font. */
+  --chart-font: sans-serif;
   --font-family-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-family-mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --duration-base: 200ms;
@@ -70,4 +72,5 @@
   --chart-negative: #b91c1c;
   --chart-total: #475569;
   --chart-band: #808080;
+  --chart-label-on-fill: #eeeeee;
 }

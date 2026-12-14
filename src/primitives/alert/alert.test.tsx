@@ -13,8 +13,20 @@ describe('Alert', () => {
     expect(screen.getByRole('status')).toHaveTextContent('FYI');
   });
 
-  it('draws each tone from its own token', () => {
-    render(<Alert tone={AlertTone.Error}>Failed</Alert>);
-    expect(screen.getByTestId('alert').className).toContain('border-danger');
+  it.each([
+    [AlertTone.Info, 'border-l-primary'],
+    [AlertTone.Warning, 'border-dashed'],
+    [AlertTone.Error, 'bg-danger'],
+  ])('shows %s by its own edge and fill, from palette tokens only', (tone, expected) => {
+    render(<Alert tone={tone}>Message</Alert>);
+    const classes = screen.getByTestId('alert').className;
+    expect(classes).toContain(expected);
+    expect(classes).not.toMatch(/#[0-9a-f]{3,6}|rgb\(/i);
+  });
+
+  it('wraps the message in a body so a project can place an action beside it', () => {
+    render(<Alert tone={AlertTone.Info}>Hello</Alert>);
+    expect(screen.getByTestId('alert-message')).toHaveTextContent('Hello');
+    expect(screen.getByTestId('alert-body')).toContainElement(screen.getByTestId('alert-message'));
   });
 });

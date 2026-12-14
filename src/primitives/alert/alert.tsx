@@ -1,4 +1,4 @@
-import { alertVariants } from './alert.styles';
+import { alertBodyStyles, alertVariants } from './alert.styles';
 import { AlertTone } from './alert.types';
 import type { AlertProps } from './alert.types';
 
@@ -9,6 +9,8 @@ export const Alert = ({ tone, children, testId = 'alert' }: AlertProps) => (
     className={alertVariants({ tone })}
     data-testid={testId}
   >
-    {children}
+    <div className={alertBodyStyles} data-testid={`${testId}-body`}>
+      <p data-testid={`${testId}-message`}>{children}</p>
+    </div>
   </div>
 );

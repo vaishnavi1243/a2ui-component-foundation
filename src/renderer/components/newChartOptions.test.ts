@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CHART_FALLBACK } from '../../theme';
 import {
   ComponentType,
   WaterfallStepKind,
@@ -113,6 +114,19 @@ describe('heatmapChartOption', () => {
 });
 
 describe('stackedBarChartOption', () => {
+  it("prints segment values in the theme's on-fill colour, never an axis-label grey", () => {
+    const option = stackedBarChartOption(stacked, {
+      ...CHART_FALLBACK,
+      labelOnFill: '#123456',
+    }) as {
+      series: { label: { color: string; textBorderWidth: number } }[];
+    };
+    for (const series of option.series) {
+      expect(series.label.color).toBe('#123456');
+      expect(series.label.textBorderWidth).toBe(0);
+    }
+  });
+
   it('stacks one segment per series and prints given strings, adding no total', () => {
     const option = stackedBarChartOption(stacked) as {
       xAxis: { data: string[] };

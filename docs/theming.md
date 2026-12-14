@@ -46,4 +46,5 @@ ancestor. `toEChartsTheme` turns the result into an ECharts theme object.
 Surface: `--background --foreground --card --card-foreground --popover --popover-foreground --muted --muted-foreground
 --border --input --ring`. Brand: `--primary --secondary --accent` (each with `-foreground`). Status: `--success --warning
 --danger --info` (each with `-foreground`). Style: `--radius --shadow-sm-value --shadow-md-value --font-family-sans
---font-family-mono --duration-base`. Chart: as above. The authoritative list is `src/theme/tokens/tokens.ts`.
+--font-family-mono --duration-base`. Chart: as above, plus the optional `--chart-font` (chart text; the page font when
+not set). The authoritative list is `src/theme/tokens/tokens.ts`.

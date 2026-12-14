@@ -25,7 +25,7 @@ describe('compiled stylesheet (dist/styles.css)', () => {
     for (const selector of ['.bg-primary', '.border-danger', '.bg-card', '.text-card-foreground']) {
       expect(compiled).toContain(selector);
     }
-    expect(compiled).toContain('bg-info\\/10');
+    expect(compiled).toContain('border-l-primary');
   });
 
   it('maps utilities onto the semantic tokens, never onto a colour value', () => {

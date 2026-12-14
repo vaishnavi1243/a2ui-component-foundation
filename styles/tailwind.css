@@ -1,0 +1,22 @@
+/*
+ * For a project that has its own Tailwind (v4) and the standard shadcn colour mapping (background, foreground, card,
+ * muted, border, primary, secondary, accent ...): import this once, in the project's Tailwind entry,
+ *
+ *   @import 'a2ui-component-foundation/tailwind.css';
+ *
+ * It has the project's Tailwind generate the classes the components use (one copy of every utility, no second
+ * stylesheet fighting the first) and adds only the status colours a shadcn mapping does not have. It remaps nothing
+ * the project already defines. Pick a theme separately (`a2ui-component-foundation/themes/<name>.css`).
+ */
+@source '../dist';
+
+@theme inline {
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+}

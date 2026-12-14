@@ -21,10 +21,12 @@
     "./a2ui": {
       "types": "./dist/types/a2ui/index.d.ts",
       "import": "./dist/a2ui.js"
-    }
+    },
+    "./tailwind.css": "./styles/tailwind.css"
   },
   "files": [
     "dist",
+    "styles/tailwind.css",
     "styles/themes"
   ],
   "scripts": {

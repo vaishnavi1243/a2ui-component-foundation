@@ -16,6 +16,8 @@ export interface ChartTheme {
   total: string;
   /** The neutral grey of qualitative bands behind a bullet chart's bar; its depth is set by opacity. */
   band: string;
+  /** Text drawn on top of a coloured mark, such as the values inside stacked bars. */
+  labelOnFill: string;
   fontFamily: string;
 }
 
@@ -45,6 +47,7 @@ export const CHART_FALLBACK: ChartTheme = {
   negative: '#b91c1c',
   total: '#475569',
   band: '#808080',
+  labelOnFill: '#ffffff',
   fontFamily: 'sans-serif',
 };
 
@@ -74,7 +77,12 @@ export const readChartTheme = (element: Element): ChartTheme => {
     negative: readToken(style, '--chart-negative', CHART_FALLBACK.negative),
     total: readToken(style, '--chart-total', CHART_FALLBACK.total),
     band: readToken(style, '--chart-band', CHART_FALLBACK.band),
-    fontFamily: readToken(style, '--font-family-sans', CHART_FALLBACK.fontFamily),
+    labelOnFill: readToken(style, '--chart-label-on-fill', CHART_FALLBACK.labelOnFill),
+    fontFamily: readToken(
+      style,
+      '--chart-font',
+      readToken(style, '--font-family-sans', CHART_FALLBACK.fontFamily),
+    ),
   };
 };
 

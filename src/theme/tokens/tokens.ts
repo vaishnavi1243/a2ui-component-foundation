@@ -66,6 +66,7 @@ export const CHART_TOKENS = [
   '--chart-negative',
   '--chart-total',
   '--chart-band',
+  '--chart-label-on-fill',
 ] as const;
 
 /**
