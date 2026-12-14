@@ -164,8 +164,9 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 - Context: Phase 7 ran the foundation engine against ARKA's real answers. Importing the precompiled `styles.css` next to
   ARKA's own Tailwind put every utility in the page twice; the later copy won, including over `lg:` variants, and ARKA's
   shell layout collapsed.
-- Decision: `styles.css` stays for projects without Tailwind. A Tailwind project adds `@source` for the package's `dist`
-  and imports only a theme (tokens), so there is one copy of every utility. ARKA does this (`globals.css`). The foundation's
+- Decision: `styles.css` stays for projects without Tailwind. A Tailwind project imports `a2ui-component-foundation/tailwind.css`
+  (it scans the package's `dist` and adds only the status colours a shadcn mapping lacks, remapping nothing the host
+  defines) and a theme (tokens), so there is one copy of every utility. ARKA does this (`globals.css`). The foundation's
   `Card` (`gap-6`) and outline `Button` (`border-border`, `shadow-xs`, accent hover text) were aligned with the ARKA
   originals they were extracted from; with that, card and column heights, borders and chart colours match to the pixel on
   the two answers compared.
@@ -188,4 +189,27 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
   Phase 3), so nothing needed porting. A `file:` dependency is for local development only: it is not CI-ready and the
   lockfile points outside the repository until the package is hosted (ADR-0003 chose versioned-package consumption, no
   registry yet). The visual and behavioural comparison with a real answer is Phase 7.
+- Status: accepted.
+
+## ADR-0020 The official Basic Catalog is built in, beside the analytics catalogue and never inside its table
+
+- Context: the playground showed six components under "Basics" because the foundation had been extracted around ARKA's
+  analytics catalogue, which lists only two of the 18 standard components of the official A2UI Basic Catalog (Column
+  and Text, with fewer properties than the specification gives them). The other 16 had a definition in the SDK
+  (`@a2ui/web_core/catalogs/basic/v1`) but no React renderer anywhere: `@a2ui/react` ships none. `buildCatalog` demands
+  that a document and the renderer table list exactly the same components, so putting the 16 into `RENDERER_ENTRIES`
+  would have made every analytics-only catalogue (ARKA's pinned one) fail with `MissingDefinition`.
+- Decision: the 16 renderers live in `renderers/core/` (kind `core` now means "official Basic Catalog") but in their own
+  table, `BASIC_RENDERER_ENTRIES`. `buildFoundationCatalog(document)` joins the SDK's official definitions of all 18
+  with the document's custom components under the document's catalogue id; `buildBasicCatalog()` is the 18 alone under
+  the specification's id. `buildCatalog` and `RENDERERS` are unchanged, so ARKA's path is unaffected. Column and Text
+  take the specification's definitions in the combined catalogue (a superset of the analytics catalogue's), so messages
+  written for that catalogue still validate. The playground builds its sections from the registry (Official A2UI, then
+  Custom), reads property tables from the specification's schemas for the official ones, and a test fails when a
+  registered component has no sample.
+- Consequences: inputs bind to the data model through the SDK's generated setters (`@path` binding, tested both ways)
+  and keep their value locally when given a literal. Media URLs are limited to http(s), relative paths and `data:image/`.
+  Icons are a drawn line-art set in `renderers/core/icons.ts` (replaceable by a project's own). Known gaps: `weight`
+  (flex-grow of a child) is accepted but not applied; `checks` (validation rules) are accepted but their errors are not
+  shown; Video and AudioPlayer carry no caption track because the specification gives them none.
 - Status: accepted.

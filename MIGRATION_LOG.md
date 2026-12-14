@@ -306,3 +306,16 @@ the foundation path.
 NOT covered: the other 25 components in a live answer (only KPI, buttons, table, bar and line charts were produced by the
 questions asked; the rest are covered by the foundation's own samples and tests), pixel-level image diff (compared computed
 styles and sizes, plus screenshots by eye), dark mode and phone widths, the story deck.
+
+## Basic Catalog: the other 16 official components
+
+Audit finding: only Column and Text of the 18 standard components existed, as reduced copies from ARKA's catalogue; the
+playground's "Basics" group was those two plus four custom ones. The SDK defined all 18 but shipped no React renderer.
+Done (ADR-0020): renderers for Row, List, Card, Tabs, Modal, Divider, Image, Icon, Video, AudioPlayer, Button,
+TextField, CheckBox, ChoicePicker, Slider and DateTimeInput; Column gained `justify`/`align`, Text gained `variant`;
+`buildFoundationCatalog` / `buildBasicCatalog`; samples for all 18; playground sections Official A2UI / Custom built from
+the registry; generated reference lists the specification's own properties. Checked: 352 tests (including behaviour:
+tab switching, modal open and close, button actions, two-way binding of each input into the data model, URL refusal),
+typecheck, lint (0 errors), build, packed-consumer install; the playground draws chips, tabs, icon and image in a real
+browser. Not done: `weight`, validation `checks` display, video and audio playback with real media (jsdom cannot), dark
+theme review of the new components, ARKA is not yet switched to the combined catalogue.

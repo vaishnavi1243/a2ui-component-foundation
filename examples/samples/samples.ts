@@ -5,6 +5,7 @@
  */
 
 export enum SampleGroup {
+  Official = 'Official A2UI',
   Basics = 'Basics',
   Charts = 'Charts',
   Advanced = 'Advanced',
@@ -73,10 +74,207 @@ const storyOf = (mode: 'CLICK' | 'SCROLL'): A2uiComponentJson[] => [
   },
 ];
 
-export const SAMPLES: readonly Sample[] = [
+const text = (id: string, value: string): A2uiComponentJson => ({
+  id,
+  component: 'Text',
+  text: value,
+});
+const SAMPLE_IMAGE =
+  "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235070dd'/%3E%3Cstop offset='1' stop-color='%23b6d634'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='160' fill='url(%23g)'/%3E%3C/svg%3E";
+
+/** The Basic Catalog components that an analytics catalogue does not list (Column and Text are sampled below). */
+const OFFICIAL_SAMPLES: readonly Sample[] = [
+  {
+    component: 'Row',
+    group: SampleGroup.Official,
+    title: 'Row',
+    components: [
+      root('Row', { children: ['a', 'b', 'c'], justify: 'spaceBetween', align: 'center' }),
+      text('a', 'North'),
+      text('b', 'South'),
+      text('c', 'East'),
+    ],
+  },
+  {
+    component: 'List',
+    group: SampleGroup.Official,
+    title: 'List',
+    components: [
+      root('List', { children: ['i1', 'i2', 'i3'], direction: 'vertical' }),
+      text('i1', 'First point'),
+      text('i2', 'Second point'),
+      text('i3', 'Third point'),
+    ],
+  },
+  {
+    component: 'Card',
+    group: SampleGroup.Official,
+    title: 'Card',
+    components: [
+      root('Card', { child: 'body' }),
+      { id: 'body', component: 'Column', children: ['t1', 't2'] },
+      text('t1', 'Quarterly review'),
+      {
+        id: 't2',
+        component: 'Text',
+        text: 'Revenue grew in every unit (synthetic).',
+        variant: 'caption',
+      },
+    ],
+  },
+  {
+    component: 'Tabs',
+    group: SampleGroup.Official,
+    title: 'Tabs',
+    components: [
+      root('Tabs', {
+        tabs: [
+          { title: 'Overview', child: 'overview' },
+          { title: 'Details', child: 'details' },
+        ],
+      }),
+      text('overview', 'Revenue by unit, last six months.'),
+      text('details', 'North led every month; West trailed.'),
+    ],
+  },
+  {
+    component: 'Modal',
+    group: SampleGroup.Official,
+    title: 'Modal',
+    components: [
+      root('Modal', { trigger: 'open', content: 'body' }),
+      {
+        id: 'open',
+        component: 'Button',
+        child: 'open_label',
+        variant: 'primary',
+        action: { event: { name: 'open_details' } },
+      },
+      text('open_label', 'Show details'),
+      text('body', 'The figures on this page are synthetic.'),
+    ],
+  },
+  {
+    component: 'Divider',
+    group: SampleGroup.Official,
+    title: 'Divider',
+    components: [root('Divider', { axis: 'horizontal' })],
+  },
+  {
+    component: 'Image',
+    group: SampleGroup.Official,
+    title: 'Image',
+    components: [
+      root('Image', {
+        url: SAMPLE_IMAGE,
+        description: 'A blue to green gradient',
+        variant: 'mediumFeature',
+        fit: 'cover',
+      }),
+    ],
+  },
+  {
+    component: 'Icon',
+    group: SampleGroup.Official,
+    title: 'Icon',
+    components: [root('Icon', { name: 'favorite' })],
+  },
+  {
+    component: 'Video',
+    group: SampleGroup.Official,
+    title: 'Video',
+    components: [
+      root('Video', {
+        url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+      }),
+    ],
+  },
+  {
+    component: 'AudioPlayer',
+    group: SampleGroup.Official,
+    title: 'Audio player',
+    components: [
+      root('AudioPlayer', {
+        url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+        description: 'A short sample clip',
+      }),
+    ],
+  },
+  {
+    component: 'Button',
+    group: SampleGroup.Official,
+    title: 'Button',
+    components: [
+      root('Button', {
+        child: 'label',
+        variant: 'primary',
+        action: { event: { name: 'export_report', context: { format: 'csv' } } },
+      }),
+      text('label', 'Export report'),
+    ],
+  },
+  {
+    component: 'TextField',
+    group: SampleGroup.Official,
+    title: 'Text field',
+    components: [
+      root('TextField', {
+        label: 'Customer name',
+        value: 'Acme',
+        placeholder: 'Type a name',
+        variant: 'shortText',
+      }),
+    ],
+  },
+  {
+    component: 'CheckBox',
+    group: SampleGroup.Official,
+    title: 'Check box',
+    components: [root('CheckBox', { label: 'Include the forecast', value: true })],
+  },
+  {
+    component: 'ChoicePicker',
+    group: SampleGroup.Official,
+    title: 'Choice picker',
+    components: [
+      root('ChoicePicker', {
+        label: 'Business units',
+        variant: 'multipleSelection',
+        displayStyle: 'chips',
+        options: [
+          { label: 'North', value: 'north' },
+          { label: 'South', value: 'south' },
+          { label: 'East', value: 'east' },
+        ],
+        value: ['north'],
+      }),
+    ],
+  },
+  {
+    component: 'Slider',
+    group: SampleGroup.Official,
+    title: 'Slider',
+    components: [root('Slider', { label: 'Discount (%)', min: 0, max: 50, value: 10 })],
+  },
+  {
+    component: 'DateTimeInput',
+    group: SampleGroup.Official,
+    title: 'Date and time input',
+    components: [
+      root('DateTimeInput', {
+        label: 'Report from',
+        value: '2026-12-01',
+        enableDate: true,
+        enableTime: false,
+      }),
+    ],
+  },
+];
+
+const CATALOGUE_SAMPLES: readonly Sample[] = [
   {
     component: 'Column',
-    group: SampleGroup.Basics,
+    group: SampleGroup.Official,
     title: 'Column (a layout of other components)',
     components: [
       root('Column', { children: ['kpi', 'bars'] }),
@@ -101,7 +299,7 @@ export const SAMPLES: readonly Sample[] = [
   },
   {
     component: 'Text',
-    group: SampleGroup.Basics,
+    group: SampleGroup.Official,
     title: 'Text',
     components: [
       root('Text', { text: 'Revenue was highest in the North unit (synthetic sample).' }),
@@ -535,4 +733,11 @@ export const SAMPLES: readonly Sample[] = [
     title: 'Story, scroll',
     components: storyOf('SCROLL'),
   },
+];
+
+/** Every sample, listed with the official Basic Catalog first (Column and Text are sampled with the catalogue's own). */
+export const SAMPLES: readonly Sample[] = [
+  ...CATALOGUE_SAMPLES.filter((sample) => sample.group === SampleGroup.Official),
+  ...OFFICIAL_SAMPLES,
+  ...CATALOGUE_SAMPLES.filter((sample) => sample.group !== SampleGroup.Official),
 ];

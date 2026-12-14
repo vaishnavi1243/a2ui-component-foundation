@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { A2uiSurface, RENDERER_KINDS, RendererKind } from '../src/a2ui';
+import { A2uiSurface, RendererKind, basicComponentSchemas, kindOfComponent } from '../src/a2ui';
 import { Alert, AlertTone, Button, ButtonSize, ButtonVariant } from '../src';
 import { SAMPLES, SampleGroup } from '../examples/samples';
 import { DESCRIPTIONS } from './descriptions';
@@ -14,10 +14,16 @@ const TABS = [
   { id: 'code', label: 'Code' },
 ] as const;
 const KIND_LABELS: Record<RendererKind, string> = {
-  [RendererKind.Core]: 'Core A2UI',
-  [RendererKind.Analytics]: 'Analytics',
-  [RendererKind.Extension]: 'Third-party embed',
+  [RendererKind.Core]: 'Official A2UI',
+  [RendererKind.Analytics]: 'Custom: analytics',
+  [RendererKind.Extension]: 'Custom: third-party embed',
 };
+/** The schema the properties table lists: the catalogue document's for custom components, the specification's for official ones. */
+const OFFICIAL_SCHEMAS = basicComponentSchemas();
+const schemaOf = (component: string): unknown =>
+  (DOCUMENT.components as Record<string, unknown>)[component] ?? OFFICIAL_SCHEMAS[component];
+const groupHeading = (group: SampleGroup): string =>
+  group === SampleGroup.Official ? group : `Custom: ${group}`;
 const pretty = (value: unknown): string => JSON.stringify(value, null, 2);
 
 /** Browse every component like a docs page: description, Preview and Code tabs, then what it accepts. */
@@ -96,7 +102,7 @@ export const App = () => {
           {GROUPS.map((group) => (
             <div key={group}>
               <h2 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {group}
+                {groupHeading(group)}
               </h2>
               <ul className="space-y-0.5">
                 {SAMPLES.map((entry, index) =>
@@ -130,20 +136,20 @@ export const App = () => {
               >
                 {SAMPLES.map((entry, index) => (
                   <option key={entry.title} value={index}>
-                    {entry.group}: {entry.title}
+                    {groupHeading(entry.group)}: {entry.title}
                   </option>
                 ))}
               </select>
             </label>
             <header className="space-y-2">
               <p className="flex items-center gap-2 text-sm font-medium text-primary">
-                {sample?.group}
-                {RENDERER_KINDS[component] !== undefined && (
+                {sample ? groupHeading(sample.group) : null}
+                {kindOfComponent(component) !== undefined && (
                   <span
                     className="rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground"
                     data-testid="playground-kind"
                   >
-                    {KIND_LABELS[RENDERER_KINDS[component]]}
+                    {KIND_LABELS[kindOfComponent(component) ?? RendererKind.Core]}
                   </span>
                 )}
               </p>
@@ -201,7 +207,7 @@ export const App = () => {
             )}
             <section className="space-y-3">
               <h2 className="text-xl font-semibold tracking-tight">Properties</h2>
-              <PropsTable schema={(DOCUMENT.components as Record<string, unknown>)[component]} />
+              <PropsTable schema={schemaOf(component)} />
             </section>
           </div>
         </main>

@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { BASIC_RENDERER_ENTRIES } from './basicCatalog';
 import pinned from '../../tests/fixtures/a2ui-analytics-catalog.v1.json';
 import {
   A2uiSurface,
@@ -56,7 +57,13 @@ describe('the renderer registry', () => {
       const files = readdirSync(join(__dirname, 'renderers', FOLDERS[kind]))
         .filter((file) => file.endsWith('.tsx'))
         .map((file) => file.replace('.tsx', ''));
-      expect(files.sort()).toEqual([...rendererNamesOfKind(kind)].sort());
+      const expected = [
+        ...rendererNamesOfKind(kind),
+        ...Object.entries(BASIC_RENDERER_ENTRIES)
+          .filter(([, entry]) => entry.kind === kind)
+          .map(([name]) => name),
+      ];
+      expect(files.sort()).toEqual(expected.sort());
     }
     expect(Object.keys(RENDERER_KINDS).sort()).toEqual([...RENDERER_NAMES].sort());
   });

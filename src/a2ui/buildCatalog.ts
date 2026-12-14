@@ -38,6 +38,26 @@ export interface CatalogueDocument {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
+/** Refuses a value that is not a catalogue document of this package's protocol version. */
+export const assertCatalogueDocument: (
+  document: unknown,
+) => asserts document is CatalogueDocument = (document) => {
+  if (
+    !isRecord(document) ||
+    typeof document.catalogId !== 'string' ||
+    !isRecord(document.components)
+  ) {
+    throw new CatalogueMismatchError(CatalogueMismatch.NotACatalogue, [
+      'the document has no catalogId or components',
+    ]);
+  }
+  if (document.protocolVersion !== PROTOCOL_VERSION) {
+    throw new CatalogueMismatchError(CatalogueMismatch.IncompatibleProtocol, [
+      `the catalogue speaks A2UI protocol ${String(document.protocolVersion)}; this package supports ${PROTOCOL_VERSION}`,
+    ]);
+  }
+};
+
 /** The renderers a catalogue is built from, by component name. Pass your own table to add components. */
 export type RendererTable = Readonly<Record<string, Render>>;
 
@@ -57,20 +77,7 @@ export const buildCatalog = (
   document: CatalogueDocument,
   renderers: RendererTable = RENDERERS,
 ): Catalog<ReactCatalogComponent> => {
-  if (
-    !isRecord(document) ||
-    typeof document.catalogId !== 'string' ||
-    !isRecord(document.components)
-  ) {
-    throw new CatalogueMismatchError(CatalogueMismatch.NotACatalogue, [
-      'the document has no catalogId or components',
-    ]);
-  }
-  if (document.protocolVersion !== PROTOCOL_VERSION) {
-    throw new CatalogueMismatchError(CatalogueMismatch.IncompatibleProtocol, [
-      `the catalogue speaks A2UI protocol ${String(document.protocolVersion)}; this package supports ${PROTOCOL_VERSION}`,
-    ]);
-  }
+  assertCatalogueDocument(document);
   const defined = Object.keys(document.components);
   const unrendered = defined.filter((name) => !(name in renderers));
   if (unrendered.length > 0) {

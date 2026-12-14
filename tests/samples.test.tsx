@@ -1,13 +1,19 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import pinned from './fixtures/a2ui-analytics-catalog.v1.json';
-import { A2uiSurface, buildCatalog, createProcessor, type CatalogueDocument } from '../src/a2ui';
+import {
+  A2uiSurface,
+  BASIC_COMPONENT_NAMES,
+  buildFoundationCatalog,
+  createProcessor,
+  type CatalogueDocument,
+} from '../src/a2ui';
 import { SAMPLES, surfaceMessages } from '../examples/samples';
 
 vi.mock('vega-embed', () => ({ default: vi.fn(async () => ({ finalize: () => undefined })) }));
 
 const DOCUMENT: CatalogueDocument = pinned;
-const CATALOG = buildCatalog(DOCUMENT);
+const CATALOG = buildFoundationCatalog(DOCUMENT);
 const SURFACE_ID = 'sample';
 const SIZE = 400;
 const SIZED = ['clientWidth', 'clientHeight'] as const;
@@ -27,6 +33,12 @@ describe('the playground samples', () => {
       SAMPLES.flatMap((sample) => sample.components.map((component) => component.component)),
     );
     expect([...used].sort()).toEqual([...CATALOG.components.keys()].sort());
+  });
+
+  it('cover all 18 official Basic Catalog components', () => {
+    const used = new Set(SAMPLES.map((sample) => sample.component));
+    expect(BASIC_COMPONENT_NAMES.filter((name) => !used.has(name))).toEqual([]);
+    expect(BASIC_COMPONENT_NAMES).toHaveLength(18);
   });
 
   it.each(SAMPLES.map((sample) => [sample.title, sample] as const))(

@@ -53,20 +53,26 @@ that project's responsive variants (in ARKA it collapsed the whole page layout).
 compile the foundation's classes once, and import only a theme:
 
 ```css
-/* the project's Tailwind entry */
-@source '../node_modules/a2ui-component-foundation/dist';
+/* the project's Tailwind entry (v4, with the standard shadcn colour mapping) */
+@import 'a2ui-component-foundation/tailwind.css';
 ```
 
 ```ts
 import 'a2ui-component-foundation/themes/arka.css'; // tokens only, scoped to [data-theme='arka']
 ```
 
+`tailwind.css` has the project's Tailwind scan the package and adds only the status colours (success, warning, danger,
+info) that a shadcn mapping lacks; it remaps nothing the project already defines.
+
 Put `data-theme="arka"` on an ancestor of the surface. With a `file:` dependency, rebuild the foundation (`pnpm build`)
 and re-add it (`pnpm add a2ui-component-foundation@file:...`) after each change: pnpm installs a copy.
 
 ## Core, analytics and embeds
 
-Renderers are grouped by kind, in `src/a2ui/renderers/`: `core/` (the protocol's own Column and Text), `analytics/`
+The official A2UI Basic Catalog (all 18 standard components) is built in: `buildBasicCatalog()` gives it alone, and
+`buildFoundationCatalog(document)` adds a catalogue document's own components to it. Bind inputs with `@path`.
+
+Renderers are grouped by kind, in `src/a2ui/renderers/`: `core/` (the official Basic Catalog), `analytics/`
 (the closed set of analytics components) and `extensions/` (Vega-Lite and Flourish, which wrap outside engines). The
 registry records each component's kind (`RENDERER_KINDS`, `rendererNamesOfKind`), the generated
 [component reference](components.md) shows it, and each module loads only when a surface uses it.

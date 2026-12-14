@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import {
-  buildCatalog,
+  buildFoundationCatalog,
   createProcessor,
   type A2uiSurfaceModel,
   type CatalogueDocument,
@@ -11,7 +11,7 @@ import { surfaceMessages, type A2uiComponentJson } from '../examples/samples';
 // The playground's demo catalogue document: ARKA's published `arka` catalogue, copied as a test fixture. The library
 // itself ships no document; a real project passes the document its own catalogue service published.
 export const DOCUMENT: CatalogueDocument = pinned;
-export const CATALOG = buildCatalog(DOCUMENT);
+export const CATALOG = buildFoundationCatalog(DOCUMENT);
 const SURFACE_ID = 'playground';
 
 export interface SurfaceResult {

@@ -1,5 +1,22 @@
 /** One line per component, shown under the title of its playground page. */
 export const DESCRIPTIONS: Readonly<Record<string, string>> = {
+  Row: 'Places other components of the same surface side by side, with optional spacing and alignment.',
+  List: 'A vertical or sideways-scrolling list of components, from fixed ids or a data-bound template.',
+  Card: 'A bordered surface around one child component.',
+  Tabs: 'Switches between panels, each with a title and one child component.',
+  Modal: 'A trigger component that opens a dialog showing another component.',
+  Divider: 'A thin horizontal or vertical rule between components.',
+  Image: 'A picture from a web or relative URL, sized and fitted by hint.',
+  Icon: 'A named icon from the catalogue, or a custom SVG path.',
+  Video: 'A video with native controls and an optional poster image.',
+  AudioPlayer: 'An audio clip with native controls and an optional description.',
+  Button: 'A button around a child component that sends an A2UI action when clicked.',
+  TextField:
+    'A labelled text input (short text, long text, number or obscured), bindable to the data model.',
+  CheckBox: 'A labelled on/off choice, bindable to the data model.',
+  ChoicePicker: 'Pick one or several options, as a list or chips, optionally filterable.',
+  Slider: 'Pick a number between a minimum and a maximum.',
+  DateTimeInput: 'Pick a date, a time or both with the browser control.',
   Column: 'Stacks other components of the same surface in a column.',
   Text: 'A paragraph of text, given as a string or bound to the data model.',
   Notice:

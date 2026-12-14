@@ -6,6 +6,7 @@ export {
   CatalogueMismatchError,
   PROTOCOL_VERSION,
   RENDERER_NAMES,
+  assertCatalogueDocument,
   buildCatalog,
 } from './buildCatalog';
 export type { CatalogueDocument, RendererTable } from './buildCatalog';
@@ -20,6 +21,16 @@ export {
   rendererNamesOfKind,
 } from './registry';
 export type { Render, RendererEntry, RendererLoader } from './registry';
+export {
+  ALL_RENDERERS,
+  BASIC_COMPONENT_NAMES,
+  BASIC_RENDERERS,
+  BASIC_RENDERER_ENTRIES,
+  buildBasicCatalog,
+  basicComponentSchemas,
+  buildFoundationCatalog,
+  kindOfComponent,
+} from './basicCatalog';
 export { A2uiSurface, createProcessor } from './processor';
 export type { A2uiProcessor, A2uiSurfaceModel } from './processor';
 export type { ActionPayload } from '@a2ui/web_core';
