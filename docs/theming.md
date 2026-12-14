@@ -1,5 +1,7 @@
 # Theming guide
 
+Two ways to theme the foundation. **Theme configuration** (a JSON object applied by `ThemeProvider`, edited in the playground's theme panel) is the way for an application: see [theme-api.md](theme-api.md). **Design-system CSS files** (below) are the underlying tokens; use them when an application has no JavaScript theming, or to define a new base look.
+
 A design system is one CSS file that sets the semantic tokens. Components name tokens, never colours, spacing or fonts.
 
 ## Use a theme

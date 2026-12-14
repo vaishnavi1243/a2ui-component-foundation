@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { CHART_FALLBACK, readChartTheme, toEChartsTheme } from './chartTheme';
+import { CHART_FALLBACK, applyChartOptions, readChartTheme, toEChartsTheme } from './chartTheme';
 
 const themed = (tokens: Record<string, string>) => {
   const element = document.createElement('div');
@@ -90,5 +90,75 @@ describe('toEChartsTheme', () => {
     expect(theme.legend.textStyle.color).toBe('label');
     expect(theme.tooltip).toMatchObject({ backgroundColor: 'tipbg', borderColor: 'tipborder' });
     expect(theme.textStyle).toEqual({ color: 'label', fontFamily: 'Font' });
+  });
+});
+
+describe('chart style options', () => {
+  afterEach(() => {
+    document.body.replaceChildren();
+  });
+
+  it('reads a chart own variables first, then the shared ones, and nothing when none are set', () => {
+    expect(readChartTheme(themed({}), 'BarChart').options).toBeUndefined();
+    const element = themed({
+      '--a2ui-chart-grid-visible': '0',
+      '--a2ui-chart-label-size': '12px',
+      '--a2ui-bar-chart-bar-width': '40%',
+      '--a2ui-bar-chart-label-size': '10px',
+      '--a2ui-bar-chart-color1': '#ff0000',
+      '--a2ui-bar-chart-legend-position': 'sideways',
+    });
+    const bar = readChartTheme(element, 'BarChart');
+    expect(bar.options).toEqual({ gridVisible: false, labelSize: 10, barWidth: '40%' });
+    expect(bar.palette[0]).toBe('#ff0000');
+    expect(readChartTheme(element, 'LineChart').options).toEqual({
+      gridVisible: false,
+      labelSize: 12,
+    });
+    expect(readChartTheme(element, 'LineChart').palette[0]).not.toBe('#ff0000');
+  });
+
+  it('maps grid, label size, line width and point size into the ECharts theme', () => {
+    const theme = toEChartsTheme({
+      ...CHART_FALLBACK,
+      options: { gridVisible: false, labelSize: 11, lineWidth: 4, symbolSize: 9 },
+    });
+    expect(theme.valueAxis.splitLine.show).toBe(false);
+    expect(theme.categoryAxis.axisLabel.fontSize).toBe(11);
+    expect(theme.textStyle.fontSize).toBe(11);
+    expect(theme.line).toMatchObject({ lineStyle: { width: 4 }, symbolSize: 9 });
+  });
+
+  it('moves, resizes and hides what the builder drew, and leaves an unthemed chart exactly as built', () => {
+    const built = {
+      legend: { top: 0, data: ['a'] },
+      grid: { left: 8 },
+      series: [
+        { type: 'bar', barWidth: '45%' },
+        { type: 'line', lineStyle: { type: 'dashed' } },
+        { type: 'pie' },
+      ],
+    };
+    expect(applyChartOptions(built, undefined)).toBe(built);
+    const moved = applyChartOptions(built, {
+      legendPosition: 'bottom',
+      barWidth: '70%',
+      lineWidth: 5,
+      symbolSize: 10,
+    });
+    expect(moved.legend).toEqual([
+      expect.objectContaining({ bottom: 0, top: 'auto', data: ['a'] }),
+    ]);
+    expect(moved.grid).toMatchObject({ left: 8, bottom: 36 });
+    expect(moved.series[0]).toMatchObject({ barWidth: '70%' });
+    expect(moved.series[1]).toMatchObject({
+      lineStyle: { type: 'dashed', width: 5 },
+      symbolSize: 10,
+    });
+    expect(moved.series[2]).toEqual({ type: 'pie' });
+    expect(applyChartOptions(built, { legendPosition: 'hidden' }).legend).toEqual([
+      expect.objectContaining({ show: false }),
+    ]);
+    expect(built.series[0]).toEqual({ type: 'bar', barWidth: '45%' });
   });
 });

@@ -319,3 +319,19 @@ tab switching, modal open and close, button actions, two-way binding of each inp
 typecheck, lint (0 errors), build, packed-consumer install; the playground draws chips, tabs, icon and image in a real
 browser. Not done: `weight`, validation `checks` display, video and audio playback with real media (jsdom cannot), dark
 theme review of the new components, ARKA is not yet switched to the combined catalogue.
+
+## Theme playground and theme consumption API
+
+Added a theme system on top of the unchanged components (ADR-0021). `src/theme/config`: schema and validation,
+OKLCH colour derivation (contrast checked), radius, scaling and type tokens, `resolveTheme`, `themeToCss`,
+`ThemeProvider` and `useTheme`, built-in themes, JSON Schema (`schema/theme.schema.json`). Components read
+`--a2ui-<component>-<property>` variables with fallbacks to their old look (KpiCard, DataTable, Button, TextField, Card,
+charts); charts gained an adapter (grid, legend position, label size, bar width, line width, point size, palette,
+tooltip, height). Playground: Theme panel (global theme and component tabs), a theme gallery of the registered
+components, per-preview scoping of component overrides, saved themes, import and export. Consumer: `examples/consumer`
+applies `examples/themes/acme.theme.json`, exported from the playground, through the packed package. Docs:
+`docs/theme-api.md`. Checked: 389 tests, typecheck, lint (0 errors), format, `pnpm verify:consumer`; in a real browser
+the playground changes appearance, radius, scaling and component values live, and the packed consumer switches
+light, dark and accent at runtime. Not done: the Notice, Alert, Tabs and Modal component panels (they follow global
+tokens), per-instance overrides, dark and system review of every component by eye, ARKA does not use the theme
+provider yet.

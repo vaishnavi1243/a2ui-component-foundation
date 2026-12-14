@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Ocean",
+  "appearance": "light",
+  "accent": "#0d9488",
+  "neutral": "#64748b",
+  "colors": {
+    "light": {},
+    "dark": {}
+  },
+  "radius": "large",
+  "scaling": 100,
+  "panelBackground": "solid",
+  "typography": {
+    "fontFamily": "sans",
+    "baseSize": 14,
+    "headingScale": "default",
+    "bodyWeight": "regular",
+    "headingWeight": "semibold",
+    "lineHeight": "normal"
+  },
+  "tokens": {},
+  "components": {}
+}

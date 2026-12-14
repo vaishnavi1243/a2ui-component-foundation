@@ -1,2 +1,2 @@
-export { CHART_FALLBACK, readChartTheme, toEChartsTheme } from './chartTheme';
-export type { ChartTheme } from './chartTheme';
+export { CHART_FALLBACK, applyChartOptions, readChartTheme, toEChartsTheme } from './chartTheme';
+export type { ChartStyleOptions, ChartTheme } from './chartTheme';

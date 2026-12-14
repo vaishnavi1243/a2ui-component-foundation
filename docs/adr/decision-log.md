@@ -213,3 +213,35 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
   (flex-grow of a child) is accepted but not applied; `checks` (validation rules) are accepted but their errors are not
   shown; Video and AudioPlayer carry no caption track because the specification gives them none.
 - Status: accepted.
+
+## ADR-0021 Themes are a validated configuration object applied through CSS variables, edited by the playground
+
+- Context: the playground could switch between three CSS files and set three variables. The request was a Radix-style
+  theme playground (colour, appearance, radius, scaling, panel background, typography, per-component styling) and, as a
+  hard requirement, a way for another application to apply what the playground exports without the playground and
+  without recreating styles.
+- Decision: three layers. (1) The components are unchanged in behaviour and read only CSS variables (`--primary`,
+  `--radius`, `--spacing`, `--text-*`, and `--a2ui-<component>-<property>` with fallbacks to the old look). (2) The
+  theme layer, `src/theme/config`, holds a versioned `ThemeConfig`, a hand-written validator (`parseThemeConfig`, no
+  schema library in the main entry), and a pure `resolveTheme(config)` that derives every required token for light and
+  dark from intent values (accent and neutral colours, role overrides, radius step, scale, type) using OKLCH, with
+  contrast-checked foregrounds. `ThemeProvider` writes the result as properties on its element through the style object
+  (no inline style attribute, so it works under a strict CSP; charts re-read on the resulting mutation), or on `<html>`.
+  `themeToCss` produces the same as a stylesheet. (3) The playground owns the controls, live preview, scoping of a
+  component override to one preview, saved themes (browser storage), import and export; it adds no styling code of its
+  own and previews the registered components, not copies.
+- Choices: scaling overrides Tailwind's own `--spacing` and `--text-*` variables on the themed subtree, so every
+  utility scales, with no browser zoom or transform. Radius has two tokens, `--radius` for containers and
+  `--radius-control` for buttons and inputs, so `Full` makes controls pills while cards stay rounded. Translucent panels
+  set the card and popover surfaces to an alpha colour and a backdrop blur; chart tooltips stay solid. Charts take an
+  adapter beside the variables: `readChartTheme(element, kind)` reads per-chart options, `toEChartsTheme` applies the
+  generic ones, and `applyChartOptions` adjusts legend position, bar width and line style of the built option. Only
+  properties a component genuinely supports are in `COMPONENT_STYLE_SCHEMA`; anything else follows the global theme.
+  Existing CSS design-system files are untouched and still work without a provider.
+- Unsupported or poor choices, recorded: arbitrary pixel values inside charts (some mark sizes) do not scale; a legend
+  moved to a side or the bottom reserves space only in charts whose builder sets a grid; per-component colours on
+  Notice, Alert, Tabs and Modal are not offered (they follow the status and brand colours, which are themeable);
+  "System" appearance cannot be previewed side by side with light or dark; a per-instance override (two KPI cards styled
+  differently on one page) is not offered, because an override applies to every instance under a provider (nest a
+  `ThemeProvider` or a variable on a wrapper for that).
+- Status: accepted.

@@ -11,7 +11,7 @@ describe('Card', () => {
     );
     const card = screen.getByTestId('kpi');
     expect(card).toHaveTextContent('Revenue');
-    expect(card.className).toContain('bg-card');
+    expect(card.className).toContain('var(--card)');
     expect(card.className).toContain('gap-1');
   });
 });

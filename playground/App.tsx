@@ -1,11 +1,24 @@
 import { useCallback, useMemo, useState } from 'react';
 import { A2uiSurface, RendererKind, basicComponentSchemas, kindOfComponent } from '../src/a2ui';
-import { Alert, AlertTone, Button, ButtonSize, ButtonVariant } from '../src';
+import {
+  Alert,
+  AlertTone,
+  Button,
+  ButtonSize,
+  ButtonVariant,
+  ThemeProvider,
+  resolveTheme,
+  styleKeyFor,
+} from '../src';
 import { SAMPLES, SampleGroup } from '../examples/samples';
 import { DESCRIPTIONS } from './descriptions';
 import { PropsTable } from './PropsTable';
 import { Tabs } from './Tabs';
-import { PROJECT_OVERRIDE, THEMES, ThemeName } from './themes';
+import { ComponentPanel, OverrideScope } from './theme/ComponentPanel';
+import { ComponentScope } from './theme/ComponentScope';
+import { Gallery } from './theme/Gallery';
+import { ThemePanel } from './theme/ThemePanel';
+import { useThemeConfig } from './theme/useThemeConfig';
 import { DOCUMENT, useSurface } from './useSurface';
 
 const GROUPS = Object.values(SampleGroup);
@@ -26,11 +39,34 @@ const groupHeading = (group: SampleGroup): string =>
   group === SampleGroup.Official ? group : `Custom: ${group}`;
 const pretty = (value: unknown): string => JSON.stringify(value, null, 2);
 
+enum View {
+  Components = 'components',
+  Gallery = 'gallery',
+}
+enum PanelTab {
+  Global = 'global',
+  Component = 'component',
+}
+const VIEWS = [
+  { id: View.Components, label: 'Components' },
+  { id: View.Gallery, label: 'Theme gallery' },
+] as const;
+const PANEL_TABS = [
+  { id: PanelTab.Global, label: 'Global theme' },
+  { id: PanelTab.Component, label: 'Component' },
+] as const;
+const prefersDark = (): boolean =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-color-scheme: dark)').matches;
+
 /** Browse every component like a docs page: description, Preview and Code tabs, then what it accepts. */
 export const App = () => {
   const [selected, setSelected] = useState(0);
-  const [theme, setTheme] = useState<ThemeName>(ThemeName.Default);
-  const [override, setOverride] = useState(false);
+  const editor = useThemeConfig();
+  const [view, setView] = useState<View>(View.Components);
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [panelTab, setPanelTab] = useState<PanelTab>(PanelTab.Global);
+  const [scope, setScope] = useState<OverrideScope>(OverrideScope.Preview);
   const [tab, setTab] = useState<string>('preview');
   const sample = SAMPLES[selected] ?? SAMPLES[0];
   const [text, setText] = useState(() => pretty(sample?.components ?? []));
@@ -40,7 +76,16 @@ export const App = () => {
     [],
   );
   const result = useSurface(text, onAction);
-  const style = useMemo(() => (override ? PROJECT_OVERRIDE : {}), [override]);
+  const resolved = useMemo(() => resolveTheme(editor.config, prefersDark()), [editor.config]);
+  // A component override applies to the selected preview only, unless the user chose every instance (or is looking
+  // at the gallery, which shows the theme the way an application receives it).
+  const providerConfig = useMemo(
+    () =>
+      view === View.Gallery || scope === OverrideScope.All
+        ? editor.config
+        : { ...editor.config, components: {} },
+    [editor.config, view, scope],
+  );
 
   const choose = (index: number) => {
     setSelected(index);
@@ -52,51 +97,49 @@ export const App = () => {
 
   return (
     <div
-      data-theme={theme}
-      style={style}
+      data-theme="default"
       className="flex h-screen flex-col overflow-hidden bg-background text-foreground"
       data-testid="playground"
     >
       <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-5">
         <span className="text-lg font-semibold tracking-tight">a2ui foundation</span>
-        <div className="flex items-center gap-4">
-          <label className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
-            <input
-              type="checkbox"
-              checked={override}
-              onChange={(event) => setOverride(event.target.checked)}
-              data-testid="playground-override"
-            />
-            Project override
-          </label>
+        <div className="flex items-center gap-3">
           <div
             role="group"
-            aria-label="Design system"
+            aria-label="View"
             className="flex rounded-md border border-border p-0.5"
-            data-testid="playground-theme"
+            data-testid="playground-view"
           >
-            {THEMES.map((name) => (
+            {VIEWS.map((item) => (
               <button
-                key={name}
+                key={item.id}
                 type="button"
-                aria-pressed={name === theme}
-                onClick={() => setTheme(name)}
-                data-testid={`playground-theme-${name}`}
+                aria-pressed={item.id === view}
+                onClick={() => setView(item.id)}
+                data-testid={`playground-view-${item.id}`}
                 className={
-                  name === theme
+                  item.id === view
                     ? 'rounded border-0 bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground'
                     : 'rounded border-0 bg-transparent px-2.5 py-1 text-xs text-muted-foreground hover:text-foreground'
                 }
               >
-                {name}
+                {item.label}
               </button>
             ))}
           </div>
+          <Button
+            variant={panelOpen ? ButtonVariant.Default : ButtonVariant.Outline}
+            size={ButtonSize.Small}
+            onClick={() => setPanelOpen((open) => !open)}
+            testId="playground-panel-toggle"
+          >
+            Theme panel
+          </Button>
         </div>
       </header>
       <div className="flex min-h-0 flex-1">
         <nav
-          className="hidden w-60 shrink-0 space-y-5 overflow-y-auto border-r border-border p-4 lg:block"
+          className={`w-60 shrink-0 space-y-5 overflow-y-auto border-r border-border p-4 ${view === View.Components ? 'hidden lg:block' : 'hidden'}`}
           data-testid="playground-nav"
         >
           {GROUPS.map((group) => (
@@ -124,93 +167,138 @@ export const App = () => {
             </div>
           ))}
         </nav>
-        <main className="min-w-0 flex-1 overflow-y-auto" data-testid="playground-main">
-          <div className="mx-auto max-w-4xl space-y-6 px-6 py-8">
-            <label className="block lg:hidden">
-              <span className="sr-only">Component</span>
-              <select
-                className="w-full rounded-md border border-input bg-background p-2 text-sm"
-                value={selected}
-                onChange={(event) => choose(Number(event.target.value))}
-                data-testid="playground-select"
-              >
-                {SAMPLES.map((entry, index) => (
-                  <option key={entry.title} value={index}>
-                    {groupHeading(entry.group)}: {entry.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <header className="space-y-2">
-              <p className="flex items-center gap-2 text-sm font-medium text-primary">
-                {sample ? groupHeading(sample.group) : null}
-                {kindOfComponent(component) !== undefined && (
-                  <span
-                    className="rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground"
-                    data-testid="playground-kind"
-                  >
-                    {KIND_LABELS[kindOfComponent(component) ?? RendererKind.Core]}
-                  </span>
-                )}
-              </p>
-              <h1 className="text-3xl font-semibold tracking-tight" data-testid="playground-title">
-                {sample?.title}
-              </h1>
-              <p className="max-w-2xl text-muted-foreground">{DESCRIPTIONS[component]}</p>
-            </header>
-            <Tabs items={TABS} active={tab} onChange={setTab} testId="playground-tabs" />
-            {tab === 'preview' ? (
-              <section className="space-y-4" data-testid="playground-preview">
-                {result.error !== null && (
-                  <Alert tone={AlertTone.Error} testId="playground-error">
-                    {result.error}
-                  </Alert>
-                )}
-                {result.surface !== null && (
-                  <div className="rounded-lg border border-border bg-card p-6">
-                    <A2uiSurface surface={result.surface} />
-                  </div>
-                )}
-                <div className="space-y-1">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    Actions sent
-                  </h3>
-                  <pre
-                    className="min-h-8 overflow-x-auto rounded-md bg-muted p-3 text-xs"
-                    data-testid="playground-actions"
-                  >
-                    {log.length === 0
-                      ? 'none yet; click a follow-up button or a chart bar'
-                      : log.join('\n')}
-                  </pre>
-                </div>
-              </section>
+        <ThemeProvider config={providerConfig} className="min-w-0 flex-1 overflow-y-auto">
+          <main className="min-h-full" data-testid="playground-main">
+            {view === View.Gallery ? (
+              <div className="mx-auto max-w-5xl px-6 py-8">
+                <Gallery />
+              </div>
             ) : (
-              <section className="space-y-2" data-testid="playground-editor">
-                <p className="text-sm text-muted-foreground">
-                  The A2UI components of this surface. Edit them and switch back to Preview to see
-                  the result.
-                </p>
-                {result.error !== null && (
-                  <Alert tone={AlertTone.Error} testId="playground-error">
-                    {result.error}
-                  </Alert>
+              <div className="mx-auto max-w-4xl space-y-6 px-6 py-8">
+                <label className="block lg:hidden">
+                  <span className="sr-only">Component</span>
+                  <select
+                    className="w-full rounded-md border border-input bg-background p-2 text-sm"
+                    value={selected}
+                    onChange={(event) => choose(Number(event.target.value))}
+                    data-testid="playground-select"
+                  >
+                    {SAMPLES.map((entry, index) => (
+                      <option key={entry.title} value={index}>
+                        {groupHeading(entry.group)}: {entry.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <header className="space-y-2">
+                  <p className="flex items-center gap-2 text-sm font-medium text-primary">
+                    {sample ? groupHeading(sample.group) : null}
+                    {kindOfComponent(component) !== undefined && (
+                      <span
+                        className="rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground"
+                        data-testid="playground-kind"
+                      >
+                        {KIND_LABELS[kindOfComponent(component) ?? RendererKind.Core]}
+                      </span>
+                    )}
+                  </p>
+                  <h1
+                    className="text-3xl font-semibold tracking-tight"
+                    data-testid="playground-title"
+                  >
+                    {sample?.title}
+                  </h1>
+                  <p className="max-w-2xl text-muted-foreground">{DESCRIPTIONS[component]}</p>
+                </header>
+                <Tabs items={TABS} active={tab} onChange={setTab} testId="playground-tabs" />
+                {tab === 'preview' ? (
+                  <section className="space-y-4" data-testid="playground-preview">
+                    {result.error !== null && (
+                      <Alert tone={AlertTone.Error} testId="playground-error">
+                        {result.error}
+                      </Alert>
+                    )}
+                    {result.surface !== null && (
+                      <div
+                        className="rounded-lg border border-border bg-card p-6"
+                        data-testid="playground-surface"
+                      >
+                        <ComponentScope
+                          config={editor.config}
+                          componentKey={
+                            scope === OverrideScope.Preview ? styleKeyFor(component) : null
+                          }
+                        >
+                          <A2uiSurface surface={result.surface} />
+                        </ComponentScope>
+                      </div>
+                    )}
+                    <div className="space-y-1">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        Actions sent
+                      </h3>
+                      <pre
+                        className="min-h-8 overflow-x-auto rounded-md bg-muted p-3 text-xs"
+                        data-testid="playground-actions"
+                      >
+                        {log.length === 0
+                          ? 'none yet; click a follow-up button or a chart bar'
+                          : log.join('\n')}
+                      </pre>
+                    </div>
+                  </section>
+                ) : (
+                  <section className="space-y-2" data-testid="playground-editor">
+                    <p className="text-sm text-muted-foreground">
+                      The A2UI components of this surface. Edit them and switch back to Preview to
+                      see the result.
+                    </p>
+                    {result.error !== null && (
+                      <Alert tone={AlertTone.Error} testId="playground-error">
+                        {result.error}
+                      </Alert>
+                    )}
+                    <textarea
+                      className="h-[60vh] w-full rounded-lg border border-border bg-muted p-4 font-mono text-xs text-foreground"
+                      value={text}
+                      spellCheck={false}
+                      onChange={(event) => setText(event.target.value)}
+                      data-testid="playground-json"
+                    />
+                  </section>
                 )}
-                <textarea
-                  className="h-[60vh] w-full rounded-lg border border-border bg-muted p-4 font-mono text-xs text-foreground"
-                  value={text}
-                  spellCheck={false}
-                  onChange={(event) => setText(event.target.value)}
-                  data-testid="playground-json"
-                />
-              </section>
+                <section className="space-y-3">
+                  <h2 className="text-xl font-semibold tracking-tight">Properties</h2>
+                  <PropsTable schema={schemaOf(component)} />
+                </section>
+              </div>
             )}
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Properties</h2>
-              <PropsTable schema={schemaOf(component)} />
-            </section>
-          </div>
-        </main>
+          </main>
+        </ThemeProvider>
+        {panelOpen ? (
+          <aside
+            aria-label="Theme"
+            className="hidden w-80 shrink-0 overflow-y-auto border-l border-border bg-background px-4 md:block"
+            data-testid="theme-aside"
+          >
+            <Tabs
+              items={PANEL_TABS}
+              active={panelTab}
+              onChange={(id) => setPanelTab(id as PanelTab)}
+              testId="theme-panel-tabs"
+            />
+            {panelTab === PanelTab.Global ? (
+              <ThemePanel editor={editor} resolved={resolved} />
+            ) : (
+              <ComponentPanel
+                editor={editor}
+                component={view === View.Components ? component : null}
+                scope={scope}
+                onScopeChange={setScope}
+              />
+            )}
+          </aside>
+        ) : null}
       </div>
     </div>
   );

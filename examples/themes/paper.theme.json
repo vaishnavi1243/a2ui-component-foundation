@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Paper",
+  "appearance": "light",
+  "accent": "#a6cfa2",
+  "neutral": "#6b7a6a",
+  "colors": {
+    "light": {
+      "border": "#dce8da"
+    },
+    "dark": {}
+  },
+  "radius": "none",
+  "scaling": 100,
+  "panelBackground": "solid",
+  "typography": {
+    "fontFamily": "sans",
+    "baseSize": 14,
+    "headingScale": "default",
+    "bodyWeight": "regular",
+    "headingWeight": "semibold",
+    "lineHeight": "normal"
+  },
+  "tokens": {},
+  "components": {}
+}

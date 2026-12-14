@@ -13,13 +13,17 @@ TARBALL="$(ls "$WORK"/a2ui-component-foundation-*.tgz)"
 
 cp -R examples/consumer "$WORK/consumer"
 cp tests/fixtures/a2ui-analytics-catalog.v1.json "$WORK/consumer/src/catalogue.json"
+# The theme the consumer applies is the one exported from the playground, copied as a plain file.
+cp examples/themes/acme.theme.json "$WORK/consumer/src/acme.theme.json"
 cd "$WORK/consumer"
 pnpm add "$TARBALL" >/dev/null
 pnpm typecheck
 pnpm build
 
-grep -q "data-theme=.arka." dist/index.html || { echo "FAIL: theme attribute missing"; exit 1; }
-CSS="$(cat dist/assets/*.css)"
-echo "$CSS" | grep -Eq 'data-theme=.?midnight' || { echo "FAIL: midnight theme not in the build"; exit 1; }
-echo "$CSS" | grep -Eq 'data-theme=.?arka' || { echo "FAIL: arka theme not in the build"; exit 1; }
-echo "OK: the packed package installs, type-checks and builds in a separate project"
+# The consumer depends on the package only: no import of the playground or of this repository's sources.
+if grep -rEq "from '[^']*(playground|\.\./|a2ui-component-foundation/src)" src; then
+  echo "FAIL: the consumer reaches into the playground or the sources"; exit 1
+fi
+grep -q -- '--a2ui-kpi-card-padding' dist/assets/*.css || { echo "FAIL: component style variables missing from the stylesheet"; exit 1; }
+grep -q '#7c3aed' dist/assets/*.js || { echo "FAIL: the exported theme is not in the build"; exit 1; }
+echo "OK: the packed package installs, type-checks and builds in a separate project, with a playground-exported theme"

@@ -22,12 +22,14 @@
       "types": "./dist/types/a2ui/index.d.ts",
       "import": "./dist/a2ui.js"
     },
-    "./tailwind.css": "./styles/tailwind.css"
+    "./tailwind.css": "./styles/tailwind.css",
+    "./theme.schema.json": "./schema/theme.schema.json"
   },
   "files": [
     "dist",
     "styles/tailwind.css",
-    "styles/themes"
+    "styles/themes",
+    "schema"
   ],
   "scripts": {
     "build": "pnpm build:js && pnpm build:css",
@@ -41,7 +43,8 @@
     "playground": "vite --config playground/vite.config.ts",
     "build:playground": "vite build --config playground/vite.config.ts --outDir ../dist-playground --emptyOutDir",
     "verify:consumer": "scripts/verify-consumer.sh",
-    "docs:components": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/generate-docs.ts"
+    "docs:components": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/generate-docs.ts",
+    "theme:files": "UPDATE_THEME_FILES=1 vitest run tests/themeFiles.test.ts"
   },
   "dependencies": {
     "@a2ui/react": "0.15.0",

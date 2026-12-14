@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Midnight",
+  "appearance": "dark",
+  "accent": "#818cf8",
+  "neutral": "#6b7280",
+  "colors": {
+    "light": {},
+    "dark": {}
+  },
+  "radius": "large",
+  "scaling": 100,
+  "panelBackground": "solid",
+  "typography": {
+    "fontFamily": "sans",
+    "baseSize": 14,
+    "headingScale": "default",
+    "bodyWeight": "regular",
+    "headingWeight": "semibold",
+    "lineHeight": "normal"
+  },
+  "tokens": {},
+  "components": {}
+}

@@ -3,26 +3,46 @@ import { cn } from '../../primitives';
 // `reveal-stagger` (theme.css) shows the answer's parts one after another, not all at once.
 export const surfaceStyles = cn('flex flex-col gap-4 reveal-stagger');
 export const textStyles = cn('text-base');
-export const kpiTitleStyles = cn('text-lg font-semibold');
+export const kpiTitleStyles = cn(
+  'text-[length:var(--a2ui-kpi-card-title-size,var(--text-lg))] leading-[var(--text-lg--line-height)] font-semibold',
+);
 export const kpiSubtitleStyles = cn('text-sm text-muted-foreground');
 export const kpiListStyles = cn('mt-3 grid gap-2 sm:grid-cols-3');
 export const kpiItemStyles = cn('flex flex-col rounded-md bg-muted px-3 py-2');
-export const kpiLabelStyles = cn('text-xs font-medium uppercase text-muted-foreground');
-export const kpiDeltaStyles = cn('mt-3 flex items-center gap-2 text-sm tabular-nums');
+export const kpiLabelStyles = cn(
+  'text-[length:var(--a2ui-kpi-card-label-size,var(--text-xs))] leading-[var(--text-xs--line-height)] font-medium uppercase text-muted-foreground',
+);
+export const kpiDeltaStyles = cn(
+  'mt-3 flex items-center gap-2 text-[length:var(--a2ui-kpi-card-delta-size,var(--text-sm))] leading-[var(--text-sm--line-height)] tabular-nums',
+  'text-[color:var(--a2ui-kpi-card-delta-color,inherit)]',
+);
 export const kpiDeltaValueStyles = cn('font-mono font-medium');
 export const kpiDeltaLabelStyles = cn('text-muted-foreground');
-export const kpiValueStyles = cn('font-mono text-sm tabular-nums');
+export const kpiValueStyles = cn(
+  'font-mono text-[length:var(--a2ui-kpi-card-value-size,var(--text-sm))] leading-[var(--text-sm--line-height)] tabular-nums',
+);
 // A wide table scrolls inside its own box, never the page; the box takes focus so the keyboard can scroll it.
 export const tableScrollStyles = cn(
   'max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring',
 );
-export const tableStyles = cn('w-full border-collapse text-sm');
+export const tableStyles = cn(
+  'w-full border-collapse text-[length:var(--a2ui-data-table-font-size,var(--text-sm))] leading-[var(--text-sm--line-height)]',
+  'bg-[color:var(--a2ui-data-table-background,transparent)]',
+);
 export const tableCaptionStyles = cn('pb-2 text-left text-sm text-muted-foreground');
-export const headLeftStyles = cn('border-b border-border py-1 text-left font-medium');
-export const headRightStyles = cn('border-b border-border py-1 pl-4 text-right font-medium');
-export const cellLeftStyles = cn('border-b border-border py-1 text-left');
+export const headLeftStyles = cn(
+  'border-b border-[color:var(--a2ui-data-table-divider-color,var(--border))] py-[var(--a2ui-data-table-density,calc(var(--spacing)*1))] text-left font-medium',
+  'bg-[color:var(--a2ui-data-table-header-background,transparent)] text-[color:var(--a2ui-data-table-header-color,inherit)]',
+);
+export const headRightStyles = cn(
+  'border-b border-[color:var(--a2ui-data-table-divider-color,var(--border))] py-[var(--a2ui-data-table-density,calc(var(--spacing)*1))] pl-[var(--a2ui-data-table-cell-padding-x,calc(var(--spacing)*4))] text-right font-medium',
+  'bg-[color:var(--a2ui-data-table-header-background,transparent)] text-[color:var(--a2ui-data-table-header-color,inherit)]',
+);
+export const cellLeftStyles = cn(
+  'border-b border-[color:var(--a2ui-data-table-divider-color,var(--border))] py-[var(--a2ui-data-table-density,calc(var(--spacing)*1))] text-left',
+);
 export const cellRightStyles = cn(
-  'border-b border-border py-1 pl-4 text-right font-mono tabular-nums',
+  'border-b border-[color:var(--a2ui-data-table-divider-color,var(--border))] py-[var(--a2ui-data-table-density,calc(var(--spacing)*1))] pl-[var(--a2ui-data-table-cell-padding-x,calc(var(--spacing)*4))] text-right font-mono tabular-nums',
 );
 // `relative` and `overflow-clip` (both axes, so a long table never stretches the page) keep the screen-reader-only values table inside its figure: an absolutely positioned
 // table would otherwise be placed against a distant ancestor and widen the page.
@@ -36,7 +56,12 @@ export const chartTrackStyles = cn('h-4 rounded bg-muted');
 export const chartBarStyles = cn('h-4 rounded bg-primary');
 export const chartValueStyles = cn('text-right font-mono tabular-nums');
 export const chartUnitStyles = cn('text-xs text-muted-foreground');
-export const kpiCardStyles = cn('p-4');
+export const kpiCardStyles = cn(
+  'max-w-[var(--a2ui-kpi-card-max-width,none)] p-[var(--a2ui-kpi-card-padding,var(--a2ui-card-padding,calc(var(--spacing)*4)))]',
+  'rounded-[var(--a2ui-kpi-card-radius,var(--a2ui-card-radius,var(--radius-lg)))]',
+  'bg-[color:var(--a2ui-kpi-card-background,var(--a2ui-card-background,var(--card)))]',
+  'border-[color:var(--a2ui-kpi-card-border-color,var(--a2ui-card-border-color,var(--border)))]',
+);
 export const chartBarFillStyles = cn('block h-4 rounded bg-primary');
 export const chartCanvasStyles = cn('h-64 w-full');
 export const drawableChartCanvasStyles = cn('h-64 w-full cursor-crosshair touch-none');

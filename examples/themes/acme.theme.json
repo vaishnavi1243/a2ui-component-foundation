@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Acme",
+  "appearance": "system",
+  "accent": "#7c3aed",
+  "neutral": "#78716c",
+  "colors": {
+    "light": {},
+    "dark": {}
+  },
+  "radius": "large",
+  "scaling": 105,
+  "panelBackground": "translucent",
+  "typography": {
+    "fontFamily": "sans",
+    "baseSize": 14,
+    "headingScale": "large",
+    "bodyWeight": "regular",
+    "headingWeight": "bold",
+    "lineHeight": "normal"
+  },
+  "tokens": {},
+  "components": {
+    "KpiCard": {
+      "padding": "1.5rem",
+      "valueSize": "1.125rem"
+    },
+    "Button": {
+      "height": "2.5rem"
+    },
+    "LineChart": {
+      "lineWidth": "3",
+      "gridVisible": "false"
+    }
+  }
+}

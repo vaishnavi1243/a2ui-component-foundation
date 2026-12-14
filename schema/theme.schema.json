@@ -1,0 +1,1904 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2ui-component-foundation/theme.schema.json",
+  "title": "A2UI component foundation theme",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "appearance": {
+      "enum": [
+        "light",
+        "dark",
+        "system"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "neutral": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "textSecondary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "border": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "success": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "warning": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "error": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "info": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "dark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "textSecondary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "border": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "success": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "warning": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "error": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "info": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "radius": {
+      "enum": [
+        "none",
+        "small",
+        "medium",
+        "large",
+        "full"
+      ]
+    },
+    "scaling": {
+      "enum": [
+        90,
+        95,
+        100,
+        105,
+        110
+      ]
+    },
+    "panelBackground": {
+      "enum": [
+        "solid",
+        "translucent"
+      ]
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontFamily": {
+          "enum": [
+            "sans",
+            "serif",
+            "mono"
+          ]
+        },
+        "baseSize": {
+          "enum": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "headingScale": {
+          "enum": [
+            "compact",
+            "default",
+            "large"
+          ]
+        },
+        "bodyWeight": {
+          "enum": [
+            "regular",
+            "medium"
+          ]
+        },
+        "headingWeight": {
+          "enum": [
+            "medium",
+            "semibold",
+            "bold"
+          ]
+        },
+        "lineHeight": {
+          "enum": [
+            "tight",
+            "normal",
+            "relaxed"
+          ]
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Raw design-token overrides, applied last.",
+      "propertyNames": {
+        "pattern": "^--[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "KpiCard": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "padding": {
+              "type": "string",
+              "description": "Padding"
+            },
+            "radius": {
+              "type": "string",
+              "description": "Radius"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "borderColor": {
+              "type": "string",
+              "description": "Border colour"
+            },
+            "titleSize": {
+              "type": "string",
+              "description": "Title size"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "valueSize": {
+              "type": "string",
+              "description": "Value size"
+            },
+            "deltaSize": {
+              "type": "string",
+              "description": "Trend size"
+            },
+            "deltaColor": {
+              "type": "string",
+              "description": "Trend colour"
+            }
+          }
+        },
+        "DataTable": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fontSize": {
+              "type": "string",
+              "description": "Font size"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "headerBackground": {
+              "type": "string",
+              "description": "Header background"
+            },
+            "headerColor": {
+              "type": "string",
+              "description": "Header text"
+            },
+            "density": {
+              "enum": [
+                "compact",
+                "normal",
+                "comfortable"
+              ],
+              "description": "Density"
+            },
+            "cellPaddingX": {
+              "type": "string",
+              "description": "Column gap"
+            },
+            "dividerColor": {
+              "type": "string",
+              "description": "Divider colour"
+            }
+          }
+        },
+        "Button": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "paddingX": {
+              "type": "string",
+              "description": "Horizontal padding"
+            },
+            "radius": {
+              "type": "string",
+              "description": "Radius"
+            },
+            "fontSize": {
+              "type": "string",
+              "description": "Font size"
+            },
+            "fontWeight": {
+              "enum": [
+                "400",
+                "500",
+                "600",
+                "700"
+              ],
+              "description": "Font weight"
+            }
+          }
+        },
+        "TextField": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "paddingY": {
+              "type": "string",
+              "description": "Vertical padding"
+            },
+            "paddingX": {
+              "type": "string",
+              "description": "Horizontal padding"
+            },
+            "radius": {
+              "type": "string",
+              "description": "Radius"
+            },
+            "fontSize": {
+              "type": "string",
+              "description": "Font size"
+            },
+            "borderColor": {
+              "type": "string",
+              "description": "Border colour"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            }
+          }
+        },
+        "Card": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "padding": {
+              "type": "string",
+              "description": "Padding"
+            },
+            "radius": {
+              "type": "string",
+              "description": "Radius"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "borderColor": {
+              "type": "string",
+              "description": "Border colour"
+            },
+            "shadow": {
+              "enum": [
+                "none",
+                "small",
+                "medium"
+              ],
+              "description": "Shadow"
+            }
+          }
+        },
+        "Chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "BarChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "barWidth": {
+              "type": "string",
+              "description": "Bar width"
+            },
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "LineChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lineWidth": {
+              "type": "string",
+              "description": "Line thickness"
+            },
+            "symbolSize": {
+              "type": "string",
+              "description": "Point size"
+            },
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "DonutChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "WaterfallChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "TreemapChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "ScatterChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "HeatmapChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "StackedBarChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "barWidth": {
+              "type": "string",
+              "description": "Bar width"
+            },
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "GaugeChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "BulletChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "RadarChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "PictogramChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "BubbleChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "SankeyChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "BumpChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "SunburstChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "BarRaceChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "YouDrawItChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
+        "PackedBubbleChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        }
+      }
+    }
+  }
+}

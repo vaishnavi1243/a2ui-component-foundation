@@ -12,15 +12,16 @@ const sameTheme = (a: ChartTheme, b: ChartTheme): boolean =>
  * The chart theme for the element behind `ref`, read when it mounts and again whenever the theme attribute, class
  * or style changes on an ancestor (or the theme attribute or class on the element), so switching design systems
  * restyles charts without a reload. The returned object only changes when a token value does, so a chart is not
- * rebuilt by unrelated attribute changes. Null until the element exists.
+ * rebuilt by unrelated attribute changes. `kind` (the chart's catalogue component name) selects that chart's own
+ * style options. Null until the element exists.
  */
-export const useChartTheme = (ref: RefObject<Element | null>): ChartTheme | null => {
+export const useChartTheme = (ref: RefObject<Element | null>, kind?: string): ChartTheme | null => {
   const [theme, setTheme] = useState<ChartTheme | null>(null);
   useEffect(() => {
     const element = ref.current;
     if (element === null) return undefined;
     const refresh = () => {
-      const next = readChartTheme(element);
+      const next = readChartTheme(element, kind);
       setTheme((current) => (current !== null && sameTheme(current, next) ? current : next));
     };
     refresh();
@@ -30,6 +31,6 @@ export const useChartTheme = (ref: RefObject<Element | null>): ChartTheme | null
       observer.observe(node, { attributes: true, attributeFilter: THEME_ATTRIBUTES });
     }
     return () => observer.disconnect();
-  }, [ref]);
+  }, [ref, kind]);
   return theme;
 };

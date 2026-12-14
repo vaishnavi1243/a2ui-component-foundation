@@ -1,10 +1,10 @@
 import type { EChartsCoreOption, EChartsType } from 'echarts/core';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { withFocus, type ChartEvent, type LinkedBinding } from './linkedHighlight';
 import type { MorphBinding } from './packedBubbleMorph';
 import { loadECharts } from './echartsLoader';
 import { whenVisible } from './whenVisible';
-import { toEChartsTheme, useChartTheme, type ChartTheme } from '../../theme';
+import { applyChartOptions, toEChartsTheme, useChartTheme, type ChartTheme } from '../../theme';
 
 /**
  * Draws a catalogue chart into the returned ref's element with ECharts (SVG renderer). `part` is
@@ -16,6 +16,13 @@ import { toEChartsTheme, useChartTheme, type ChartTheme } from '../../theme';
  * the chart first as the previous step ended and then as it should be, so the marks move between
  * the two (a story's chart that changes layout from one step to the next).
  */
+/** The catalogue component name of a chart part, which selects the chart's own style options. */
+const kindOf = (part: unknown): string | undefined => {
+  const type =
+    typeof part === 'object' && part !== null ? (part as { type?: unknown }).type : undefined;
+  return typeof type === 'string' ? type : undefined;
+};
+
 export const useChart = <Part>(
   part: Part,
   buildOption: (part: Part, theme: ChartTheme) => EChartsCoreOption,
@@ -25,7 +32,21 @@ export const useChart = <Part>(
 ) => {
   const host = useRef<HTMLDivElement>(null);
   // Read from the chart's own element, so it follows the design system around it and redraws when that changes.
-  const theme = useChartTheme(host);
+  const theme = useChartTheme(host, kindOf(part));
+  // A theme's size and background for this chart are set on the drawing element before ECharts measures it.
+  const geometry = theme?.options;
+  useLayoutEffect(() => {
+    const element = host.current;
+    if (!element) return undefined;
+    const set = (property: string, value: string | undefined) => {
+      if (value) element.style.setProperty(property, value);
+      else element.style.removeProperty(property);
+    };
+    set('height', geometry?.height);
+    set('max-width', geometry?.maxWidth);
+    set('background', geometry?.background);
+    return undefined;
+  }, [geometry?.height, geometry?.maxWidth, geometry?.background]);
   const instance = useRef<EChartsType | null>(null);
   const binding = useRef(linked);
   useEffect(() => {
@@ -47,7 +68,7 @@ export const useChart = <Part>(
         // sweeping round) is seen and not spent below the fold.
         const draw = () => {
           instance.current = chart;
-          const option = buildOption(part, theme);
+          const option = applyChartOptions(buildOption(part, theme), theme.options);
           const start = morph?.from(theme);
           chart.setOption(
             binding.current ? withFocus(option, binding.current.focus) : (start ?? option),

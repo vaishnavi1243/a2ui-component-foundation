@@ -35,6 +35,6 @@ pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
-See [docs/theming.md](docs/theming.md) for design systems and overrides.
+See [docs/theming.md](docs/theming.md) for design systems and overrides, and [docs/theme-api.md](docs/theme-api.md) for the theme provider, the exported-theme file format and the playground's theme panel.
 
 More: [getting started](docs/getting-started.md), [components](docs/components.md), [theming](docs/theming.md).
