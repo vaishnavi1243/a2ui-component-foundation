@@ -4,7 +4,7 @@ import { cn } from '../cn';
 export const buttonVariants = cva(
   cn(
     'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-sm font-medium',
-    'rounded-md outline-none transition-colors',
+    'rounded-md border border-transparent bg-transparent outline-none transition-colors',
     'focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
   ),
   {

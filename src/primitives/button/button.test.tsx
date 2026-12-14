@@ -38,3 +38,18 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 });
+
+describe('Button without a CSS reset', () => {
+  it('sets its own border and background, so a browser default never shows through', () => {
+    render(<Button variant={ButtonVariant.Ghost}>Plain</Button>);
+    const classes = screen.getByRole('button').className;
+    expect(classes).toContain('border-transparent');
+    expect(classes).toContain('bg-transparent');
+  });
+
+  it('lets a variant replace that default', () => {
+    render(<Button>Primary</Button>);
+    expect(screen.getByRole('button').className).toContain('bg-primary');
+    expect(screen.getByRole('button').className).not.toContain('bg-transparent');
+  });
+});

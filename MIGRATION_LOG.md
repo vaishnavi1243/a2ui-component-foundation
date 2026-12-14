@@ -226,3 +226,22 @@ SDK, zod 3 and the catalogue schema code, which a registry cannot remove.
 
 Known limitation: granularity follows the part files (for example Donut, Gauge and Heatmap share one chunk), not one
 chunk per component.
+
+## 2026-12-14 Playground redesigned after Tremor's docs page
+
+Referenced https://www.tremor.so/docs/visualizations/area-chart (not copied): each component is now a docs page with a
+category eyebrow, large title, one-line description, Preview and Code tabs, the framed preview, the actions the surface
+sent, and a Properties table (name, required, type) read from the catalogue document. The design system is a segmented
+control in a top bar next to the project-override toggle; the sidebar scrolls on its own and becomes a select on narrow
+screens. Tokens only, so all three themes restyle the page itself.
+
+Defect found and fixed: `Button` relied on a CSS reset for its border and background, so without one (the library ships
+none) the browser's native button chrome showed on ghost buttons. `Button` now sets `border-transparent bg-transparent`
+itself, and a variant's own classes replace them (tests added).
+
+Shared: `examples/catalogueProps.ts` (property reading) now serves both the playground and the generated docs; the docs
+are byte-identical. Checked in the browser at 1280 wide (default and midnight themes, Code edit shows in Preview, no
+console errors).
+
+Known: the line chart's target label ("Target") is clipped at the right edge of the plot. That is the renderer's own
+grid margin, unchanged from ARKA, and not addressed here.

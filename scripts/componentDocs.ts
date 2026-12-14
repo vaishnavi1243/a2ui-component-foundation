@@ -4,26 +4,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { propRows } from '../examples/catalogueProps.ts';
 import { SAMPLES } from '../examples/samples/samples.ts';
 
 type Schema = Record<string, unknown>;
 
 const ROOT = join(import.meta.dirname, '..');
-const HIDDEN_PROPS = new Set(['component', 'id']);
-
-const isSchema = (value: unknown): value is Schema =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const describeType = (schema: unknown): string => {
-  if (!isSchema(schema)) return 'any';
-  if (typeof schema.$ref === 'string') return schema.$ref.split('/').pop() ?? 'any';
-  if ('const' in schema) return JSON.stringify(schema.const);
-  if (Array.isArray(schema.enum))
-    return schema.enum.map((value) => JSON.stringify(value)).join(' or ');
-  if (schema.type === 'array') return `list of ${describeType(schema.items)}`;
-  if (schema.type === 'object' && isSchema(schema.properties)) return 'object';
-  return typeof schema.type === 'string' ? schema.type : 'any';
-};
 
 const PROP_NOTES: Record<string, string> = {
   DynamicString: 'text, or a `@path` binding to text',
@@ -54,15 +40,9 @@ export const renderComponentDocs = (): string => {
     lines.push(`| [${name}](#${name.toLowerCase()}) | ${group} |`);
   }
   for (const [name, schema] of Object.entries(document.components)) {
-    const properties = isSchema(schema.properties) ? schema.properties : {};
-    const required = new Set(Array.isArray(schema.required) ? schema.required : []);
     lines.push('', `## ${name}`, '', '| Property | Required | Type |', '| --- | --- | --- |');
-    for (const [prop, definition] of Object.entries(properties)) {
-      if (HIDDEN_PROPS.has(prop)) continue;
-      lines.push(
-        `| \`${prop}\` | ${required.has(prop) ? 'yes' : 'no'} | ${describeType(definition)} |`,
-      );
-    }
+    for (const row of propRows(schema))
+      lines.push(`| \`${row.name}\` | ${row.required ? 'yes' : 'no'} | ${row.type} |`);
     const samples = SAMPLES.filter((sample) =>
       sample.components.some(
         (component) => component.component === name && component.id === 'root',
