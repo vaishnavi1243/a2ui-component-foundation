@@ -8,7 +8,7 @@ ARKA is the first consumer. It does not own this implementation, and this reposi
 
 ## Status
 
-Phase 1 (audit and architecture proposal) is complete. Nothing is built yet.
+Phase 1 (audit) is complete and the architecture was revised on 2026-12-14 (one repository, one package, themes in the same repository). Phase 2 (foundation build, themes, chart theme bridge) is in progress.
 
 - [Phase 1 audit](docs/architecture/phase-1-audit.md): inventory, dependencies, rendering flow, styling.
 - [Proposed architecture](docs/architecture/proposed-architecture.md): layout, distribution, registry, tokens, mapping.

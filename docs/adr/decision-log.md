@@ -7,7 +7,7 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 
 - Context: the foundation must build, test and run without ARKA.
 - Decision: a separate git repository at `/Users/vaishnavi/development/a2ui-component-foundation`, its own history,
-  its own pnpm workspace. No remote yet; publishing commands are in the README.
+  one package (not a workspace, ADR-0011). No remote yet; publishing commands are in the README.
 - Consequences: ARKA consumes it as a dependency; nothing in the foundation may import an ARKA path.
 - Status: accepted.
 
@@ -19,7 +19,7 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 - Consequences: ARKA's existing generated UI keeps rendering; the Catalog Service remains the owner of definitions.
 - Status: accepted.
 
-## ADR-0003 Two distribution channels: versioned packages and source-first components
+## ADR-0003 Two distribution channels: versioned packages and source-first components (superseded)
 
 - Context: the requirement asks for shadcn-style source ownership, and also for ARKA to stop owning the implementation.
   A copy model puts a copy of every adopted component back in ARKA, which contradicts "remove duplicated reusable
@@ -30,13 +30,13 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
   other projects adopt by copy. The same sources feed both, so there is one implementation.
 - Consequences: a build target that emits the registry sources as a package must exist (Phase 2/3). ARKA can later
   switch to copy-adoption without changing component code.
-- Status: needs confirmation (the alternative is ARKA also adopting by copy, accepting that ARKA owns local copies).
+- Status: superseded on 2026-12-14 by ADR-0011 to ADR-0013 (single repository, one package, no CLI for now).
 
 ## ADR-0004 The v1.0 bridge stays a pre-built artefact
 
 - Context: `@a2ui/react` needs zod 3; ARKA's app uses zod 4. ARKA solves it by shipping `@arka/a2ui-catalog` built.
-- Decision: `packages/core` keeps the bridge in a built, versioned package with zod 3 bundled; it is not copied as source.
-- Consequences: the bridge is not source-first; components it wraps are.
+- Decision: the A2UI libraries and zod 3 are bundled into the foundation's built output (`src/a2ui`), never copied as source.
+- Consequences: a consumer on zod 4 is unaffected, as ARKA's app is today.
 - Status: accepted.
 
 ## ADR-0005 Catalogue Service client and pin stay in ARKA
@@ -57,7 +57,7 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 ## ADR-0007 The foundation ships its own minimal primitives
 
 - Context: the renderer uses only `Button`, `Alert`, `AlertTone`, `Card` and `cn` from `@arka/ui`.
-- Decision: the foundation carries its own small, token-driven copies (shadcn-style) and never depends on `@arka/ui`.
+- Decision: the foundation carries its own small, token-driven copies (shadcn-style) in `src/primitives` and never depends on `@arka/ui`.
 - Consequences: ARKA's Button and the foundation's Button may diverge visually until ARKA's theme is applied; the ARKA
   theme exists to remove that difference.
 - Status: accepted.
@@ -82,8 +82,49 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 
 ## ADR-0010 ARKA changes need a task ID and a branch
 
-- Context: ARKA's rules require a confirmed TASK ID before any branch or commit, and `feature/forecasting` and the
-  current branch hold uncommitted work from another effort.
+- Context: ARKA's rules require a confirmed TASK ID before any branch or commit, and the current ARKA branch holds
+  uncommitted work from another effort.
 - Decision: Phase 6 (changing ARKA) does not start until a TASK ID is confirmed and a branch is chosen. Phases 1 to 5
   touch only the new repository.
 - Status: needs confirmation (TASK ID and branch for Phase 6).
+
+## ADR-0011 One repository, one package, no design-system or CSS packages
+
+- Context: the product owner decided (2026-12-14) to keep components, CSS, tokens, typography, spacing, colours and
+  themes together for now and to avoid unnecessary package boundaries.
+- Decision: one repository holding one published package, `a2ui-component-foundation`, with subpath entry points
+  (`.`, `./extensions`, `./styles.css`, `./themes/*.css`). Supersedes revision 1's `packages/core`, `packages/tokens`
+  and `packages/cli`. Components, the A2UI integration layer, primitives, the chart theme bridge and all CSS live in
+  `src/` and `styles/` of that package.
+- Consequences: a later split is possible because the folders map to the old package boundaries; none is needed now.
+- Status: accepted (instructed).
+
+## ADR-0012 Versioned package, not a registry or CLI
+
+- Context: the decision asked for the simplest maintainable consumption fit and not both mechanisms. The evaluation is in
+  `proposed-architecture.md` section 1.
+- Decision: consume as a versioned package. It keeps one implementation (ARKA stops owning it), avoids the zod 3 and
+  Tailwind class-generation problems found in Phase 1, and needs one build. ARKA first consumes it by path or git
+  dependency.
+- Consequences: no local source ownership of components; customisation is through theme tokens and CSS overrides, deeper
+  changes by contribution. The per-component folder layout keeps a registry possible later.
+- Status: accepted.
+
+## ADR-0013 No CLI in the first versions
+
+- Context: revision 1 planned `a2ui-foundation add`. With a package there is nothing to copy.
+- Decision: drop the CLI phase. Re-open only if a consumer needs to fork a component's internals.
+- Status: accepted.
+
+## ADR-0014 Themes are CSS files selected by `data-theme`, overridable per project
+
+- Context: multiple design systems, per-project overrides without foundation changes, components must not hard-code
+  colours, spacing or type.
+- Decision: a theme is one CSS file under `styles/themes/` that sets semantic tokens inside `[data-theme='<name>']`
+  (`default` also on `:root`). A consumer selects it with the attribute on any ancestor, so subtrees can differ, and
+  overrides any token in its own CSS. `styles.css` (compiled) maps tokens to Tailwind semantic classes; components
+  carry classes only. ARKA's existing `:root` tokens already use the same names, so foundation components render
+  against them before migration; `arka.css` carries ARKA's values plus the chart and status tokens ARKA lacks.
+- Consequences: charts read tokens from their own element through the chart theme bridge (ADR-0008) and refresh when
+  the theme attribute changes; theme changes need no rebuild.
+- Status: accepted.

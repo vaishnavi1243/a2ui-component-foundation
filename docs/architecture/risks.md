@@ -3,9 +3,9 @@
 | # | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- |
 | 1 | Chart colours change when charts start reading tokens, so ARKA's dashboards look different | High if unmanaged | Visible regression | ARKA theme sets chart tokens to today's colours (ADR-0008); compare before and after in the browser per chart |
-| 2 | Tailwind classes of moved components are not generated in ARKA (invisible bars, found 2026-11-18) | Medium | Components render blank | Keep the `@source` entry for the foundation's sources; keep the guard test; add the same check to the CLI's `init` |
-| 3 | zod 3 / zod 4 clash if the bridge is copied as source | Medium | Runtime errors in ARKA | Bridge stays pre-built (ADR-0004) |
-| 4 | Two implementations drift (package build for ARKA, copies elsewhere) | Medium | Behaviour differs per project | One set of sources feeds both; the CLI records the upstream version of each adopted file |
+| 2 | Tailwind classes of moved components are not generated in ARKA (invisible bars, found 2026-11-18) | Low now | Components render blank | The package ships compiled `styles.css`, so the consumer does not scan component sources; a test asserts the compiled CSS contains the components' classes |
+| 3 | zod 3 / zod 4 clash | Medium | Runtime errors in ARKA | A2UI libraries and zod 3 are bundled in the built output (ADR-0004) |
+| 4 | A theme change in the foundation alters ARKA's look unexpectedly | Medium | Visual regression | ARKA selects its own theme; foundation theme edits are versioned; browser comparison before accepting an upgrade |
 | 5 | `inPlace.ts` may encode ARKA drill semantics, not generic A2UI behaviour | Unknown | Wrong code moved | Review before moving; keep in ARKA if it is ARKA-specific |
 | 6 | A start-up check ties renderers to catalogue names; renaming for neutrality could break ARKA's pinned catalogue 1.9.0 | Medium | App fails at start | Do not rename A2UI component names, only package and symbol names; test against ARKA's real catalogue document |
 | 7 | Heavy dependencies (vega, flourish) pulled into every consumer | Medium | Bundle size | Extensions are opt-in components with their own npm dependencies |
