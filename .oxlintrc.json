@@ -6,7 +6,7 @@
     "suspicious": "warn",
     "perf": "warn"
   },
-  "ignorePatterns": ["**/dist/**", "**/coverage/**", "**/node_modules/**"],
+  "ignorePatterns": ["**/coverage/**", "**/dist-playground/**", "**/dist/**", "**/node_modules/**"],
   "rules": {
     "typescript/no-explicit-any": "warn",
     "typescript/consistent-type-imports": "error",

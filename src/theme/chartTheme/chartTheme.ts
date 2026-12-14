@@ -90,8 +90,15 @@ export const toEChartsTheme = (theme: ChartTheme) => {
     splitLine: { lineStyle: { color: theme.gridLine } },
     nameTextStyle: { color: theme.label },
   };
+  // Value labels sit on the page, not on the bar: the theme's label colour with no outline, so they read on any surface.
+  const seriesLabel = { label: { color: theme.label, textBorderWidth: 0 } };
   return {
     color: [...theme.palette],
+    bar: seriesLabel,
+    line: seriesLabel,
+    scatter: seriesLabel,
+    pie: seriesLabel,
+    heatmap: seriesLabel,
     textStyle: { color: theme.label, fontFamily: theme.fontFamily },
     categoryAxis: axis,
     valueAxis: axis,

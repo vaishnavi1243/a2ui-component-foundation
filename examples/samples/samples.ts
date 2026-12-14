@@ -1,0 +1,538 @@
+/**
+ * One synthetic sample per A2UI component, as flat A2UI v1.0 components (the first is always `root`). All figures
+ * are made up for demonstration; they come from no real operation. Used by the playground, the docs generator and
+ * the tests that prove every sample fits the real catalogue schema.
+ */
+
+export enum SampleGroup {
+  Basics = 'Basics',
+  Charts = 'Charts',
+  Advanced = 'Advanced',
+  Stories = 'Stories',
+}
+
+export interface A2uiComponentJson {
+  id: string;
+  component: string;
+  [prop: string]: unknown;
+}
+
+export interface Sample {
+  /** The catalogue component this sample demonstrates (the root's `component`). */
+  component: string;
+  group: SampleGroup;
+  title: string;
+  components: A2uiComponentJson[];
+}
+
+const root = (component: string, props: Record<string, unknown>): A2uiComponentJson => ({
+  id: 'root',
+  component,
+  ...props,
+});
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const UNIT = 'INR million';
+const SYNTHETIC_UNITS = ['North', 'South', 'East', 'West'];
+
+const storyOf = (mode: 'CLICK' | 'SCROLL'): A2uiComponentJson[] => [
+  root('StoryDeck', { title: 'Revenue story (synthetic)', mode, steps: ['step1', 'step2'] }),
+  {
+    id: 'step1',
+    component: 'StoryStep',
+    headline: 'Revenue grew every month',
+    caption: 'Six months of synthetic revenue.',
+    children: ['step1_chart'],
+  },
+  {
+    id: 'step1_chart',
+    component: 'LineChart',
+    title: 'Revenue by month',
+    unit: UNIT,
+    categories: MONTHS,
+    series: [{ name: 'Revenue', points: ['10', '12', '13.5', '15', '16.2', '18'] }],
+  },
+  {
+    id: 'step2',
+    component: 'StoryStep',
+    headline: 'North led the mix',
+    caption: 'Share of the last month by unit.',
+    children: ['step2_chart'],
+  },
+  {
+    id: 'step2_chart',
+    component: 'DonutChart',
+    title: 'Revenue by unit',
+    unit: UNIT,
+    slices: [
+      { label: 'North', value: '7' },
+      { label: 'South', value: '5' },
+      { label: 'East', value: '3.5' },
+      { label: 'West', value: '2.5' },
+    ],
+  },
+];
+
+export const SAMPLES: readonly Sample[] = [
+  {
+    component: 'Column',
+    group: SampleGroup.Basics,
+    title: 'Column (a layout of other components)',
+    components: [
+      root('Column', { children: ['kpi', 'bars'] }),
+      {
+        id: 'kpi',
+        component: 'KpiCard',
+        title: 'Revenue',
+        subtitle: 'Last month, INR million',
+        highlights: [{ label: 'Total', value: '18.000' }],
+      },
+      {
+        id: 'bars',
+        component: 'BarChart',
+        title: 'Revenue by unit',
+        unit: UNIT,
+        bars: [
+          { label: 'North', value: '9' },
+          { label: 'South', value: '6' },
+        ],
+      },
+    ],
+  },
+  {
+    component: 'Text',
+    group: SampleGroup.Basics,
+    title: 'Text',
+    components: [
+      root('Text', { text: 'Revenue was highest in the North unit (synthetic sample).' }),
+    ],
+  },
+  {
+    component: 'Notice',
+    group: SampleGroup.Basics,
+    title: 'Notice',
+    components: [
+      root('Notice', { tone: 'WARNING', text: 'Figures for the last month are not final.' }),
+    ],
+  },
+  {
+    component: 'KpiCard',
+    group: SampleGroup.Basics,
+    title: 'KPI card',
+    components: [
+      root('KpiCard', {
+        title: 'Revenue',
+        subtitle: 'Last 6 months, INR million',
+        highlights: [
+          { label: 'Highest', value: 'North 18.000' },
+          { label: 'Lowest', value: 'West 9.500' },
+          { label: 'Total', value: '84.700' },
+        ],
+        delta: { label: 'vs previous period', value: '+6.2%', direction: 'UP' },
+      }),
+    ],
+  },
+  {
+    component: 'DataTable',
+    group: SampleGroup.Basics,
+    title: 'Data table',
+    components: [
+      root('DataTable', {
+        caption: 'Revenue by unit (synthetic)',
+        columns: [
+          { key: 'unit', label: 'Unit', align: 'left' },
+          { key: 'revenue', label: 'Revenue', align: 'right' },
+        ],
+        rows: [
+          { unit: 'North', revenue: '18.000' },
+          { unit: 'South', revenue: '14.250' },
+          { unit: 'East', revenue: '11.100' },
+          { unit: 'West', revenue: '9.500' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'FollowUpButton',
+    group: SampleGroup.Basics,
+    title: 'Follow-up button',
+    components: [
+      root('FollowUpButton', {
+        label: 'Show by quarter',
+        action: { event: { name: 'ask_follow_up', context: { question: 'Revenue by quarter' } } },
+      }),
+    ],
+  },
+  {
+    component: 'BarChart',
+    group: SampleGroup.Charts,
+    title: 'Bar chart',
+    components: [
+      root('BarChart', {
+        title: 'Revenue by unit',
+        unit: UNIT,
+        bars: [
+          { label: 'North', value: '18' },
+          { label: 'South', value: '14.25' },
+          { label: 'East', value: '11.1' },
+          { label: 'West', value: '9.5' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'LineChart',
+    group: SampleGroup.Charts,
+    title: 'Line chart',
+    components: [
+      root('LineChart', {
+        title: 'Revenue by month',
+        unit: UNIT,
+        categories: MONTHS,
+        series: [
+          { name: 'North', points: ['4', '4.5', '5', '5.5', '6', '6.4'] },
+          { name: 'South', points: ['3', '3.2', '3.8', '4', '4.4', '4.6'] },
+        ],
+        target: { label: 'Target', value: '5' },
+      }),
+    ],
+  },
+  {
+    component: 'DonutChart',
+    group: SampleGroup.Charts,
+    title: 'Donut chart',
+    components: [
+      root('DonutChart', {
+        title: 'Revenue by unit',
+        unit: UNIT,
+        slices: SYNTHETIC_UNITS.map((label, index) => ({ label, value: String(10 - index * 2) })),
+      }),
+    ],
+  },
+  {
+    component: 'WaterfallChart',
+    group: SampleGroup.Charts,
+    title: 'Waterfall chart',
+    components: [
+      root('WaterfallChart', {
+        title: 'Revenue bridge',
+        unit: UNIT,
+        steps: [
+          { label: 'Opening', value: '100', kind: 'TOTAL' },
+          { label: 'New customers', value: '24', kind: 'CHANGE' },
+          { label: 'Churn', value: '-9', kind: 'CHANGE' },
+          { label: 'Price', value: '6', kind: 'CHANGE' },
+          { label: 'Closing', value: '121', kind: 'TOTAL' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'TreemapChart',
+    group: SampleGroup.Charts,
+    title: 'Treemap',
+    components: [
+      root('TreemapChart', {
+        title: 'Revenue by product',
+        unit: UNIT,
+        nodes: [
+          { label: 'Alpha', value: '30', group: 'Hardware' },
+          { label: 'Beta', value: '18', group: 'Hardware' },
+          { label: 'Gamma', value: '25', group: 'Software' },
+          { label: 'Delta', value: '12', group: 'Software' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'ScatterChart',
+    group: SampleGroup.Charts,
+    title: 'Scatter chart',
+    components: [
+      root('ScatterChart', {
+        title: 'Spend against revenue',
+        unit: UNIT,
+        xLabel: 'Spend',
+        yLabel: 'Revenue',
+        points: [
+          { label: 'North', x: '2', y: '18' },
+          { label: 'South', x: '3', y: '14' },
+          { label: 'East', x: '4.5', y: '11' },
+          { label: 'West', x: '1.5', y: '9' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'HeatmapChart',
+    group: SampleGroup.Charts,
+    title: 'Heatmap',
+    components: [
+      root('HeatmapChart', {
+        title: 'Revenue by unit and quarter',
+        unit: UNIT,
+        cells: SYNTHETIC_UNITS.flatMap((row, r) =>
+          ['Q1', 'Q2', 'Q3'].map((column, c) => ({
+            row,
+            column,
+            value: String(5 + r * 2 + c * 3),
+          })),
+        ),
+      }),
+    ],
+  },
+  {
+    component: 'StackedBarChart',
+    group: SampleGroup.Charts,
+    title: 'Stacked bar chart',
+    components: [
+      root('StackedBarChart', {
+        title: 'Revenue by quarter and channel',
+        unit: UNIT,
+        categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+        series: [
+          { name: 'Direct', points: ['10', '12', '14', '15'] },
+          { name: 'Partners', points: ['6', '7', '8', '10'] },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'GaugeChart',
+    group: SampleGroup.Charts,
+    title: 'Gauge chart',
+    components: [
+      root('GaugeChart', {
+        title: 'Margin',
+        unit: '%',
+        value: '62',
+        min: '0',
+        max: '100',
+        target: { label: 'Target', value: '70' },
+      }),
+    ],
+  },
+  {
+    component: 'VegaLiteChart',
+    group: SampleGroup.Charts,
+    title: 'Vega-Lite chart',
+    components: [
+      root('VegaLiteChart', {
+        title: 'Revenue by unit',
+        unit: UNIT,
+        mark: 'bar',
+        encoding: {
+          x: { field: 'unit', type: 'nominal', title: 'Unit' },
+          y: { field: 'revenue', type: 'quantitative', title: 'Revenue' },
+        },
+        data: [
+          { unit: 'North', revenue: '18' },
+          { unit: 'South', revenue: '14.25' },
+          { unit: 'East', revenue: '11.1' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'BulletChart',
+    group: SampleGroup.Advanced,
+    title: 'Bullet chart',
+    components: [
+      root('BulletChart', {
+        title: 'Actual against target',
+        unit: UNIT,
+        rows: [
+          { label: 'North', actual: '18', target: '16', ranges: ['10', '15', '20'] },
+          { label: 'South', actual: '12', target: '15', ranges: ['10', '15', '20'] },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'RadarChart',
+    group: SampleGroup.Advanced,
+    title: 'Radar chart',
+    components: [
+      root('RadarChart', {
+        title: 'Unit scorecard',
+        unit: 'score',
+        axes: ['Growth', 'Margin', 'Retention', 'Cash'].map((name) => ({ name, max: '10' })),
+        profiles: [
+          { name: 'North', values: ['8', '6', '7', '5'] },
+          { name: 'South', values: ['5', '7', '6', '8'] },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'PictogramChart',
+    group: SampleGroup.Advanced,
+    title: 'Pictogram chart',
+    components: [
+      root('PictogramChart', {
+        title: 'Orders by unit',
+        unit: 'orders',
+        perIcon: '100',
+        rows: [
+          { label: 'North', value: '430', icons: 4, partial: '0.3' },
+          { label: 'South', value: '280', icons: 2, partial: '0.8' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'BubbleChart',
+    group: SampleGroup.Advanced,
+    title: 'Bubble chart',
+    components: [
+      root('BubbleChart', {
+        title: 'Growth against margin',
+        unit: UNIT,
+        xLabel: 'Growth',
+        yLabel: 'Margin',
+        sizeLabel: 'Revenue',
+        points: [
+          { label: 'North', x: '12', y: '30', size: '18' },
+          { label: 'South', x: '8', y: '25', size: '14' },
+          { label: 'East', x: '15', y: '20', size: '11' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'PackedBubbleChart',
+    group: SampleGroup.Advanced,
+    title: 'Packed bubble chart',
+    components: [
+      root('PackedBubbleChart', {
+        title: 'Customers by region',
+        unit: UNIT,
+        layout: 'grouped',
+        sizeLabel: 'Revenue',
+        groupLabel: 'Region',
+        valueLabel: 'Revenue',
+        points: [
+          { label: 'Acme', size: '8', group: 'North', value: '8' },
+          { label: 'Bolt', size: '5', group: 'North', value: '5' },
+          { label: 'Crest', size: '6', group: 'South', value: '6' },
+          { label: 'Dune', size: '3', group: 'South', value: '3' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'SankeyChart',
+    group: SampleGroup.Advanced,
+    title: 'Sankey chart',
+    components: [
+      root('SankeyChart', {
+        title: 'Revenue flow',
+        unit: UNIT,
+        nodes: [
+          { id: 'direct', label: 'Direct' },
+          { id: 'partner', label: 'Partners' },
+          { id: 'north', label: 'North' },
+          { id: 'south', label: 'South' },
+        ],
+        links: [
+          { source: 'direct', target: 'north', value: '10' },
+          { source: 'direct', target: 'south', value: '4' },
+          { source: 'partner', target: 'north', value: '5' },
+          { source: 'partner', target: 'south', value: '7' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'BumpChart',
+    group: SampleGroup.Advanced,
+    title: 'Bump chart',
+    components: [
+      root('BumpChart', {
+        title: 'Rank by quarter',
+        categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+        series: [
+          { name: 'North', ranks: [1, 2, 1, 1] },
+          { name: 'South', ranks: [2, 1, 2, 3] },
+          { name: 'East', ranks: [3, 3, 3, 2] },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'SunburstChart',
+    group: SampleGroup.Advanced,
+    title: 'Sunburst chart',
+    components: [
+      root('SunburstChart', {
+        title: 'Revenue hierarchy',
+        unit: UNIT,
+        nodes: [
+          { id: 'all', parent: null, label: 'Total', value: '60' },
+          { id: 'hw', parent: 'all', label: 'Hardware', value: '35' },
+          { id: 'sw', parent: 'all', label: 'Software', value: '25' },
+          { id: 'hw-a', parent: 'hw', label: 'Alpha', value: '20' },
+          { id: 'hw-b', parent: 'hw', label: 'Beta', value: '15' },
+        ],
+      }),
+    ],
+  },
+  {
+    component: 'BarRaceChart',
+    group: SampleGroup.Advanced,
+    title: 'Bar race chart',
+    components: [
+      root('BarRaceChart', {
+        title: 'Revenue race',
+        unit: UNIT,
+        frames: ['2023', '2024', '2025'].map((period, index) => ({
+          period,
+          entries: [
+            { label: 'North', value: String(10 + index * 3) },
+            { label: 'South', value: String(12 + index) },
+            { label: 'East', value: String(6 + index * 4) },
+          ],
+        })),
+      }),
+    ],
+  },
+  {
+    component: 'YouDrawItChart',
+    group: SampleGroup.Advanced,
+    title: 'You-draw-it chart',
+    components: [
+      root('YouDrawItChart', {
+        title: 'Where will revenue go?',
+        unit: UNIT,
+        seriesName: 'Revenue',
+        categories: MONTHS,
+        points: ['10', '12', '13.5', '15', '16.2', '18'],
+        revealFrom: 3,
+      }),
+    ],
+  },
+  {
+    component: 'FlourishChart',
+    group: SampleGroup.Advanced,
+    title: 'Flourish embed',
+    components: [
+      root('FlourishChart', {
+        title: 'Flow (embed)',
+        visualizationId: '1234567',
+        template: 'sankey',
+      }),
+    ],
+  },
+  {
+    component: 'StoryDeck',
+    group: SampleGroup.Stories,
+    title: 'Story, click through',
+    components: storyOf('CLICK'),
+  },
+  {
+    component: 'StoryDeck',
+    group: SampleGroup.Stories,
+    title: 'Story, scroll',
+    components: storyOf('SCROLL'),
+  },
+];

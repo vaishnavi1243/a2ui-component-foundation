@@ -1,0 +1,54 @@
+# Getting started
+
+## Install
+
+```bash
+pnpm add a2ui-component-foundation   # or from a path / git URL until it is published
+```
+
+Peer dependencies: `react` and `react-dom` 19.
+
+## Styles and a design system
+
+```ts
+import 'a2ui-component-foundation/styles.css'; // component classes, no reset
+import 'a2ui-component-foundation/themes/arka.css'; // import every design system you may use
+```
+
+Choose one with `data-theme` on `<html>` or any ancestor (`default`, `arka`, `midnight`). Override tokens in your own CSS
+(see [theming](theming.md)). The stylesheet has no reset, so it never restyles your application.
+
+## Components
+
+```tsx
+import { Card, Button, Alert, AlertTone } from 'a2ui-component-foundation';
+```
+
+The display components (`BarChartPart`, `KpiCardPart`, `StoryDeckPart` and the rest) and the chart theme helpers
+(`useChartTheme`, `readChartTheme`, `toEChartsTheme`) come from the same entry.
+
+## A2UI surfaces
+
+A separate entry carries the A2UI v1.0 bridge, so projects that do not use A2UI never load its libraries:
+
+```tsx
+import { A2uiSurface, buildCatalog, createProcessor } from 'a2ui-component-foundation/a2ui';
+
+const catalog = buildCatalog(catalogueDocument); // the document your catalogue service published and you verified
+const processor = createProcessor(catalog, (action) => handle(action));
+processor.processMessages(messages);
+const surface = processor.model.surfacesMap.get(surfaceId);
+// <A2uiSurface surface={surface} />
+```
+
+`buildCatalog` refuses a document that does not list exactly the components the renderers cover. Fetching, hashing and
+pinning a catalogue is the host project's job. See [components](components.md) for every component's properties and an
+example.
+
+## Try it
+
+```bash
+pnpm playground          # browse components, switch design systems, edit A2UI JSON
+pnpm verify:consumer     # pack, install into a separate project, type-check and build it
+pnpm docs:components     # regenerate docs/components.md
+```

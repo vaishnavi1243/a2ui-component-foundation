@@ -8,7 +8,7 @@ ARKA is the first consumer. It does not own this implementation, and this reposi
 
 ## Status
 
-Phase 1 (audit) is complete and the architecture was revised on 2026-12-14 (one repository, one package, themes in the same repository). Phase 2 (foundation build, themes, chart theme bridge, primitives) is complete; Phase 3 (display components moved in, charts themed) is complete; Phase 4 (A2UI registry and bridge, `./a2ui` entry) is complete; Phase 5 (playground, example consumer, docs) is next.
+Phase 1 (audit) is complete and the architecture was revised on 2026-12-14 (one repository, one package, themes in the same repository). Phase 2 (foundation build, themes, chart theme bridge, primitives) is complete; Phase 3 (display components moved in, charts themed) is complete; Phase 4 (A2UI registry and bridge, `./a2ui` entry) is complete; Phase 5 (playground, example consumer, docs) is complete; Phase 6 (reconnecting ARKA) needs a TASK ID and branch.
 
 - [Phase 1 audit](docs/architecture/phase-1-audit.md): inventory, dependencies, rendering flow, styling.
 - [Proposed architecture](docs/architecture/proposed-architecture.md): layout, distribution, registry, tokens, mapping.
@@ -36,3 +36,5 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
 See [docs/theming.md](docs/theming.md) for design systems and overrides.
+
+More: [getting started](docs/getting-started.md), [components](docs/components.md), [theming](docs/theming.md).

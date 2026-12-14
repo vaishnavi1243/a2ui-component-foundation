@@ -35,18 +35,22 @@
     "test": "vitest run",
     "lint": "oxlint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "playground": "vite --config playground/vite.config.ts",
+    "build:playground": "vite build --config playground/vite.config.ts --outDir ../dist-playground --emptyOutDir",
+    "verify:consumer": "scripts/verify-consumer.sh",
+    "docs:components": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/generate-docs.ts"
   },
   "dependencies": {
+    "@a2ui/react": "0.15.0",
+    "@a2ui/web_core": "0.15.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "tailwind-merge": "3.7.0",
     "echarts": "6.1.0",
+    "tailwind-merge": "3.7.0",
     "vega": "6.4.0",
     "vega-embed": "7.3.0",
     "vega-lite": "6.5.0",
-    "@a2ui/react": "0.15.0",
-    "@a2ui/web_core": "0.15.0",
     "zod": "3.25.76"
   },
   "peerDependencies": {
@@ -55,6 +59,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.3",
+    "@tailwindcss/vite": "4.3.3",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.7",
