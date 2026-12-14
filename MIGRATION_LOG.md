@@ -282,3 +282,27 @@ another session's untracked work, not mine); oxlint no errors (inherited warning
 
 NOT done: a real answer drawn by the foundation engine in the browser. In mock mode Ask ARKA still calls the Gateway
 (403), so the comparison needs the full stack: Phase 7.
+
+## 2026-12-14 Phase 7: compared against ARKA with the full stack
+
+Ran the same answers through ARKA's own renderer (existing dev server on 5173, flag off) and the foundation engine (a
+second dev server on 5174, `VITE_A2UI_FOUNDATION_ENABLED=true`), against the already running backend (Runtime, Gateway,
+Analytics, Catalogue Service 1.9.0, signed in as the local test member). Questions: "Revenue by business unit" (KPI card,
+follow-up buttons, table, bar chart with drill) and "Monthly revenue by business unit" (KPI, line chart, table).
+
+Found and fixed:
+
+1. Precompiled `styles.css` next to ARKA's Tailwind duplicated every utility and collapsed ARKA's shell layout. ARKA now
+   compiles the foundation's classes with its own Tailwind (`@source`) and imports only the `arka` theme (ADR-0019).
+2. KPI card was 24px shorter: foundation `Card` gap 16px vs ARKA's 24px. Aligned (`gap-6`).
+3. Follow-up buttons had an ink border and no shadow: ARKA's outline button is hairline-bordered with `shadow-xs` and an
+   accent hover text. Aligned.
+
+After the fixes, for both answers: same component test ids (19 on the first), same column height (878 and 1120), same card
+height (266), same tile, table and chart sizes, same borders and fills, same series colours (`#5070dd`, `#b6d634`,
+`#505372`). A follow-up click asked the next question and the foundation engine drew the answer. No console errors from
+the foundation path.
+
+NOT covered: the other 25 components in a live answer (only KPI, buttons, table, bar and line charts were produced by the
+questions asked; the rest are covered by the foundation's own samples and tests), pixel-level image diff (compared computed
+styles and sizes, plus screenshots by eye), dark mode and phone widths, the story deck.

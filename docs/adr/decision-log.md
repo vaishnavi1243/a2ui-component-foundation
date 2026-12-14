@@ -159,6 +159,19 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
   component ids. It knows no ARKA concept, so it moves as is with its test.
 - Status: accepted.
 
+## ADR-0019 A Tailwind project compiles the foundation's classes itself
+
+- Context: Phase 7 ran the foundation engine against ARKA's real answers. Importing the precompiled `styles.css` next to
+  ARKA's own Tailwind put every utility in the page twice; the later copy won, including over `lg:` variants, and ARKA's
+  shell layout collapsed.
+- Decision: `styles.css` stays for projects without Tailwind. A Tailwind project adds `@source` for the package's `dist`
+  and imports only a theme (tokens), so there is one copy of every utility. ARKA does this (`globals.css`). The foundation's
+  `Card` (`gap-6`) and outline `Button` (`border-border`, `shadow-xs`, accent hover text) were aligned with the ARKA
+  originals they were extracted from; with that, card and column heights, borders and chart colours match to the pixel on
+  the two answers compared.
+- Consequences: no change to the package's exports. Documented in the getting-started guide.
+- Status: accepted.
+
 ## ADR-0018 ARKA adopts the foundation behind a flag, one engine at a time
 
 - Context: Phase 6 reconnects ARKA. ARKA's renderer had uncommitted work (charts drawn when first on screen, staggered

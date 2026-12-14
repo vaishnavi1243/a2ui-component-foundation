@@ -45,6 +45,25 @@ const surface = processor.model.surfacesMap.get(surfaceId);
 pinning a catalogue is the host project's job. See [components](components.md) for every component's properties and an
 example.
 
+## Using it inside a Tailwind app
+
+`styles.css` is a precompiled Tailwind stylesheet for projects **without** Tailwind. Do not import it into a project that
+has its own Tailwind: both stylesheets then define the same utility classes, and whichever loads last wins, even against
+that project's responsive variants (in ARKA it collapsed the whole page layout). Instead, let the project's own Tailwind
+compile the foundation's classes once, and import only a theme:
+
+```css
+/* the project's Tailwind entry */
+@source '../node_modules/a2ui-component-foundation/dist';
+```
+
+```ts
+import 'a2ui-component-foundation/themes/arka.css'; // tokens only, scoped to [data-theme='arka']
+```
+
+Put `data-theme="arka"` on an ancestor of the surface. With a `file:` dependency, rebuild the foundation (`pnpm build`)
+and re-add it (`pnpm add a2ui-component-foundation@file:...`) after each change: pnpm installs a copy.
+
 ## Core, analytics and embeds
 
 Renderers are grouped by kind, in `src/a2ui/renderers/`: `core/` (the protocol's own Column and Text), `analytics/`

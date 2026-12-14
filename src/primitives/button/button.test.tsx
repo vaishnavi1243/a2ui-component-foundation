@@ -23,7 +23,7 @@ describe('Button', () => {
   it('names only theme tokens, never a colour value', () => {
     render(<Button variant={ButtonVariant.Outline}>Edit</Button>);
     const classes = screen.getByRole('button').className;
-    expect(classes).toContain('border-input');
+    expect(classes).toContain('border-border');
     expect(classes).not.toMatch(/#[0-9a-f]{3,6}|rgb\(/i);
   });
 
