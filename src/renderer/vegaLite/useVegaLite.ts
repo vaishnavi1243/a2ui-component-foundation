@@ -1,5 +1,6 @@
 /// <reference path="./vegaEmbed.d.ts" />
 import { useEffect, useRef, useState } from 'react';
+import { toVegaLiteConfig, useChartTheme } from '../../theme';
 
 /** Where a Vega-Lite drawing is. */
 export enum VegaLiteStatus {
@@ -18,16 +19,23 @@ export enum VegaLiteStatus {
 export const useVegaLite = (spec: Record<string, unknown> | null) => {
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<VegaLiteStatus>(VegaLiteStatus.Loading);
+  // Read from the chart's own element, so the drawing follows the design system around it and redraws when it changes.
+  const theme = useChartTheme(host);
 
   useEffect(() => {
     const element = host.current;
-    if (spec === null || element === null) return undefined;
+    if (spec === null || element === null || theme === null) return undefined;
     let cancelled = false;
     let finalize: (() => void) | undefined;
     setStatus(VegaLiteStatus.Loading);
     import('vega-embed')
       .then(({ default: embed }) =>
-        embed(element, spec, { actions: false, renderer: 'svg', mode: 'vega-lite' }),
+        embed(element, spec, {
+          actions: false,
+          renderer: 'svg',
+          mode: 'vega-lite',
+          config: toVegaLiteConfig(theme),
+        }),
       )
       .then((result) => {
         if (cancelled) result.finalize();
@@ -43,7 +51,7 @@ export const useVegaLite = (spec: Record<string, unknown> | null) => {
       cancelled = true;
       finalize?.();
     };
-  }, [spec]);
+  }, [spec, theme]);
 
   return { host, status };
 };

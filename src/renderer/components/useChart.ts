@@ -68,7 +68,11 @@ export const useChart = <Part>(
         // sweeping round) is seen and not spent below the fold.
         const draw = () => {
           instance.current = chart;
-          const option = applyChartOptions(buildOption(part, theme), theme.options);
+          const option = applyChartOptions(
+            buildOption(part, theme),
+            theme.options,
+            theme.fontScale,
+          );
           const start = morph?.from(theme);
           chart.setOption(
             binding.current ? withFocus(option, binding.current.focus) : (start ?? option),

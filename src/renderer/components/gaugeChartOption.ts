@@ -6,6 +6,7 @@ const ZERO = '0';
 const RADIUS = '90%';
 // One split gives exactly two scale labels: the two ends of the range.
 const END_SPLITS = 1;
+const AXIS_LABEL_FONT_SIZE = 12;
 const END_LABEL_DISTANCE = 6;
 const POINTER_LENGTH = '55%';
 const POINTER_WIDTH = 5;
@@ -36,6 +37,8 @@ export const gaugeChartOption = (part: GaugeChartComponent): EChartsCoreOption =
         splitLine: { show: false },
         axisLabel: {
           distance: END_LABEL_DISTANCE,
+          // Sized here, not left to ECharts' own default, so the theme's text scale reaches it.
+          fontSize: AXIS_LABEL_FONT_SIZE,
           formatter: (tick: number) => {
             if (tick === Number(min)) return min;
             return tick === Number(part.max) ? part.max : '';

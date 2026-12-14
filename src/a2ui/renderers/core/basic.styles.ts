@@ -47,7 +47,7 @@ export const audioStyles = 'w-full max-w-md';
 
 export const tabListStyles = 'flex gap-1 border-b border-border';
 export const tabStyles =
-  'border-b-2 border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring';
+  '[font-family:inherit] border-b-2 border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring';
 export const tabActiveStyles = 'border-primary font-medium text-foreground';
 export const tabPanelStyles = 'pt-3';
 
@@ -56,12 +56,12 @@ export const modalBackdropStyles =
 export const modalPanelStyles =
   'relative max-h-[85vh] w-full max-w-lg overflow-auto rounded-lg border border-border bg-card p-6 text-card-foreground shadow-md';
 export const modalCloseStyles =
-  'absolute right-3 top-3 rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring';
+  '[font-family:inherit] absolute right-3 top-3 rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring';
 
 export const fieldStyles = 'flex flex-col gap-1.5';
 export const labelStyles = 'text-sm font-medium text-foreground';
 export const inputStyles =
-  'w-full rounded-[var(--a2ui-input-radius,var(--radius-control,var(--radius-md)))] border border-[color:var(--a2ui-input-border-color,var(--border))] bg-[color:var(--a2ui-input-background,var(--background))] px-[var(--a2ui-input-padding-x,calc(var(--spacing)*3))] py-[var(--a2ui-input-padding-y,calc(var(--spacing)*2))] text-[length:var(--a2ui-input-font-size,var(--text-sm))] leading-[var(--text-sm--line-height)] text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50';
+  '[font-family:inherit] w-full rounded-[var(--a2ui-input-radius,var(--radius-control,var(--radius-md)))] border border-[color:var(--a2ui-input-border-color,var(--border))] bg-[color:var(--a2ui-input-background,var(--background))] px-[var(--a2ui-input-padding-x,calc(var(--spacing)*3))] py-[var(--a2ui-input-padding-y,calc(var(--spacing)*2))] text-[length:var(--a2ui-input-font-size,var(--text-sm))] leading-[var(--text-sm--line-height)] text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50';
 export const checkRowStyles = 'flex items-center gap-2 text-sm text-foreground';
 export const checkInputStyles = 'h-4 w-4 accent-primary';
 export const choiceGroupStyles = 'flex flex-col gap-1.5';

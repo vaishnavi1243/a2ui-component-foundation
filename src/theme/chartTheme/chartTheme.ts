@@ -38,6 +38,8 @@ export interface ChartTheme {
   /** Text drawn on top of a coloured mark, such as the values inside stacked bars. */
   labelOnFill: string;
   fontFamily: string;
+  /** Text size relative to the default 12px chart text: the theme's scale and base size, so chart text follows them. */
+  fontScale?: number;
   options?: ChartStyleOptions;
 }
 
@@ -74,6 +76,19 @@ export const CHART_FALLBACK: ChartTheme = {
 const readToken = (style: CSSStyleDeclaration, name: string, fallback: string): string => {
   const value = style.getPropertyValue(name).trim();
   return value.length > 0 ? value : fallback;
+};
+
+/** The size chart text has when no theme scales it. */
+const CHART_BASE_FONT_PX = 12;
+const REM_PX = 16;
+
+/** The theme's text scale: its `--text-xs` step (0.75rem by default) against the chart's base text size. */
+const readFontScale = (style: CSSStyleDeclaration): number => {
+  const raw = style.getPropertyValue('--text-xs').trim();
+  const value = Number.parseFloat(raw);
+  if (!Number.isFinite(value) || value <= 0) return 1;
+  const px = raw.endsWith('rem') ? value * REM_PX : raw.endsWith('px') ? value : Number.NaN;
+  return Number.isFinite(px) ? Math.round((px / CHART_BASE_FONT_PX) * 1000) / 1000 : 1;
 };
 
 const LEGEND_POSITIONS: ReadonlySet<string> = new Set(['top', 'bottom', 'left', 'right', 'hidden']);
@@ -135,6 +150,7 @@ const readChartOptions = (
 export const readChartTheme = (element: Element, kind?: string): ChartTheme => {
   const style = getComputedStyle(element);
   const options = readChartOptions(style, kind);
+  const fontScale = readFontScale(style);
   const read = (property: string): string => {
     const own = kind ? style.getPropertyValue(`--a2ui-${kebab(kind)}-${property}`).trim() : '';
     return own.length > 0 ? own : style.getPropertyValue(`--a2ui-chart-${property}`).trim();
@@ -172,6 +188,7 @@ export const readChartTheme = (element: Element, kind?: string): ChartTheme => {
       '--chart-font',
       readToken(style, '--font-family-sans', CHART_FALLBACK.fontFamily),
     ),
+    ...(fontScale === 1 ? {} : { fontScale }),
     ...(Object.keys(options).length > 0 ? { options } : {}),
   };
 };
@@ -182,7 +199,11 @@ export const readChartTheme = (element: Element, kind?: string): ChartTheme => {
  */
 export const toEChartsTheme = (theme: ChartTheme) => {
   const { options } = theme;
-  const size = options?.labelSize === undefined ? {} : { fontSize: options.labelSize };
+  const themeSize =
+    theme.fontScale === undefined
+      ? {}
+      : { fontSize: Math.round(CHART_BASE_FONT_PX * theme.fontScale * 10) / 10 };
+  const size = options?.labelSize === undefined ? themeSize : { fontSize: options.labelSize };
   const axis = {
     axisLine: { lineStyle: { color: theme.axisLine } },
     axisTick: { lineStyle: { color: theme.axisLine } },
@@ -222,6 +243,20 @@ export const toEChartsTheme = (theme: ChartTheme) => {
 
 type OptionObject = Record<string, unknown>;
 
+/** A copy of an option with every numeric `fontSize` multiplied, so text the builders sized follows the theme's scale. */
+const scaleFontSizes = (value: unknown, factor: number): unknown => {
+  if (Array.isArray(value)) return value.map((item) => scaleFontSizes(item, factor));
+  if (typeof value !== 'object' || value === null) return value;
+  const copy: OptionObject = {};
+  for (const [key, inner] of Object.entries(value)) {
+    copy[key] =
+      key === 'fontSize' && typeof inner === 'number'
+        ? Math.round(inner * factor * 10) / 10
+        : scaleFontSizes(inner, factor);
+  }
+  return copy;
+};
+
 const isOptionObject = (value: unknown): value is OptionObject =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -248,9 +283,12 @@ const LEGEND_GRID: Record<string, OptionObject> = {
 export const applyChartOptions = <Option>(
   option: Option,
   options: ChartStyleOptions | undefined,
+  fontScale = 1,
 ): Option => {
-  if (!options || !isOptionObject(option)) return option;
-  const result: OptionObject = { ...option };
+  if (!isOptionObject(option) || (!options && fontScale === 1)) return option;
+  const scaled = fontScale === 1 ? option : scaleFontSizes(option, fontScale);
+  if (!options || !isOptionObject(scaled)) return scaled as Option;
+  const result: OptionObject = { ...scaled };
   const position = options.legendPosition;
   if (position && result.legend !== undefined) {
     const legends = Array.isArray(result.legend) ? result.legend : [result.legend];
@@ -287,4 +325,38 @@ export const applyChartOptions = <Option>(
     });
   }
   return result as Option;
+};
+
+/**
+ * A Vega-Lite `config` that makes its drawing follow the same theme as the ECharts charts: palette, text, axes,
+ * grid, legend and fonts, with a transparent background so the page's surface shows.
+ */
+export const toVegaLiteConfig = (theme: ChartTheme): Record<string, unknown> => {
+  const px = (size: number) => Math.round(size * (theme.fontScale ?? 1) * 10) / 10;
+  const text = {
+    labelColor: theme.label,
+    titleColor: theme.label,
+    labelFont: theme.fontFamily,
+    titleFont: theme.fontFamily,
+  };
+  return {
+    background: 'transparent',
+    font: theme.fontFamily,
+    range: { category: [...theme.palette] },
+    view: { stroke: 'transparent' },
+    axis: {
+      ...text,
+      domainColor: theme.axisLine,
+      tickColor: theme.axisLine,
+      gridColor: theme.gridLine,
+      labelFontSize: px(CHART_BASE_FONT_PX),
+      titleFontSize: px(CHART_BASE_FONT_PX),
+    },
+    legend: {
+      ...text,
+      labelFontSize: px(CHART_BASE_FONT_PX),
+      titleFontSize: px(CHART_BASE_FONT_PX),
+    },
+    mark: { color: theme.palette[0] },
+  };
 };

@@ -25,7 +25,13 @@ describe('VegaLiteChartPart', () => {
     await waitFor(() => expect(screen.getByTestId('vl')).toHaveAttribute('data-status', 'drawn'));
     const [, spec, options] = embed.mock.calls[0] ?? [];
     expect(spec.data.values).toHaveLength(3);
-    expect(options).toEqual({ actions: false, renderer: 'svg', mode: 'vega-lite' });
+    // The fixed options, plus the theme's config (its palette, text and axes) read from the design system.
+    expect(options).toEqual({
+      actions: false,
+      renderer: 'svg',
+      mode: 'vega-lite',
+      config: expect.objectContaining({ background: 'transparent', range: expect.anything() }),
+    });
     expect(screen.getByTestId('vl-row-1')).toHaveTextContent('BU-02');
     expect(screen.getByTestId('vl-row-1')).toHaveTextContent('2475.705');
   });

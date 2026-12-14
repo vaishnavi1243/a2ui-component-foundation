@@ -75,10 +75,11 @@ export const packedBubbleChartOption = (
       const radius = api.value(2) * scale;
       const label = part.points[api.value(3)]?.label ?? '';
       const room = Math.max(radius * 2 - LABEL_PADDING, 0);
+      const textScale = theme.fontScale ?? 1;
       const fontSize = Math.max(
-        LABEL_MIN_FONT_SIZE,
+        LABEL_MIN_FONT_SIZE * textScale,
         Math.min(
-          LABEL_FONT_SIZE,
+          LABEL_FONT_SIZE * textScale,
           room / Math.max(label.length * LABEL_PIXELS_PER_CHARACTER_PER_POINT, 1),
         ),
       );
@@ -105,6 +106,7 @@ export const packedBubbleChartOption = (
                     text: label,
                     fill: theme.tooltipBackground,
                     fontSize,
+                    fontFamily: theme.fontFamily,
                     width: room,
                     overflow: 'truncate',
                     ellipsis: '…',
@@ -136,7 +138,8 @@ export const packedBubbleChartOption = (
           y,
           text,
           fill: theme.label,
-          fontSize: LABEL_FONT_SIZE,
+          fontSize: LABEL_FONT_SIZE * (theme.fontScale ?? 1),
+          fontFamily: theme.fontFamily,
           align: 'center',
           verticalAlign: 'middle',
         },

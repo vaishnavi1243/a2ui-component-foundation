@@ -3,7 +3,7 @@ import { cn } from '../cn';
 
 export const buttonVariants = cva(
   cn(
-    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap',
+    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap [font-family:inherit]',
     'text-[length:var(--a2ui-button-font-size,var(--text-sm))] leading-[var(--text-sm--line-height)]',
     'font-[number:var(--a2ui-button-font-weight,var(--font-weight-medium))]',
     'rounded-[var(--a2ui-button-radius,var(--radius-control,var(--radius-md)))] border border-transparent bg-transparent outline-none transition-colors',

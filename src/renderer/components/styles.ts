@@ -86,7 +86,7 @@ export const storyProgressStyles = cn(
   'flex basis-full flex-wrap items-stretch gap-x-1 gap-y-1 border-b border-border',
 );
 export const storyProgressItemStyles = cn(
-  'group -mb-px flex min-h-11 items-center gap-2 border-b-2 border-transparent px-3 text-left text-sm text-muted-foreground',
+  '[font-family:inherit] group -mb-px flex min-h-11 items-center gap-2 border-b-2 border-transparent px-3 text-left text-sm text-muted-foreground',
   'hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring',
   'aria-[current=step]:border-foreground aria-[current=step]:font-semibold aria-[current=step]:text-foreground',
 );
@@ -115,7 +115,7 @@ export const storyNotesStyles = cn('text-sm');
 export const storyNoteLabelStyles = cn('font-medium');
 export const storyStepBodyStyles = cn('flex flex-col gap-4 border border-border bg-card p-4');
 export const storyClearHighlightStyles = cn(
-  'self-start rounded-md border border-border px-2 py-1 text-sm underline focus-visible:outline-2 focus-visible:outline-ring',
+  '[font-family:inherit] self-start rounded-md border border-border px-2 py-1 text-sm underline focus-visible:outline-2 focus-visible:outline-ring',
 );
 
 export const pictogramListStyles = cn('flex flex-col gap-2');
@@ -136,5 +136,5 @@ export const drawControlsStyles = cn('flex flex-col gap-2 text-sm');
 export const drawActionsStyles = cn('flex gap-2');
 export const drawFieldStyles = cn('flex items-center gap-2');
 export const drawInputStyles = cn(
-  'w-32 rounded-md border border-border bg-background px-2 py-1 font-mono tabular-nums focus-visible:outline-2 focus-visible:outline-ring',
+  'text-[length:var(--text-sm)] w-32 rounded-md border border-border bg-background px-2 py-1 font-mono tabular-nums focus-visible:outline-2 focus-visible:outline-ring',
 );
