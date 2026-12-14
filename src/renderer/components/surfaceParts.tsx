@@ -135,7 +135,8 @@ export const DataTablePart = ({
       <tbody>
         {part.rows.map((row, index) => (
           <tr
-            key={`${row[part.columns[0]?.key ?? ''] ?? index}`}
+            // The first column repeats (a month for every unit), so the row number is part of the key.
+            key={`${index}-${row[part.columns[0]?.key ?? ''] ?? ''}`}
             data-testid={`${testId}-row-${index}`}
           >
             {part.columns.map((column) => (
