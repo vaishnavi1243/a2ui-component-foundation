@@ -9,8 +9,17 @@ export {
   buildCatalog,
 } from './buildCatalog';
 export type { CatalogueDocument, RendererTable } from './buildCatalog';
-export { RENDERER_LOADERS, RENDERERS, lazyRender, lazyRenderers } from './registry';
-export type { Render, RendererLoader } from './registry';
+export {
+  RENDERER_ENTRIES,
+  RENDERER_KINDS,
+  RENDERER_LOADERS,
+  RENDERERS,
+  RendererKind,
+  lazyRender,
+  lazyRenderers,
+  rendererNamesOfKind,
+} from './registry';
+export type { Render, RendererEntry, RendererLoader } from './registry';
 export { A2uiSurface, createProcessor } from './processor';
 export type { A2uiProcessor, A2uiSurfaceModel } from './processor';
 export type { ActionPayload } from '@a2ui/web_core';

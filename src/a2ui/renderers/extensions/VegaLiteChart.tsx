@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { ComponentType, type VegaLiteEncoding, type VegaLiteMark } from '../../renderer/types';
-import { VegaLiteChartPart } from '../../renderer/vegaLite/VegaLiteChartPart';
-import { type Render, testIdOf } from './shared';
+import { ComponentType, type VegaLiteEncoding, type VegaLiteMark } from '../../../renderer/types';
+import { VegaLiteChartPart } from '../../../renderer/vegaLite/VegaLiteChartPart';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const encoding = props.encoding as VegaLiteEncoding | undefined;

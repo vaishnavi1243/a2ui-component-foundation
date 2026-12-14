@@ -1,6 +1,6 @@
-import { StoryDeckPart } from '../../renderer/story/StoryDeckPart';
-import { StoryMode } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { StoryDeckPart } from '../../../renderer/story/StoryDeckPart';
+import { StoryMode } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 /** A story: its steps are StoryStep components, built as children and paged (or scrolled) by the part. */
 export const render: Render = ({ props, context, buildChild }) => {

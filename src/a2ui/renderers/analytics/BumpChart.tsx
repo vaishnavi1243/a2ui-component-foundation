@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { BumpChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type BumpChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { BumpChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type BumpChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const categories = props.categories as BumpChartComponent['categories'] | undefined;

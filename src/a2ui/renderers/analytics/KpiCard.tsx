@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { KpiCardPart } from '../../renderer/components/surfaceParts';
-import { ComponentType, type KpiDelta, type KpiHighlight } from '../../renderer/types';
-import { actionRowStyles } from '../styles';
-import { type Render, testIdOf } from './shared';
+import { KpiCardPart } from '../../../renderer/components/surfaceParts';
+import { ComponentType, type KpiDelta, type KpiHighlight } from '../../../renderer/types';
+import { actionRowStyles } from '../../styles';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context, buildChild }) => {
   const highlights = props.highlights as KpiHighlight[] | undefined;

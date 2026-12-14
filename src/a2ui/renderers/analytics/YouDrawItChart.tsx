@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { YouDrawItChartPart } from '../../renderer/components/interactiveChartParts';
-import { ComponentType, type YouDrawItChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { YouDrawItChartPart } from '../../../renderer/components/interactiveChartParts';
+import { ComponentType, type YouDrawItChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 /** `revealFrom` is a literal whole number in the surface, never a path; the points are held back by the part until the viewer reveals them. */
 export const render: Render = ({ props, context }) => {

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { GaugeChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type GaugeChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { GaugeChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type GaugeChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const target = props.target as GaugeChartComponent['target'] | undefined;

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { SankeyChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type SankeyChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { SankeyChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type SankeyChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const nodes = props.nodes as SankeyChartComponent['nodes'] | undefined;

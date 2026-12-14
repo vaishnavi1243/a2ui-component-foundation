@@ -1,6 +1,6 @@
-import { NoticePart } from '../../renderer/components/surfaceParts';
-import { ComponentType, NoticeTone } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { NoticePart } from '../../../renderer/components/surfaceParts';
+import { ComponentType, NoticeTone } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 type NoticeToneName = 'INFO' | 'WARNING' | 'ERROR';
 const NOTICE_TONE_BY_VALUE: Record<NoticeToneName, NoticeTone> = {

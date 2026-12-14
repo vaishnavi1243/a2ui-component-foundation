@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { BulletChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type BulletChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { BulletChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type BulletChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const rows = props.rows as BulletChartComponent['rows'] | undefined;

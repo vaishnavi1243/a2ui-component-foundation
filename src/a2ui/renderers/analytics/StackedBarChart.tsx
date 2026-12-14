@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { StackedBarChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type StackedBarChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { StackedBarChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type StackedBarChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const categories = props.categories as StackedBarChartComponent['categories'] | undefined;

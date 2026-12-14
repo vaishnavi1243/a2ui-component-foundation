@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { LineChartPart } from '../../renderer/components/surfaceParts';
-import { ComponentType, type LineTarget, type LineSeries } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { LineChartPart } from '../../../renderer/components/surfaceParts';
+import { ComponentType, type LineTarget, type LineSeries } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const categories = props.categories as string[] | undefined;

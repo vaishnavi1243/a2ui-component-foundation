@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { WaterfallChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type WaterfallChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { WaterfallChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type WaterfallChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const steps = props.steps as WaterfallChartComponent['steps'] | undefined;

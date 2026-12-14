@@ -1,5 +1,5 @@
-import { columnStyles } from '../styles';
-import { type Render } from './shared';
+import { columnStyles } from '../../styles';
+import { type Render } from '../shared';
 
 export const render: Render = ({ props, buildChild }) => (
   <div className={columnStyles} data-testid="a2ui-column">

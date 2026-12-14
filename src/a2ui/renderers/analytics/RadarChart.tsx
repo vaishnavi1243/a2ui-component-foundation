@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { RadarChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type RadarChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { RadarChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type RadarChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const axes = props.axes as RadarChartComponent['axes'] | undefined;

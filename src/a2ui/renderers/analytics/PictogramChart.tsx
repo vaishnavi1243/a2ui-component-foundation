@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { PictogramChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type PictogramChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { PictogramChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type PictogramChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const rows = props.rows as PictogramChartComponent['rows'] | undefined;

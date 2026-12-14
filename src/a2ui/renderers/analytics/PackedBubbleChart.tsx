@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { PackedBubbleChartPart } from '../../renderer/components/moreChartParts';
+import { PackedBubbleChartPart } from '../../../renderer/components/moreChartParts';
 import {
   ComponentType,
   type PackedBubbleChartComponent,
   PackedBubbleLayout,
-} from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+} from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const points = props.points as PackedBubbleChartComponent['points'] | undefined;

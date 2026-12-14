@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { TreemapChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type TreemapChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { TreemapChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type TreemapChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const nodes = props.nodes as TreemapChartComponent['nodes'] | undefined;

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { ScatterChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type ScatterChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { ScatterChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type ScatterChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const points = props.points as ScatterChartComponent['points'] | undefined;

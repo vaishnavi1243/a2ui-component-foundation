@@ -1,5 +1,5 @@
-import { Button, ButtonVariant } from '../../primitives';
-import { type Render, testIdOf } from './shared';
+import { Button, ButtonVariant } from '../../../primitives';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => (
   <Button

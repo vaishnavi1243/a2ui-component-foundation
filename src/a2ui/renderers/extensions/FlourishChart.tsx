@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { FlourishChartPart } from '../../renderer/flourish/FlourishChartPart';
-import { ComponentType, type FlourishTemplate } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { FlourishChartPart } from '../../../renderer/flourish/FlourishChartPart';
+import { ComponentType, type FlourishTemplate } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const id = context.componentModel.id;

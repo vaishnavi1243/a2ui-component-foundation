@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { SunburstChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type SunburstChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { SunburstChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type SunburstChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const nodes = props.nodes as SunburstChartComponent['nodes'] | undefined;

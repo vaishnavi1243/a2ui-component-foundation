@@ -245,3 +245,15 @@ console errors).
 
 Known: the line chart's target label ("Target") is clipped at the right edge of the plot. That is the renderer's own
 grid margin, unchanged from ARKA, and not addressed here.
+
+## 2026-12-14 Core, analytics and extension renderers separated
+
+`src/a2ui/renderers/` is now `core/` (Column, Text), `analytics/` (25 components) and `extensions/` (VegaLiteChart,
+FlourishChart); the registry's `RENDERER_ENTRIES` gives every component a `RendererKind` (core, analytics, extension),
+with `RENDERER_KINDS` and `rendererNamesOfKind` exported. The generated component reference has a Kind column read from
+the folders, and each playground page shows a Kind badge. Tests: kinds and folder contents agree (every component has a
+module in the folder of its kind, none elsewhere). The split of "standard" versus "added" is a judgement: only Column and
+Text mirror the protocol's own components; the rest are this catalogue's additions.
+
+Not done: a separate entry point for the extensions. They already load on demand (and Vega's engine is its own chunk),
+so an entry point would add an import path without removing downloaded code.

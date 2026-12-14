@@ -45,6 +45,13 @@ const surface = processor.model.surfacesMap.get(surfaceId);
 pinning a catalogue is the host project's job. See [components](components.md) for every component's properties and an
 example.
 
+## Core, analytics and embeds
+
+Renderers are grouped by kind, in `src/a2ui/renderers/`: `core/` (the protocol's own Column and Text), `analytics/`
+(the closed set of analytics components) and `extensions/` (Vega-Lite and Flourish, which wrap outside engines). The
+registry records each component's kind (`RENDERER_KINDS`, `rendererNamesOfKind`), the generated
+[component reference](components.md) shows it, and each module loads only when a surface uses it.
+
 ## Try it
 
 ```bash

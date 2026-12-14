@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { DataTablePart } from '../../renderer/components/surfaceParts';
-import { ComponentType, type TableColumn } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { DataTablePart } from '../../../renderer/components/surfaceParts';
+import { ComponentType, type TableColumn } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const columns = props.columns as TableColumn[] | undefined;

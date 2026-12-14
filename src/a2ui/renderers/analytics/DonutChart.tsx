@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { DonutChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type DonutChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { DonutChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type DonutChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 /** A figure chart whose catalogue props map one to one onto its display part (no figure is recomputed). */
 export const render: Render = ({ props, context }) => {

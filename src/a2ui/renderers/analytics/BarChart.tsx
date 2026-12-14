@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { BarChartPart } from '../../renderer/components/surfaceParts';
-import { ComponentType, type Bar, type BarOrientation } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { BarChartPart } from '../../../renderer/components/surfaceParts';
+import { ComponentType, type Bar, type BarOrientation } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const bars = props.bars as Bar[] | undefined;

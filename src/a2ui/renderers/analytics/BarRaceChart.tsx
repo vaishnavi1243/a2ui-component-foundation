@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { BarRaceChartPart } from '../../renderer/components/interactiveChartParts';
-import { ComponentType, type BarRaceChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { BarRaceChartPart } from '../../../renderer/components/interactiveChartParts';
+import { ComponentType, type BarRaceChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const frames = props.frames as BarRaceChartComponent['frames'] | undefined;

@@ -3,7 +3,7 @@
  * (and the display part it wraps) is only downloaded when a surface first contains that component, so a project that
  * shows a KPI card and a bar chart never loads the Sankey, story or Vega code.
  *
- * `RENDERER_LOADERS` is the table to extend: add a name with your own loader and pass `lazyRenderers(loaders)` to
+ * `RENDERER_ENTRIES` records each component's kind and loader. `RENDERER_LOADERS` is the table to extend: add a name with your own loader and pass `lazyRenderers(loaders)` to
  * `buildCatalog`. `RENDERERS` is the built-in table already wrapped for it.
  */
 import {
@@ -25,38 +25,141 @@ export type RendererLoader = () => Promise<{ render: Render }>;
 
 type RenderArgs = Parameters<Render>[0];
 
-/** The built-in renderers, by component name. */
-export const RENDERER_LOADERS: Readonly<Record<string, RendererLoader>> = {
-  Column: () => import('./renderers/Column'),
-  Text: () => import('./renderers/Text'),
-  Notice: () => import('./renderers/Notice'),
-  KpiCard: () => import('./renderers/KpiCard'),
-  FollowUpButton: () => import('./renderers/FollowUpButton'),
-  DataTable: () => import('./renderers/DataTable'),
-  BarChart: () => import('./renderers/BarChart'),
-  LineChart: () => import('./renderers/LineChart'),
-  DonutChart: () => import('./renderers/DonutChart'),
-  WaterfallChart: () => import('./renderers/WaterfallChart'),
-  TreemapChart: () => import('./renderers/TreemapChart'),
-  ScatterChart: () => import('./renderers/ScatterChart'),
-  HeatmapChart: () => import('./renderers/HeatmapChart'),
-  StackedBarChart: () => import('./renderers/StackedBarChart'),
-  GaugeChart: () => import('./renderers/GaugeChart'),
-  VegaLiteChart: () => import('./renderers/VegaLiteChart'),
-  FlourishChart: () => import('./renderers/FlourishChart'),
-  StoryDeck: () => import('./renderers/StoryDeck'),
-  StoryStep: () => import('./renderers/StoryStep'),
-  BulletChart: () => import('./renderers/BulletChart'),
-  RadarChart: () => import('./renderers/RadarChart'),
-  PictogramChart: () => import('./renderers/PictogramChart'),
-  BubbleChart: () => import('./renderers/BubbleChart'),
-  SankeyChart: () => import('./renderers/SankeyChart'),
-  BumpChart: () => import('./renderers/BumpChart'),
-  SunburstChart: () => import('./renderers/SunburstChart'),
-  BarRaceChart: () => import('./renderers/BarRaceChart'),
-  YouDrawItChart: () => import('./renderers/YouDrawItChart'),
-  PackedBubbleChart: () => import('./renderers/PackedBubbleChart'),
+/**
+ * Where a component comes from, so docs, tools and consumers can tell them apart:
+ * - `core`: the protocol's own layout and text components (Column, Text);
+ * - `analytics`: the closed set of analytics components built on this package's display parts;
+ * - `extension`: components that wrap a third-party engine (Vega-Lite, Flourish).
+ */
+export enum RendererKind {
+  Core = 'core',
+  Analytics = 'analytics',
+  Extension = 'extension',
+}
+
+export interface RendererEntry {
+  kind: RendererKind;
+  load: RendererLoader;
+}
+
+/** The built-in renderers, by component name: each module is in the folder of its kind. */
+export const RENDERER_ENTRIES: Readonly<Record<string, RendererEntry>> = {
+  Column: { kind: RendererKind.Core, load: () => import('./renderers/core/Column') },
+  Text: { kind: RendererKind.Core, load: () => import('./renderers/core/Text') },
+  Notice: { kind: RendererKind.Analytics, load: () => import('./renderers/analytics/Notice') },
+  KpiCard: { kind: RendererKind.Analytics, load: () => import('./renderers/analytics/KpiCard') },
+  FollowUpButton: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/FollowUpButton'),
+  },
+  DataTable: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/DataTable'),
+  },
+  BarChart: { kind: RendererKind.Analytics, load: () => import('./renderers/analytics/BarChart') },
+  LineChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/LineChart'),
+  },
+  DonutChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/DonutChart'),
+  },
+  WaterfallChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/WaterfallChart'),
+  },
+  TreemapChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/TreemapChart'),
+  },
+  ScatterChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/ScatterChart'),
+  },
+  HeatmapChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/HeatmapChart'),
+  },
+  StackedBarChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/StackedBarChart'),
+  },
+  GaugeChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/GaugeChart'),
+  },
+  VegaLiteChart: {
+    kind: RendererKind.Extension,
+    load: () => import('./renderers/extensions/VegaLiteChart'),
+  },
+  FlourishChart: {
+    kind: RendererKind.Extension,
+    load: () => import('./renderers/extensions/FlourishChart'),
+  },
+  StoryDeck: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/StoryDeck'),
+  },
+  StoryStep: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/StoryStep'),
+  },
+  BulletChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/BulletChart'),
+  },
+  RadarChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/RadarChart'),
+  },
+  PictogramChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/PictogramChart'),
+  },
+  BubbleChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/BubbleChart'),
+  },
+  SankeyChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/SankeyChart'),
+  },
+  BumpChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/BumpChart'),
+  },
+  SunburstChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/SunburstChart'),
+  },
+  BarRaceChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/BarRaceChart'),
+  },
+  YouDrawItChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/YouDrawItChart'),
+  },
+  PackedBubbleChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/PackedBubbleChart'),
+  },
 };
+
+/** The built-in loaders alone (the table to extend with your own components). */
+export const RENDERER_LOADERS: Readonly<Record<string, RendererLoader>> = Object.fromEntries(
+  Object.entries(RENDERER_ENTRIES).map(([name, entry]) => [name, entry.load]),
+);
+
+/** The kind of every built-in component. */
+export const RENDERER_KINDS: Readonly<Record<string, RendererKind>> = Object.fromEntries(
+  Object.entries(RENDERER_ENTRIES).map(([name, entry]) => [name, entry.kind]),
+);
+
+/** The built-in component names of one kind, in catalogue order. */
+export const rendererNamesOfKind = (kind: RendererKind): string[] =>
+  Object.keys(RENDERER_ENTRIES).filter((name) => RENDERER_KINDS[name] === kind);
 
 const LOAD_FAILED_TEXT = 'This component could not be loaded.';
 

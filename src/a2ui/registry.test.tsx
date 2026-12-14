@@ -1,13 +1,18 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import pinned from '../../tests/fixtures/a2ui-analytics-catalog.v1.json';
 import {
   A2uiSurface,
+  RENDERER_KINDS,
   RENDERER_LOADERS,
   RENDERER_NAMES,
+  RendererKind,
   buildCatalog,
   createProcessor,
   lazyRenderers,
+  rendererNamesOfKind,
   type CatalogueDocument,
   type RendererLoader,
 } from './index';
@@ -33,7 +38,29 @@ const mount = (loaders: Record<string, RendererLoader>, components: object[]) =>
   render(<A2uiSurface surface={surface} />);
 };
 
+const FOLDERS: Record<RendererKind, string> = {
+  [RendererKind.Core]: 'core',
+  [RendererKind.Analytics]: 'analytics',
+  [RendererKind.Extension]: 'extensions',
+};
+
 describe('the renderer registry', () => {
+  it('keeps the protocol components apart from the analytics ones and the third-party embeds', () => {
+    expect(rendererNamesOfKind(RendererKind.Core)).toEqual(['Column', 'Text']);
+    expect(rendererNamesOfKind(RendererKind.Extension)).toEqual(['VegaLiteChart', 'FlourishChart']);
+    expect(rendererNamesOfKind(RendererKind.Analytics)).toHaveLength(RENDERER_NAMES.length - 4);
+  });
+
+  it('has a module in the folder of its kind for every component, and none in the wrong place', () => {
+    for (const kind of Object.values(RendererKind)) {
+      const files = readdirSync(join(__dirname, 'renderers', FOLDERS[kind]))
+        .filter((file) => file.endsWith('.tsx'))
+        .map((file) => file.replace('.tsx', ''));
+      expect(files.sort()).toEqual([...rendererNamesOfKind(kind)].sort());
+    }
+    expect(Object.keys(RENDERER_KINDS).sort()).toEqual([...RENDERER_NAMES].sort());
+  });
+
   it('has one loader for every component name, and no other', () => {
     expect(Object.keys(RENDERER_LOADERS).sort()).toEqual([...RENDERER_NAMES].sort());
   });

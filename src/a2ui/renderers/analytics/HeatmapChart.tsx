@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { HeatmapChartPart } from '../../renderer/components/chartParts';
-import { ComponentType, type HeatmapChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { HeatmapChartPart } from '../../../renderer/components/chartParts';
+import { ComponentType, type HeatmapChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const cells = props.cells as HeatmapChartComponent['cells'] | undefined;

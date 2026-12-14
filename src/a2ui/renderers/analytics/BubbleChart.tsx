@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { BubbleChartPart } from '../../renderer/components/moreChartParts';
-import { ComponentType, type BubbleChartComponent } from '../../renderer/types';
-import { type Render, testIdOf } from './shared';
+import { BubbleChartPart } from '../../../renderer/components/moreChartParts';
+import { ComponentType, type BubbleChartComponent } from '../../../renderer/types';
+import { type Render, testIdOf } from '../shared';
 
 export const render: Render = ({ props, context }) => {
   const points = props.points as BubbleChartComponent['points'] | undefined;

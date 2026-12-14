@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { A2uiSurface } from '../src/a2ui';
+import { A2uiSurface, RENDERER_KINDS, RendererKind } from '../src/a2ui';
 import { Alert, AlertTone, Button, ButtonSize, ButtonVariant } from '../src';
 import { SAMPLES, SampleGroup } from '../examples/samples';
 import { DESCRIPTIONS } from './descriptions';
@@ -13,6 +13,11 @@ const TABS = [
   { id: 'preview', label: 'Preview' },
   { id: 'code', label: 'Code' },
 ] as const;
+const KIND_LABELS: Record<RendererKind, string> = {
+  [RendererKind.Core]: 'Core A2UI',
+  [RendererKind.Analytics]: 'Analytics',
+  [RendererKind.Extension]: 'Third-party embed',
+};
 const pretty = (value: unknown): string => JSON.stringify(value, null, 2);
 
 /** Browse every component like a docs page: description, Preview and Code tabs, then what it accepts. */
@@ -131,7 +136,17 @@ export const App = () => {
               </select>
             </label>
             <header className="space-y-2">
-              <p className="text-sm font-medium text-primary">{sample?.group}</p>
+              <p className="flex items-center gap-2 text-sm font-medium text-primary">
+                {sample?.group}
+                {RENDERER_KINDS[component] !== undefined && (
+                  <span
+                    className="rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground"
+                    data-testid="playground-kind"
+                  >
+                    {KIND_LABELS[RENDERER_KINDS[component]]}
+                  </span>
+                )}
+              </p>
               <h1 className="text-3xl font-semibold tracking-tight" data-testid="playground-title">
                 {sample?.title}
               </h1>
