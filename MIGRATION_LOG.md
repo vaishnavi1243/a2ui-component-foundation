@@ -62,3 +62,46 @@ Known limitations:
 Remaining work: Phase 3 (move components by category), Phase 4 (registry and bridge against ARKA's real catalogue
 document), Phase 5 (playground, examples, catalogue docs), Phase 6 (ARKA migration, needs a TASK ID, ADR-0010),
 Phase 7 (validation).
+
+## 2026-12-14 Phase 3: display components moved into the foundation
+
+Moved (copied, not yet removed from ARKA; ARKA is unchanged) from `packages/typescript/a2ui-renderer/src` to
+`src/renderer`: all display parts (Text, Notice, KpiCard, DataTable, BarChart, LineChart, Donut, Gauge, Heatmap, Scatter,
+StackedBar, Treemap, Waterfall, Bubble, PackedBubble, Bullet, Bump, Radar, Sankey, Sunburst, PictogramChart, BarRace,
+YouDrawIt, Flourish embed, Vega-Lite chart, StoryDeck, StoryStep), every chart option builder, `useChart`, story and
+linked-highlight helpers, the types, and 24 of ARKA's 26 renderer test files. Fixtures the tests read are copied to
+`tests/fixtures/` (`ask-surface-examples.json`, `a2ui-v1-visual-forms.json`).
+
+Left in ARKA on purpose (ADR-0006): `A2uiSurface`, `readSurface`, `renderPart`, the legacy v0.1 surface types and their two
+test files. ARKA keeps the Catalogue Service client, pin and `update-catalogue` (ADR-0005).
+
+Changed on the way in (behaviour intended to be identical in ARKA's theme):
+
+- `@arka/ui` imports became the foundation's own `Button`, `Alert`, `Card`, `cn`; the button gained an `xs` size.
+- Charts take their colours from the design system: `useChart` reads the chart's own element through `useChartTheme`,
+  initialises ECharts with `toEChartsTheme`, and passes the theme to option builders; it redraws when the theme changes.
+  Hard-coded colours were removed from waterfall (`--chart-positive/negative/total`), packed bubble (label text and the
+  label on a bubble) and bullet (new `--chart-band` token, with the band depth now an opacity). Builders default to a neutral
+  fallback theme when called without one (tests, direct use).
+- `reveal-stagger` and `reveal-up` moved into `styles/base.css` so the package carries them.
+- Two tests that exercised the legacy surface were not moved; `lineChartDrill.test.tsx` lost its `readSurface` case.
+
+Dependencies added to the foundation: echarts 6.1.0, vega 6.4.0, vega-embed 7.3.0, vega-lite 6.5.0 (ARKA's versions).
+
+Checks (foundation): `pnpm typecheck` clean; `pnpm test` 33 files, 197 tests passed (adds waterfall theming tests and an
+independence guard: no `@arka/` import, no network call, no colour value outside `chartTheme.ts`); `pnpm build` clean;
+`pnpm lint` exit 0 with 53 warnings; Prettier clean.
+
+Known limitations:
+
+- Lint uses ARKA's rules. Rules the moved code already breaks in ARKA are warnings here, not errors, so the move changes no
+  behaviour: `react/no-array-index-key`, `jsx-a11y/prefer-tag-over-role`, `vitest/require-mock-type-parameters`,
+  `typescript/no-non-null-assertion`, `no-explicit-any`, `no-nested-ternary`, `triple-slash-reference`, and a false
+  positive on ECharts' `use()` in `useChart.ts`. To burn down.
+- The built bundle is large (index.js 1.1 MB, gzip 323 kB) because ECharts, Vega and vega-embed are bundled in. Splitting
+  Vega-Lite and Flourish into lazy entries is a later optimisation.
+- Charts were checked in jsdom only; the visual comparison against ARKA in a browser is Phase 5 and 7.
+- Category folders (`core`, `charts`, `storytelling`) are not created yet: the code sits under `src/renderer` as in ARKA
+  to keep the move reviewable. Regrouping is a rename-only step planned with the playground.
+
+Remaining: Phase 4 (registry and bridge against ARKA's real catalogue), Phase 5, Phase 6 (ARKA, needs a TASK ID), Phase 7.

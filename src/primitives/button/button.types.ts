@@ -8,6 +8,7 @@ export enum ButtonVariant {
 
 export enum ButtonSize {
   Default = 'default',
+  ExtraSmall = 'xs',
   Small = 'sm',
 }
 

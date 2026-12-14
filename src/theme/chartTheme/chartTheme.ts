@@ -14,6 +14,8 @@ export interface ChartTheme {
   positive: string;
   negative: string;
   total: string;
+  /** The neutral grey of qualitative bands behind a bullet chart's bar; its depth is set by opacity. */
+  band: string;
   fontFamily: string;
 }
 
@@ -42,6 +44,7 @@ export const CHART_FALLBACK: ChartTheme = {
   positive: '#15803d',
   negative: '#b91c1c',
   total: '#475569',
+  band: '#808080',
   fontFamily: 'sans-serif',
 };
 
@@ -70,6 +73,7 @@ export const readChartTheme = (element: Element): ChartTheme => {
     positive: readToken(style, '--chart-positive', CHART_FALLBACK.positive),
     negative: readToken(style, '--chart-negative', CHART_FALLBACK.negative),
     total: readToken(style, '--chart-total', CHART_FALLBACK.total),
+    band: readToken(style, '--chart-band', CHART_FALLBACK.band),
     fontFamily: readToken(style, '--font-family-sans', CHART_FALLBACK.fontFamily),
   };
 };

@@ -1,0 +1,85 @@
+{
+  "$comment": "Illustrative SYNTHETIC surfaces that use the optional catalogue 1.1.0 features (KpiCard delta, BarChart orientation, LineChart target). Shapes only: the figures are made up for rendering tests and come from no operation. The Runtime does not produce these yet (TASK-ANL-001, visualisation planner P1).",
+  "delta_kpi": {
+    "schema_version": "0.1",
+    "surface_id": "e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+    "components": [
+      {
+        "id": "kpi",
+        "type": "KpiCard",
+        "title": "Gross profit margin",
+        "subtitle": "FY2025 · percent",
+        "status": "CALCULATED",
+        "highlights": [
+          {
+            "label": "Company",
+            "value": "38.26%"
+          }
+        ],
+        "delta": {
+          "label": "vs prior year",
+          "value": "+1.40 pts",
+          "direction": "UP"
+        }
+      }
+    ]
+  },
+  "ranked_horizontal_bar": {
+    "schema_version": "0.1",
+    "surface_id": "e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+    "components": [
+      {
+        "id": "chart",
+        "type": "BarChart",
+        "title": "Expense by cost centre, FY2025",
+        "unit": "INR million",
+        "orientation": "HORIZONTAL",
+        "bars": [
+          {
+            "label": "CC-07",
+            "value": "912.5"
+          },
+          {
+            "label": "CC-02",
+            "value": "640.25"
+          },
+          {
+            "label": "CC-11",
+            "value": "411"
+          },
+          {
+            "label": "CC-04",
+            "value": "198.75"
+          }
+        ]
+      }
+    ]
+  },
+  "multi_line_with_target": {
+    "schema_version": "0.1",
+    "surface_id": "e1a5922a-7da9-5e84-90b5-2b81674b80cf",
+    "components": [
+      {
+        "id": "line",
+        "type": "LineChart",
+        "title": "EBITDA margin by business unit",
+        "unit": "percent",
+        "categories": ["Apr", "May", "Jun"],
+        "series": [
+          {
+            "name": "BU-01",
+            "points": ["21.5", "22.1", "23"]
+          },
+          {
+            "name": "BU-02",
+            "points": ["18.2", "19", "18.7"]
+          }
+        ],
+        "target": {
+          "label": "Plan",
+          "value": "20"
+        }
+      }
+    ]
+  }
+}

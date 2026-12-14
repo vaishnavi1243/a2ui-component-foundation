@@ -1,13 +1,70 @@
 {
-  "plugins": ["react", "typescript", "import", "jsx-a11y", "vitest"],
-  "categories": { "correctness": "error" },
-  "rules": {
-    "typescript/no-explicit-any": "error",
-    "typescript/no-non-null-assertion": "error",
-    "eslint/no-console": "error",
-    "eslint/eqeqeq": "error",
-    "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "error"
+  "$schema": "https://unpkg.com/oxlint@1.85.0/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y", "import", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
   },
-  "overrides": [{ "files": ["**/*.test.*"], "rules": { "eslint/no-console": "off" } }]
+  "ignorePatterns": ["**/dist/**", "**/coverage/**", "**/node_modules/**"],
+  "rules": {
+    "typescript/no-explicit-any": "warn",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-non-null-assertion": "warn",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "eslint/func-style": ["error", "expression"],
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "eslint/prefer-const": "error",
+    "eslint/no-var": "error",
+    "eslint/no-nested-ternary": "warn",
+    "eslint/no-console": "error",
+    "eslint/no-param-reassign": "error",
+    "eslint/eqeqeq": "error",
+    "eslint/no-eval": "error",
+    "import/no-cycle": "error",
+    "jsx-a11y/label-has-associated-control": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/no-autofocus": "error",
+    "vitest/no-focused-tests": "error",
+    "react/rules-of-hooks": "warn",
+    "react/exhaustive-deps": "error",
+    "react/purity": "error",
+    "react/jsx-key": "error",
+    "react/no-array-index-key": "warn",
+    "react/no-danger": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css", "@testing-library/jest-dom/vitest"]
+      }
+    ],
+    "jsx-a11y/prefer-tag-over-role": "warn",
+    "vitest/require-mock-type-parameters": "warn",
+    "jsx-a11y/no-noninteractive-element-interactions": "warn",
+    "typescript/triple-slash-reference": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/test-setup.ts"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    }
+  ]
 }

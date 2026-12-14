@@ -47,3 +47,53 @@
   --font-sans: var(--font-family-sans);
   --font-mono: var(--font-family-mono);
 }
+
+/* The staggered reveal of an answer's parts (moved from ARKA's theme.css unchanged). */
+@theme {
+  --animate-reveal-up: reveal-up 0.5s cubic-bezier(0.33, 1, 0.68, 1) both;
+
+  @keyframes reveal-up {
+    0% {
+      transform: translateY(0.75rem);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Counter-turning chrome ring (the Ask ARKA send button): a second sweep of light turns the opposite way to the
+ * first, so highlights slide past each other like liquid metal. Motion only; colour comes from the classes.
+ */
+@utility reveal-stagger {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: var(--animate-reveal-up);
+      animation-delay: 560ms;
+    }
+    & > :nth-child(1) {
+      animation-delay: 0ms;
+    }
+    & > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    & > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    & > :nth-child(4) {
+      animation-delay: 240ms;
+    }
+    & > :nth-child(5) {
+      animation-delay: 320ms;
+    }
+    & > :nth-child(6) {
+      animation-delay: 400ms;
+    }
+    & > :nth-child(7) {
+      animation-delay: 480ms;
+    }
+  }
+}
