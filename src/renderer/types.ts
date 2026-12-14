@@ -189,14 +189,14 @@ export interface VegaLiteChartComponent {
   data: Array<Record<string, string>>;
 }
 
-/** The Flourish templates ARKA can embed: a closed list. */
+/** The Flourish templates that can be embedded: a closed list. */
 export enum FlourishTemplate {
   Sankey = 'sankey',
 }
 
 /**
  * A PUBLISHED Flourish visualization embedded by its numeric id. The data lives in the published
- * visualization (the embed path takes none from ARKA); the id is digits only, never a URL.
+ * visualization (the embed path takes none from the host application); the id is digits only, never a URL.
  */
 export interface FlourishChartComponent {
   id: string;

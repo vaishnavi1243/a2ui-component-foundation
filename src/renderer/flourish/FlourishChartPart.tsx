@@ -20,7 +20,7 @@ import { FlourishStatus, useFlourishFrame } from './useFlourishFrame';
  * The frame is sandboxed (scripts and its own origin only: no top navigation, forms or downloads) and
  * sends no referrer. A reference that cannot be embedded, or a frame that does not load in time,
  * shows a visible note instead of an empty box. Flourish's terms ask for a visible credit under an
- * iframe embed, which is always shown. The visualization's data lives in Flourish: ARKA sends none.
+ * iframe embed, which is always shown. The visualization's data lives in Flourish: this component sends none.
  */
 export const FlourishChartPart = ({
   part,

@@ -17,7 +17,11 @@
     "./styles.css": "./dist/styles.css",
     "./themes/default.css": "./styles/themes/default.css",
     "./themes/arka.css": "./styles/themes/arka.css",
-    "./themes/midnight.css": "./styles/themes/midnight.css"
+    "./themes/midnight.css": "./styles/themes/midnight.css",
+    "./a2ui": {
+      "types": "./dist/types/a2ui/index.d.ts",
+      "import": "./dist/a2ui.js"
+    }
   },
   "files": [
     "dist",
@@ -40,7 +44,10 @@
     "echarts": "6.1.0",
     "vega": "6.4.0",
     "vega-embed": "7.3.0",
-    "vega-lite": "6.5.0"
+    "vega-lite": "6.5.0",
+    "@a2ui/react": "0.15.0",
+    "@a2ui/web_core": "0.15.0",
+    "zod": "3.25.76"
   },
   "peerDependencies": {
     "react": "^19.0.0",

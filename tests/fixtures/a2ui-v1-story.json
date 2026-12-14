@@ -1,0 +1,746 @@
+{
+  "deterministic": {
+    "headline": "Revenue story (FY2025)",
+    "messages": [
+      {
+        "version": "1.0",
+        "createSurface": {
+          "surfaceId": "answer-7d727c1d-7af3-59e5-892c-f85699b48150",
+          "catalogId": "urn:arka:catalog:analytics:1.9.0",
+          "sendDataModel": false,
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": ["story_breadcrumb", "story_ctl_1", "story_ctl_2", "story_ctl_3", "story"]
+            },
+            {
+              "id": "story_breadcrumb",
+              "component": "Text",
+              "text": {
+                "@path": "/story_breadcrumb/text"
+              }
+            },
+            {
+              "id": "story_ctl_1",
+              "component": "FollowUpButton",
+              "label": "Drill into South",
+              "action": {
+                "event": {
+                  "name": "ask_follow_up",
+                  "context": {
+                    "question": "story_region_south"
+                  }
+                }
+              }
+            },
+            {
+              "id": "story_ctl_2",
+              "component": "FollowUpButton",
+              "label": "Drill into West",
+              "action": {
+                "event": {
+                  "name": "ask_follow_up",
+                  "context": {
+                    "question": "story_region_west"
+                  }
+                }
+              }
+            },
+            {
+              "id": "story_ctl_3",
+              "component": "FollowUpButton",
+              "label": "Drill into North",
+              "action": {
+                "event": {
+                  "name": "ask_follow_up",
+                  "context": {
+                    "question": "story_region_north"
+                  }
+                }
+              }
+            },
+            {
+              "id": "story",
+              "component": "StoryDeck",
+              "steps": ["story_step_1", "story_step_2"],
+              "title": {
+                "@path": "/story/title"
+              }
+            },
+            {
+              "id": "story_step_1",
+              "component": "StoryStep",
+              "children": ["story_chart_1_1", "story_chart_1_2"],
+              "headline": {
+                "@path": "/story_step_1/headline"
+              },
+              "caption": {
+                "@path": "/story_step_1/caption"
+              },
+              "notes": {
+                "@path": "/story_step_1/notes"
+              }
+            },
+            {
+              "id": "story_step_2",
+              "component": "StoryStep",
+              "children": [
+                "story_chart_2_1",
+                "story_chart_2_2",
+                "story_chart_2_3",
+                "story_chart_2_4",
+                "story_chart_2_5"
+              ],
+              "headline": {
+                "@path": "/story_step_2/headline"
+              },
+              "caption": {
+                "@path": "/story_step_2/caption"
+              }
+            },
+            {
+              "id": "story_chart_1_1",
+              "component": "WaterfallChart",
+              "title": {
+                "@path": "/story_chart_1_1/title"
+              },
+              "unit": {
+                "@path": "/story_chart_1_1/unit"
+              },
+              "steps": {
+                "@path": "/story_chart_1_1/steps"
+              }
+            },
+            {
+              "id": "story_chart_1_2",
+              "component": "LineChart",
+              "title": {
+                "@path": "/story_chart_1_2/title"
+              },
+              "unit": {
+                "@path": "/story_chart_1_2/unit"
+              },
+              "categories": {
+                "@path": "/story_chart_1_2/categories"
+              },
+              "series": {
+                "@path": "/story_chart_1_2/series"
+              }
+            },
+            {
+              "id": "story_chart_2_1",
+              "component": "TreemapChart",
+              "title": {
+                "@path": "/story_chart_2_1/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_1/unit"
+              },
+              "nodes": {
+                "@path": "/story_chart_2_1/nodes"
+              }
+            },
+            {
+              "id": "story_chart_2_2",
+              "component": "StackedBarChart",
+              "title": {
+                "@path": "/story_chart_2_2/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_2/unit"
+              },
+              "categories": {
+                "@path": "/story_chart_2_2/categories"
+              },
+              "series": {
+                "@path": "/story_chart_2_2/series"
+              }
+            },
+            {
+              "id": "story_chart_2_3",
+              "component": "HeatmapChart",
+              "title": {
+                "@path": "/story_chart_2_3/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_3/unit"
+              },
+              "cells": {
+                "@path": "/story_chart_2_3/cells"
+              }
+            },
+            {
+              "id": "story_chart_2_4",
+              "component": "GaugeChart",
+              "title": {
+                "@path": "/story_chart_2_4/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_4/unit"
+              },
+              "value": {
+                "@path": "/story_chart_2_4/value"
+              },
+              "max": {
+                "@path": "/story_chart_2_4/max"
+              },
+              "target": {
+                "@path": "/story_chart_2_4/target"
+              }
+            },
+            {
+              "id": "story_chart_2_5",
+              "component": "DataTable",
+              "caption": {
+                "@path": "/story_chart_2_5/caption"
+              },
+              "columns": {
+                "@path": "/story_chart_2_5/columns"
+              },
+              "rows": {
+                "@path": "/story_chart_2_5/rows"
+              }
+            }
+          ],
+          "dataModel": {
+            "story_breadcrumb": {
+              "text": "All regions"
+            },
+            "story": {
+              "title": "Revenue story"
+            },
+            "story_step_1": {
+              "headline": "Revenue grew",
+              "caption": "Total revenue was INR 108.500 million.",
+              "notes": [
+                {
+                  "label": "Dip",
+                  "text": "BU-02 fell."
+                }
+              ]
+            },
+            "story_step_2": {
+              "headline": "Mix",
+              "caption": "BU-05 is the largest unit in South."
+            },
+            "story_chart_1_1": {
+              "title": "Bridge",
+              "unit": "INR million",
+              "steps": [
+                {
+                  "label": "FY2024",
+                  "value": "100.000",
+                  "kind": "TOTAL"
+                },
+                {
+                  "label": "BU-01",
+                  "value": "12.500",
+                  "kind": "CHANGE"
+                },
+                {
+                  "label": "BU-02",
+                  "value": "-4.000",
+                  "kind": "CHANGE"
+                },
+                {
+                  "label": "FY2025",
+                  "value": "108.500",
+                  "kind": "TOTAL"
+                }
+              ]
+            },
+            "story_chart_1_2": {
+              "title": "Monthly",
+              "unit": "INR million",
+              "categories": ["2025-01", "2025-02"],
+              "series": [
+                {
+                  "name": "Revenue",
+                  "points": ["1.000", "2.000"]
+                }
+              ]
+            },
+            "story_chart_2_1": {
+              "title": "Mix",
+              "unit": "INR million",
+              "nodes": [
+                {
+                  "label": "BU-01",
+                  "value": "10.000",
+                  "group": "South"
+                },
+                {
+                  "label": "BU-05",
+                  "value": "20.000",
+                  "group": "South"
+                }
+              ]
+            },
+            "story_chart_2_2": {
+              "title": "Stack",
+              "unit": "INR million",
+              "categories": ["2025-01", "2025-02"],
+              "series": [
+                {
+                  "name": "BU-01",
+                  "points": ["1.000", "2.000"]
+                }
+              ]
+            },
+            "story_chart_2_3": {
+              "title": "Heat",
+              "unit": "INR million",
+              "cells": [
+                {
+                  "row": "BU-01",
+                  "column": "2025-01",
+                  "value": "1.000"
+                }
+              ]
+            },
+            "story_chart_2_4": {
+              "title": "Attainment",
+              "unit": "INR million",
+              "value": "82.00",
+              "max": "100.00",
+              "target": {
+                "label": "Plan",
+                "value": "90.00"
+              }
+            },
+            "story_chart_2_5": {
+              "caption": "South vs West",
+              "columns": [
+                {
+                  "key": "metric",
+                  "label": "Metric",
+                  "align": "left"
+                },
+                {
+                  "key": "a",
+                  "label": "South",
+                  "align": "right"
+                },
+                {
+                  "key": "b",
+                  "label": "West",
+                  "align": "right"
+                },
+                {
+                  "key": "change",
+                  "label": "Change",
+                  "align": "right"
+                },
+                {
+                  "key": "change_pct",
+                  "label": "Change %",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                {
+                  "metric": "Revenue",
+                  "a": "30.000",
+                  "b": "25.000",
+                  "change": "-5.000",
+                  "change_pct": "-16.67"
+                },
+                {
+                  "metric": "Cost",
+                  "a": "0.000",
+                  "b": "4.000",
+                  "change": "4.000",
+                  "change_pct": "\u2013"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "narrated": {
+    "headline": "Revenue grew in FY2025.",
+    "narrative": {
+      "source": "model",
+      "purpose": "story-narrative",
+      "purpose_version": "1.0",
+      "narrator": "fake-narrator@1",
+      "fallback_reason": null,
+      "fact_ids_used": ["s1.f2", "s1.f5", "s2.f2", "s2.f3"],
+      "steps_narrated": [1, 2]
+    },
+    "messages": [
+      {
+        "version": "1.0",
+        "createSurface": {
+          "surfaceId": "answer-7d727c1d-7af3-59e5-892c-f85699b48150",
+          "catalogId": "urn:arka:catalog:analytics:1.9.0",
+          "sendDataModel": false,
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": ["story_breadcrumb", "story_ctl_1", "story_ctl_2", "story_ctl_3", "story"]
+            },
+            {
+              "id": "story_breadcrumb",
+              "component": "Text",
+              "text": {
+                "@path": "/story_breadcrumb/text"
+              }
+            },
+            {
+              "id": "story_ctl_1",
+              "component": "FollowUpButton",
+              "label": "Drill into South",
+              "action": {
+                "event": {
+                  "name": "ask_follow_up",
+                  "context": {
+                    "question": "story_region_south"
+                  }
+                }
+              }
+            },
+            {
+              "id": "story_ctl_2",
+              "component": "FollowUpButton",
+              "label": "Drill into West",
+              "action": {
+                "event": {
+                  "name": "ask_follow_up",
+                  "context": {
+                    "question": "story_region_west"
+                  }
+                }
+              }
+            },
+            {
+              "id": "story_ctl_3",
+              "component": "FollowUpButton",
+              "label": "Drill into North",
+              "action": {
+                "event": {
+                  "name": "ask_follow_up",
+                  "context": {
+                    "question": "story_region_north"
+                  }
+                }
+              }
+            },
+            {
+              "id": "story",
+              "component": "StoryDeck",
+              "steps": ["story_step_1", "story_step_2"],
+              "title": {
+                "@path": "/story/title"
+              }
+            },
+            {
+              "id": "story_step_1",
+              "component": "StoryStep",
+              "children": ["story_chart_1_1", "story_chart_1_2"],
+              "headline": {
+                "@path": "/story_step_1/headline"
+              },
+              "caption": {
+                "@path": "/story_step_1/caption"
+              },
+              "notes": {
+                "@path": "/story_step_1/notes"
+              }
+            },
+            {
+              "id": "story_step_2",
+              "component": "StoryStep",
+              "children": [
+                "story_chart_2_1",
+                "story_chart_2_2",
+                "story_chart_2_3",
+                "story_chart_2_4",
+                "story_chart_2_5"
+              ],
+              "headline": {
+                "@path": "/story_step_2/headline"
+              },
+              "caption": {
+                "@path": "/story_step_2/caption"
+              },
+              "notes": {
+                "@path": "/story_step_2/notes"
+              }
+            },
+            {
+              "id": "story_chart_1_1",
+              "component": "WaterfallChart",
+              "title": {
+                "@path": "/story_chart_1_1/title"
+              },
+              "unit": {
+                "@path": "/story_chart_1_1/unit"
+              },
+              "steps": {
+                "@path": "/story_chart_1_1/steps"
+              }
+            },
+            {
+              "id": "story_chart_1_2",
+              "component": "LineChart",
+              "title": {
+                "@path": "/story_chart_1_2/title"
+              },
+              "unit": {
+                "@path": "/story_chart_1_2/unit"
+              },
+              "categories": {
+                "@path": "/story_chart_1_2/categories"
+              },
+              "series": {
+                "@path": "/story_chart_1_2/series"
+              }
+            },
+            {
+              "id": "story_chart_2_1",
+              "component": "TreemapChart",
+              "title": {
+                "@path": "/story_chart_2_1/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_1/unit"
+              },
+              "nodes": {
+                "@path": "/story_chart_2_1/nodes"
+              }
+            },
+            {
+              "id": "story_chart_2_2",
+              "component": "StackedBarChart",
+              "title": {
+                "@path": "/story_chart_2_2/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_2/unit"
+              },
+              "categories": {
+                "@path": "/story_chart_2_2/categories"
+              },
+              "series": {
+                "@path": "/story_chart_2_2/series"
+              }
+            },
+            {
+              "id": "story_chart_2_3",
+              "component": "HeatmapChart",
+              "title": {
+                "@path": "/story_chart_2_3/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_3/unit"
+              },
+              "cells": {
+                "@path": "/story_chart_2_3/cells"
+              }
+            },
+            {
+              "id": "story_chart_2_4",
+              "component": "GaugeChart",
+              "title": {
+                "@path": "/story_chart_2_4/title"
+              },
+              "unit": {
+                "@path": "/story_chart_2_4/unit"
+              },
+              "value": {
+                "@path": "/story_chart_2_4/value"
+              },
+              "max": {
+                "@path": "/story_chart_2_4/max"
+              },
+              "target": {
+                "@path": "/story_chart_2_4/target"
+              }
+            },
+            {
+              "id": "story_chart_2_5",
+              "component": "DataTable",
+              "caption": {
+                "@path": "/story_chart_2_5/caption"
+              },
+              "columns": {
+                "@path": "/story_chart_2_5/columns"
+              },
+              "rows": {
+                "@path": "/story_chart_2_5/rows"
+              }
+            }
+          ],
+          "dataModel": {
+            "story_breadcrumb": {
+              "text": "All regions"
+            },
+            "story": {
+              "title": "Revenue story"
+            },
+            "story_step_1": {
+              "headline": "Revenue grew",
+              "caption": "Revenue closed at 108.500 INR million. That is above the 100.000 INR million of FY2024.",
+              "notes": [
+                {
+                  "label": "Dip",
+                  "text": "BU-02 fell."
+                },
+                {
+                  "label": "Verified figures",
+                  "text": "Total revenue was INR 108.500 million."
+                }
+              ]
+            },
+            "story_step_2": {
+              "headline": "Mix",
+              "caption": "Attainment is 82.00 against a target of 90.00.",
+              "notes": [
+                {
+                  "label": "Verified figures",
+                  "text": "BU-05 is the largest unit in South."
+                }
+              ]
+            },
+            "story_chart_1_1": {
+              "title": "Bridge",
+              "unit": "INR million",
+              "steps": [
+                {
+                  "label": "FY2024",
+                  "value": "100.000",
+                  "kind": "TOTAL"
+                },
+                {
+                  "label": "BU-01",
+                  "value": "12.500",
+                  "kind": "CHANGE"
+                },
+                {
+                  "label": "BU-02",
+                  "value": "-4.000",
+                  "kind": "CHANGE"
+                },
+                {
+                  "label": "FY2025",
+                  "value": "108.500",
+                  "kind": "TOTAL"
+                }
+              ]
+            },
+            "story_chart_1_2": {
+              "title": "Monthly",
+              "unit": "INR million",
+              "categories": ["2025-01", "2025-02"],
+              "series": [
+                {
+                  "name": "Revenue",
+                  "points": ["1.000", "2.000"]
+                }
+              ]
+            },
+            "story_chart_2_1": {
+              "title": "Mix",
+              "unit": "INR million",
+              "nodes": [
+                {
+                  "label": "BU-01",
+                  "value": "10.000",
+                  "group": "South"
+                },
+                {
+                  "label": "BU-05",
+                  "value": "20.000",
+                  "group": "South"
+                }
+              ]
+            },
+            "story_chart_2_2": {
+              "title": "Stack",
+              "unit": "INR million",
+              "categories": ["2025-01", "2025-02"],
+              "series": [
+                {
+                  "name": "BU-01",
+                  "points": ["1.000", "2.000"]
+                }
+              ]
+            },
+            "story_chart_2_3": {
+              "title": "Heat",
+              "unit": "INR million",
+              "cells": [
+                {
+                  "row": "BU-01",
+                  "column": "2025-01",
+                  "value": "1.000"
+                }
+              ]
+            },
+            "story_chart_2_4": {
+              "title": "Attainment",
+              "unit": "INR million",
+              "value": "82.00",
+              "max": "100.00",
+              "target": {
+                "label": "Plan",
+                "value": "90.00"
+              }
+            },
+            "story_chart_2_5": {
+              "caption": "South vs West",
+              "columns": [
+                {
+                  "key": "metric",
+                  "label": "Metric",
+                  "align": "left"
+                },
+                {
+                  "key": "a",
+                  "label": "South",
+                  "align": "right"
+                },
+                {
+                  "key": "b",
+                  "label": "West",
+                  "align": "right"
+                },
+                {
+                  "key": "change",
+                  "label": "Change",
+                  "align": "right"
+                },
+                {
+                  "key": "change_pct",
+                  "label": "Change %",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                {
+                  "metric": "Revenue",
+                  "a": "30.000",
+                  "b": "25.000",
+                  "change": "-5.000",
+                  "change_pct": "-16.67"
+                },
+                {
+                  "metric": "Cost",
+                  "a": "0.000",
+                  "b": "4.000",
+                  "change": "4.000",
+                  "change_pct": "\u2013"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

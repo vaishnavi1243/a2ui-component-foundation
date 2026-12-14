@@ -5,7 +5,7 @@ import {
   type VegaLiteChartComponent,
 } from '../types';
 
-// Test fixture only: ARKA's Revenue by Business Unit rows as the analytics operation produced them.
+// Test fixture only: a Revenue by Business Unit rows as the analytics operation produced them.
 export const REVENUE_BY_UNIT: VegaLiteChartComponent = {
   id: 'vl',
   type: ComponentType.VegaLiteChart,

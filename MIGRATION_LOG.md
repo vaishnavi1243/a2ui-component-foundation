@@ -105,3 +105,38 @@ Known limitations:
   to keep the move reviewable. Regrouping is a rename-only step planned with the playground.
 
 Remaining: Phase 4 (registry and bridge against ARKA's real catalogue), Phase 5, Phase 6 (ARKA, needs a TASK ID), Phase 7.
+
+## 2026-12-14 Phase 4: A2UI registry and bridge
+
+Added `src/a2ui` and the `a2ui-component-foundation/a2ui` entry point (ADR-0015 to ADR-0017). ARKA is unchanged.
+
+Moved from `@arka/a2ui-catalog` (copied, not removed): the renderer table (29 components, one thin renderer each, now
+built on the foundation's parts and primitives), the component name list, layout styles, `inPlace` (and its test), and the
+catalogue and engine tests. Not moved, by decision (ADR-0005): the Catalogue Service client, pin, hash, update tool and
+`pinned.ts`.
+
+New API: `buildCatalog(document, renderers?)`, `CatalogueMismatchError` (reasons: NOT_A_CATALOGUE,
+INCOMPATIBLE_PROTOCOL, MISSING_RENDERER, MISSING_DEFINITION), `createProcessor(catalog, onAction?)`, `A2uiSurface`,
+`RENDERERS`, `RENDERER_NAMES`, `answerAsUpdate`, `canUpdateInPlace`.
+
+Proof against ARKA's real catalogue: the pinned `arka` catalogue document (1.9.0, 29 components) is copied into
+`tests/fixtures` and the ported tests build it, render real answer messages through the official A2UI renderer, enforce
+the strict processor, apply answers in place, and check every component's schema accepts a minimal valid props object,
+rejects unknown props and enforces the enums.
+
+Defect found and fixed during the move (introduced in Phase 3): `useChartTheme` observed the chart element's own inline
+style, which ECharts writes on init, so each chart was rebuilt once after drawing. It now ignores the element's own style
+and only returns a new theme when a token value changes (new test). The ported "untouched chart stays" test caught it.
+
+Checks (foundation): `pnpm typecheck` clean; `pnpm test` 36 files, 229 tests passed; `pnpm lint` exit 0; `pnpm build`
+clean with two entries (`index.js` 1.7 kB plus shared chart chunks; `a2ui.js` 421 kB, 100 kB gzip); zod and the A2UI SDK
+appear only in `a2ui.js`; `npm pack --dry-run` lists dist, `styles.css` and the three theme files.
+
+Known limitations:
+
+- The pinned document is a copied fixture, so it does not follow ARKA's pin automatically. Phase 6 should make ARKA's own
+  tests build its pinned document with the foundation, which is the check that keeps them in step.
+- Fixtures copied from ARKA (`tests/fixtures`) are a snapshot of contracts that ARKA owns.
+- Not yet tested from a separate consumer project through `npm pack` (planned in Phase 5 as an example app).
+
+Remaining: Phase 5 (playground, example consumer, catalogue docs), Phase 6 (ARKA, needs TASK ID), Phase 7.

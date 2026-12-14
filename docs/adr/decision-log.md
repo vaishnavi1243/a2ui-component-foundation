@@ -128,3 +128,33 @@ requirements), `needs confirmation` (a human decision is still wanted), or `supe
 - Consequences: charts read tokens from their own element through the chart theme bridge (ADR-0008) and refresh when
   the theme attribute changes; theme changes need no rebuild.
 - Status: accepted.
+
+## ADR-0015 The A2UI bridge is a second entry point, `a2ui-component-foundation/a2ui`
+
+- Context: the A2UI libraries need zod 3 and are bundled into the build (ADR-0004). Putting them in the main entry
+  would make every consumer, including those that only want components and themes, carry them.
+- Decision: two build entries. `.` holds primitives, theme, chart bridge and display components; `./a2ui` holds the
+  renderers, `buildCatalog`, the strict processor and the in-place helpers. Only `./a2ui` contains zod and the A2UI SDK
+  (verified in the built files).
+- Consequences: a project not using A2UI never loads them; a project using A2UI imports one extra path.
+- Status: accepted.
+
+## ADR-0016 `buildCatalog(document, renderers)` replaces ARKA's `buildAnalyticsCatalog`
+
+- Context: ARKA's builder was welded to its pin, its catalogue client and its component list.
+- Decision: the foundation exports `buildCatalog(document, renderers = RENDERERS)`. It checks only what building needs
+  (a catalogue with id, protocol 1.0, and exactly the components the renderer table covers; otherwise
+  `CatalogueMismatchError` with a reason) and joins definitions to renderers by name. Fetching, hashing and pinning stay
+  in ARKA (ADR-0005), which verifies a document first and then passes it in. A project can add components by passing its
+  own table. `createProcessor(catalog, onAction)` takes the catalogue explicitly: the foundation ships no catalogue
+  document.
+- Consequences: ARKA's `buildAnalyticsCatalog` becomes a thin wrapper (verify, then `buildCatalog`). The check that
+  every renderer has a definition and every definition a renderer is the same as before.
+- Status: accepted.
+
+## ADR-0017 `inPlace` moves unchanged
+
+- Context: the plan called for reviewing `inPlace.ts` for ARKA-specific drill semantics before moving it.
+- Decision: reviewed; it only re-addresses a `createSurface` as `updateDataModel` + `updateComponents` and compares
+  component ids. It knows no ARKA concept, so it moves as is with its test.
+- Status: accepted.

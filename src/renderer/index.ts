@@ -1,6 +1,6 @@
 // The display parts of the closed A2UI component catalogue, each drawing only what its typed props carry.
-// No ARKA module, API or analytic calculation is reachable from here.
-// The display parts, shared with the A2UI v1.0 catalogue (@arka/a2ui-catalog), which wraps them.
+// No host-application module, API or analytic calculation is reachable from here.
+// The same parts are wrapped by the A2UI v1.0 renderers in `../a2ui`.
 export {
   BarChartPart,
   DataTablePart,
