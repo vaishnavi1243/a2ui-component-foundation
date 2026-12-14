@@ -1,7 +1,7 @@
 import { createComponentImplementation, type ReactCatalogComponent } from '@a2ui/react';
 import { Catalog } from '@a2ui/web_core';
 import { RENDERER_COMPONENT_NAMES } from './rendererNames';
-import { RENDERERS, type Render } from './renderers';
+import { RENDERERS, type Render } from './registry';
 
 /** The A2UI protocol version these renderers and the processor speak. */
 export const PROTOCOL_VERSION = '1.0';

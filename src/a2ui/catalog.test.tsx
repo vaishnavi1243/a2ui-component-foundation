@@ -402,8 +402,11 @@ describe('follow-up actions on the KPI card (catalogue 1.2.0)', () => {
     mountFollowUps('answered');
     const actions = await screen.findByTestId('a2ui-kpi-actions');
     expect(within(screen.getByTestId('a2ui-kpi')).getByTestId('a2ui-kpi-actions')).toBe(actions);
-    expect(within(actions).getByRole('button', { name: 'By month' })).toBeInTheDocument();
-    expect(within(actions).getByRole('button', { name: 'Company total' })).toBeInTheDocument();
+    // Each button is its own lazily loaded renderer, so it arrives a moment after the card.
+    expect(await within(actions).findByRole('button', { name: 'By month' })).toBeInTheDocument();
+    expect(
+      await within(actions).findByRole('button', { name: 'Company total' }),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId('a2ui-table-actions')).not.toBeInTheDocument();
   });
 

@@ -206,3 +206,23 @@ console errors).
 
 Remaining weight in the entry chunk is the A2UI SDK, zod 3 and the renderer table; a per-component registry would be the
 next lever and is not done.
+
+## 2026-12-14 Per-component renderer registry
+
+`src/a2ui/renderers.tsx` (one table importing every part) was split mechanically into one module per component
+(`src/a2ui/renderers/<Name>.tsx`, each exporting `render`, importing only what it uses) and replaced by
+`src/a2ui/registry.tsx`: `RENDERER_LOADERS` (name to dynamic import), `lazyRender` / `lazyRenderers` (load on first use;
+a load failure shows a notice in that component's place, not a crashed surface), and `RENDERERS` (the built-in table,
+wrapped). `buildCatalog(document, renderers)` is unchanged; a project adds a component by adding a loader. The start-up
+check that loaders and `RENDERER_COMPONENT_NAMES` agree is kept.
+
+Tests: new `registry.test.tsx` (every name has a loader; a surface with only Text loads only the Text module; a custom
+loader replaces a built-in; a failing module leaves a notice and the rest of the surface). Two existing tests now await
+lazily loaded buttons and the Flourish frame. 293 tests, typecheck, lint clean.
+
+Measured (example consumer): entry chunk 733 kB to 641 kB (200 kB to 175 kB gzip); each part file (basic, chart, more
+chart, interactive, story, Flourish, Vega) is its own chunk, fetched when first used. The entry still carries the A2UI
+SDK, zod 3 and the catalogue schema code, which a registry cannot remove.
+
+Known limitation: granularity follows the part files (for example Donut, Gauge and Heatmap share one chunk), not one
+chunk per component.

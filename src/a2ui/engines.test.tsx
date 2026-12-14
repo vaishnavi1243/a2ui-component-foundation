@@ -92,9 +92,9 @@ describe('the visualization-engine components in the analytics catalogue', () =>
     expect(screen.getByTestId('a2ui-vl-values')).toHaveTextContent('2475.705');
   });
 
-  it('embed a published Flourish visualization by its id through the official renderer', () => {
+  it('embed a published Flourish visualization by its id through the official renderer', async () => {
     render(<A2uiSurface surface={surfaceOf(engines.flourish_sankey)} />);
-    expect(screen.getByTestId('a2ui-flow-frame')).toHaveAttribute(
+    expect(await screen.findByTestId('a2ui-flow-frame')).toHaveAttribute(
       'src',
       'https://flo.uri.sh/visualisation/1234567/embed',
     );
