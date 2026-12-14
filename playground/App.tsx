@@ -33,7 +33,7 @@ export const App = () => {
     <div
       data-theme={theme}
       style={style}
-      className="flex min-h-screen bg-background text-foreground"
+      className="flex h-screen overflow-hidden bg-background text-foreground"
       data-testid="playground"
     >
       <nav
@@ -88,7 +88,7 @@ export const App = () => {
           </div>
         ))}
       </nav>
-      <main className="grid min-w-0 flex-1 gap-4 p-6 lg:grid-cols-2">
+      <main className="grid min-w-0 flex-1 content-start gap-4 overflow-y-auto p-6 lg:grid-cols-2">
         <section className="min-w-0 space-y-3" data-testid="playground-preview">
           <h2 className="text-sm font-semibold">Preview ({sample?.component})</h2>
           {result.error !== null && (
