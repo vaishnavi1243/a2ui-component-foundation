@@ -178,3 +178,11 @@ Known limitations:
 - Visual comparison with ARKA's own rendering (same data, both apps) is part of Phase 7.
 
 Remaining: Phase 6 (ARKA migration, needs a confirmed TASK ID and branch, ADR-0010), Phase 7 (validation).
+
+## 2026-12-14 Phase 6 deferred
+
+Decision by the project owner: skip reconnecting ARKA for now. ARKA keeps its own `@arka/a2ui-renderer` and
+`@arka/a2ui-catalog` unchanged, so there is nothing to regress there. Phase 7's ARKA regression and side-by-side browser
+comparison depend on Phase 6 and wait with it; the foundation's own validation (typecheck, lint, tests, build, packed
+consumer) is complete as of Phase 5. To resume: confirm a TASK ID and branch (ADR-0010), then ARKA selects
+`data-theme="arka"` and imports from the package.
