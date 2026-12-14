@@ -1,0 +1,64 @@
+/*
+ * Design system: default. A light, neutral enterprise look with a blue brand colour. Applies to the whole page
+ * (:root) and to any subtree marked data-theme="default". Every token the foundation reads is set here; copy this
+ * file to start a new design system (see docs/theming.md).
+ */
+:root,
+[data-theme='default'] {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #2563eb;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --accent: #e0e7ff;
+  --accent-foreground: #1e1b4b;
+
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --danger: #b91c1c;
+  --danger-foreground: #ffffff;
+  --info: #0369a1;
+  --info-foreground: #ffffff;
+
+  --radius: 0.5rem;
+  --shadow-sm-value: 0 1px 2px 0 rgb(15 23 42 / 0.08);
+  --shadow-md-value: 0 4px 12px -2px rgb(15 23 42 / 0.12);
+
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --duration-base: 200ms;
+
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #7c3aed;
+  --chart-5: #db2777;
+  --chart-6: #0891b2;
+  --chart-7: #65a30d;
+  --chart-8: #475569;
+  --chart-9: #ea580c;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+  --chart-label: #334155;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-fg: #0f172a;
+  --chart-tooltip-border: #cbd5e1;
+  --chart-positive: #15803d;
+  --chart-negative: #b91c1c;
+  --chart-total: #475569;
+}

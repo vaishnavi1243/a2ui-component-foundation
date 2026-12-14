@@ -1,0 +1,72 @@
+/*
+ * Design system: ARKA. The six-colour Divami palette (ink, paper, wash, panel, hairline, neutral), square corners,
+ * no status colours (state is shown by fill and border style as well as text), and the chart colours ARKA's charts
+ * show today (ECharts 6's default palette and axis colours), so selecting this theme leaves ARKA's charts as they are.
+ * Select with data-theme="arka" on an ancestor.
+ */
+[data-theme='arka'] {
+  color-scheme: light;
+
+  --ink: #000000;
+  --paper: #ffffff;
+  --wash: #a6cfa2;
+  --panel: #eef4ed;
+  --hairline: #dce8da;
+  --neutral: #ececec;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --muted: var(--panel);
+  --muted-foreground: color-mix(in srgb, var(--ink) 65%, var(--paper));
+  --border: var(--hairline);
+  --input: var(--ink);
+  --ring: var(--ink);
+
+  --primary: var(--wash);
+  --primary-foreground: var(--ink);
+  --secondary: var(--panel);
+  --secondary-foreground: var(--ink);
+  --accent: var(--panel);
+  --accent-foreground: var(--ink);
+
+  /* No red, amber or green: positive is the primary fill, the others a neutral fill with an ink border. */
+  --success: var(--wash);
+  --success-foreground: var(--ink);
+  --warning: var(--paper);
+  --warning-foreground: var(--ink);
+  --danger: var(--neutral);
+  --danger-foreground: var(--ink);
+  --info: var(--panel);
+  --info-foreground: var(--ink);
+
+  --radius: 0;
+  --shadow-sm-value: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md-value: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --duration-base: 200ms;
+
+  --chart-1: #5070dd;
+  --chart-2: #b6d634;
+  --chart-3: #505372;
+  --chart-4: #ff994d;
+  --chart-5: #0ca8df;
+  --chart-6: #ffd10a;
+  --chart-7: #fb628b;
+  --chart-8: #785db0;
+  --chart-9: #3fbe95;
+  --chart-grid: #dbdee4;
+  --chart-axis: #54555a;
+  --chart-label: #54555a;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-fg: #54555a;
+  --chart-tooltip-border: #b7b9be;
+  --chart-positive: #15803d;
+  --chart-negative: #b91c1c;
+  --chart-total: #475569;
+}

@@ -1,0 +1,13 @@
+{
+  "plugins": ["react", "typescript", "import", "jsx-a11y", "vitest"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "eslint/no-console": "error",
+    "eslint/eqeqeq": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error"
+  },
+  "overrides": [{ "files": ["**/*.test.*"], "rules": { "eslint/no-console": "off" } }]
+}

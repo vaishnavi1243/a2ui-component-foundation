@@ -1,0 +1,65 @@
+{
+  "name": "a2ui-component-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable A2UI-compatible components, visualizations and selectable design systems (themes), in one package.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./themes/default.css": "./styles/themes/default.css",
+    "./themes/arka.css": "./styles/themes/arka.css",
+    "./themes/midnight.css": "./styles/themes/midnight.css"
+  },
+  "files": [
+    "dist",
+    "styles/themes"
+  ],
+  "scripts": {
+    "build": "pnpm build:js && pnpm build:css",
+    "build:css": "tailwindcss -i styles/base.css -o dist/styles.css",
+    "build:js": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/node": "24.13.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "jsdom": "30.1.2",
+    "oxlint": "1.85.0",
+    "prettier": "3.9.10",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.0",
+    "vitest": "5.0.3"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

@@ -1,0 +1,5 @@
+allowBuilds:
+  '@parcel/watcher': false
+# jsdom's undici 8.14 needs a newer Node than 22.14; ARKA's lockfile pins 8.11.2.
+overrides:
+  undici: 8.11.2

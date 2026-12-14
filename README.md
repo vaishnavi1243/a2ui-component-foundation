@@ -8,7 +8,7 @@ ARKA is the first consumer. It does not own this implementation, and this reposi
 
 ## Status
 
-Phase 1 (audit) is complete and the architecture was revised on 2026-12-14 (one repository, one package, themes in the same repository). Phase 2 (foundation build, themes, chart theme bridge) is in progress.
+Phase 1 (audit) is complete and the architecture was revised on 2026-12-14 (one repository, one package, themes in the same repository). Phase 2 (foundation build, themes, chart theme bridge, primitives) is complete; Phase 3 (component extraction) is next.
 
 - [Phase 1 audit](docs/architecture/phase-1-audit.md): inventory, dependencies, rendering flow, styling.
 - [Proposed architecture](docs/architecture/proposed-architecture.md): layout, distribution, registry, tokens, mapping.
@@ -27,3 +27,12 @@ the Component Catalogue Service. It renders descriptions and data a consuming ap
 git remote add origin <your-remote-url>
 git push -u origin main
 ```
+
+## Develop
+
+```bash
+pnpm install
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+```
+
+See [docs/theming.md](docs/theming.md) for design systems and overrides.

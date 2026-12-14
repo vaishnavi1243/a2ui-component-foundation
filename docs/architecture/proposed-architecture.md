@@ -71,7 +71,7 @@ tests. Folders exist only for working, tested components (ADR-0009).
   --muted-foreground --border --input --ring`), brand (`--primary --primary-foreground --secondary --accent`),
   status (`--success --warning --danger --info`, each with `-foreground`), shape and depth (`--radius --shadow-sm
   --shadow-md`), type (`--font-sans --font-mono --text-scale`), motion (`--duration-fast --duration-base --ease-out`),
-  and chart (`--chart-1..8`, `--chart-grid`, `--chart-axis`, `--chart-label`, `--chart-tooltip-bg`,
+  and chart (`--chart-1..9`, `--chart-grid`, `--chart-axis`, `--chart-label`, `--chart-tooltip-bg`,
   `--chart-tooltip-fg`, `--chart-tooltip-border`, `--chart-positive`, `--chart-negative`, `--chart-total`).
 - **ARKA's tokens already use these names** (`--background`, `--foreground`, `--card`, `--primary`, `--muted`,
   `--border`, `--ring`, `--surface-strong`), so the foundation components render correctly against ARKA's existing
