@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type CSSProperties } from 'react';
 import { A2uiSurface, RendererKind, basicComponentSchemas, kindOfComponent } from '../src/a2ui';
 import {
   Alert,
@@ -37,6 +37,15 @@ const schemaOf = (component: string): unknown =>
   (DOCUMENT.components as Record<string, unknown>)[component] ?? OFFICIAL_SCHEMAS[component];
 const groupHeading = (group: SampleGroup): string =>
   group === SampleGroup.Official ? group : `Custom: ${group}`;
+/** Each group gets its own chart colour: a solid edge and a tint behind the label, so the groups read apart at a glance. */
+const GROUP_COLOURS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)'];
+const groupStyle = (index: number): CSSProperties => {
+  const colour = GROUP_COLOURS[index % GROUP_COLOURS.length] ?? 'var(--primary)';
+  return {
+    borderLeftColor: colour,
+    backgroundColor: `color-mix(in oklab, ${colour} 45%, transparent)`,
+  };
+};
 const pretty = (value: unknown): string => JSON.stringify(value, null, 2);
 
 enum View {
@@ -144,7 +153,11 @@ export const App = () => {
         >
           {GROUPS.map((group) => (
             <div key={group}>
-              <h2 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <h2
+                className="mb-2 rounded-md border-l-[6px] px-2.5 py-2 text-sm font-extrabold uppercase tracking-wider text-foreground"
+                style={groupStyle(GROUPS.indexOf(group))}
+                data-testid={`playground-group-${group}`}
+              >
                 {groupHeading(group)}
               </h2>
               <ul className="space-y-0.5">
@@ -183,16 +196,29 @@ export const App = () => {
                     onChange={(event) => choose(Number(event.target.value))}
                     data-testid="playground-select"
                   >
-                    {SAMPLES.map((entry, index) => (
-                      <option key={entry.title} value={index}>
-                        {groupHeading(entry.group)}: {entry.title}
-                      </option>
+                    {GROUPS.map((group) => (
+                      <optgroup key={group} label={groupHeading(group).toUpperCase()}>
+                        {SAMPLES.map((entry, index) =>
+                          entry.group === group ? (
+                            <option key={entry.title} value={index}>
+                              {entry.title}
+                            </option>
+                          ) : null,
+                        )}
+                      </optgroup>
                     ))}
                   </select>
                 </label>
                 <header className="space-y-2">
                   <p className="flex items-center gap-2 text-sm font-medium text-primary">
-                    {sample ? groupHeading(sample.group) : null}
+                    {sample ? (
+                      <span
+                        className="rounded-md border-l-4 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-foreground"
+                        style={groupStyle(GROUPS.indexOf(sample.group))}
+                      >
+                        {groupHeading(sample.group)}
+                      </span>
+                    ) : null}
                     {kindOfComponent(component) !== undefined && (
                       <span
                         className="rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground"
