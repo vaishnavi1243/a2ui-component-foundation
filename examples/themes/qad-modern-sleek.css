@@ -1,0 +1,210 @@
+/* ============================================================
+   THEME: QAD Modern Sleek — AI Manufacturing Intelligence  (v31)
+   ============================================================
+   Active branding theme (the "branding token" file wired into
+   the build via src/index.css). Converted from the QAD v31
+   consistency-locked package (assets/tokens/design-tokens.css)
+   into our template token contract (theme-template.css).
+
+   QAD PRINCIPLES encoded here:
+   - IBM Plex Sans, weights 400 + 500 ONLY (semibold/bold pinned to 500).
+   - 4px radius on every rectangular element; circles stay circular.
+   - White / white-glass / mist surfaces for normal app UI.
+   - Graphite (#111418) is the PRIMARY action colour — never a red primary.
+   - QAD red (#f82408) is a SIGNAL colour: risk, destructive, active nav.
+   - Charts use a minimal muted palette; red reserved for risk only.
+   - Left rail is WHITE with dark icons and a RED active state.
+   - NOTE: QAD is a light-first system (dark is reserved for AI chat /
+     overlays). The .dark block below is a DERIVED dark app variant for
+     the theme toggle — review before production.
+   ============================================================ */
+
+/* ============================================================
+   LIGHT MODE  (default)
+   ============================================================ */
+:root {
+
+  /* ---------- 1. CORE SURFACES ---------- */
+  --background:            #F7F7F8;   /* QAD mist canvas */
+  --foreground:            #17171C;   /* QAD ink */
+
+  /* ---------- 2. BRAND / ACTION COLORS ---------- */
+  --primary:               #5C5FD1;   /* QAD primary action */
+  --primary-foreground:    #FFFFFF;
+
+  --secondary:             #F4F4F5;   /* Silver glass surface */
+  --secondary-foreground:  #18181B;
+
+  --accent:                #F0F0FC;   /* Mist hover */
+  --accent-foreground:     #40439D;
+
+  /* ---------- 3. CONTAINERS ---------- */
+  --card:                  #FFFFFF;   /* White-glass card */
+  --card-foreground:       #17171C;
+
+  --popover:               #FFFFFF;
+  --popover-foreground:    #17171C;
+
+  /* ---------- 4. MUTED / QUIET ELEMENTS ---------- */
+  --muted:                 #FAFAFA;   /* Mist */
+  --muted-foreground:      #71717A;   /* QAD muted slate */
+
+  /* ---------- 5. FEEDBACK / STATUS COLORS ---------- */
+  --destructive:            #B42318;  /* QAD signal red — risk/danger */
+  --destructive-foreground: #FFFFFF;
+
+  --success:                #5C5FD1;  /* success */
+  --success-foreground:     #FFFFFF;
+
+  --warning:                #A56612;  /* QAD amber */
+  --warning-foreground:     #17171C;
+
+  --info:                   #5C5FD1;  /* info */
+  --info-foreground:        #FFFFFF;
+
+  /* ---------- 6. LINES & FOCUS ---------- */
+  --border:                #E4E4E7;   /* QAD line */
+  --input:                 #E4E4E7;
+  --ring:                  #5C5FD1;   /* Graphite focus */
+
+  /* ---------- 7. CHARTS / DATA VIZ ---------- */
+  /* Minimal palette; red reserved for risk (chart-5). */
+  --chart-1:               #5C5FD1;   /* Slate — neutral lead series */
+  --chart-2:               #6B7280;   /* Blue */
+  --chart-3:               #AEB0F2;   /* Green */
+  --chart-4:               #A56612;   /* Amber */
+  --chart-5:               #C2413B;   /* Risk red */
+
+  /* ---------- 8. SIDEBAR (WHITE rail, RED active) ---------- */
+  --sidebar:                    #FFFFFF;  /* White left rail */
+  --sidebar-foreground:         #17171C;  /* Dark icons/text */
+  --sidebar-primary:            #5C5FD1;  /* active signal */
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:             #F0F0FC;  /* Mist hover/active surface */
+  --sidebar-accent-foreground:  #5C5FD1;  /* active nav icon/text */
+  --sidebar-border:             #E2E2E7;
+  --sidebar-ring:               #5C5FD1;  /* focus signal */
+
+  /* ---------- 9. TYPOGRAPHY ---------- */
+  --font-sans:    "IBM Plex Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-xs:    0.75rem;   --leading-xs:   1rem;
+  --text-sm:    0.875rem;  --leading-sm:   1.25rem;
+  --text-base:  1rem;      --leading-base: 1.5rem;
+  --text-lg:    1.125rem;  --leading-lg:   1.75rem;
+  --text-xl:    1.25rem;   --leading-xl:   1.75rem;
+  --text-2xl:   1.5rem;    --leading-2xl:  2rem;
+  --text-3xl:   1.875rem;  --leading-3xl:  2.25rem;
+  --text-4xl:   2.25rem;   --leading-4xl:  2.75rem;
+
+  /* LOCKED: QAD uses ONLY 400 and 500. Heavier steps pin to 500. */
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 500;
+  --font-weight-bold:     500;
+
+  --tracking-display:     -0.01em;
+
+  /* ---------- 10. SHAPE — 4px everywhere rectangular ---------- */
+  --radius:      4px;
+  --radius-sm:   4px;
+  --radius-lg:   4px;
+  --radius-md:   4px;
+  --radius-full: 9999px;   /* circles only: dots, avatars */
+  --radius-control: 4px;   /* buttons and inputs (read by a2ui components) */
+
+  /* ---------- 11. ELEVATION — QAD white-glass depth ---------- */
+  --shadow-sm: 0 12px 34px rgba(23, 23, 28, 0.085), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --shadow-md: 0 22px 58px rgba(23, 23, 28, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --shadow-lg: 0 30px 72px rgba(23, 23, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent);
+
+  /* ---------- 12. ICONS — Phosphor-style, 1.5px stroke ---------- */
+  --icon-stroke-width: 1.5;
+  --icon-size-sm:      1rem;
+  --icon-size-md:      1.25rem;
+  --icon-size-lg:      1.5rem;
+
+  /* ---------- 13. MOTION ---------- */
+  --duration-fast:   160ms;
+  --duration-normal: 260ms;
+  --duration-slow:   720ms;
+  --ease-standard:   cubic-bezier(0.2, 0.72, 0.16, 1);
+}
+
+/* ============================================================
+   DARK MODE — DERIVED graphite app variant (not the QAD AI-chat
+   surface; review with the design owner before production).
+   ============================================================ */
+.dark {
+  --background:            #111113;   /* Near-carbon */
+  --foreground:            #F4F4F5;
+
+  --primary:               #5C5FD1;   /* Light primary on dark */
+  --primary-foreground:    #FFFFFF;
+
+  --secondary:             #1E1E23;   /* Graphite-2 */
+  --secondary-foreground:  #F4F4F5;
+
+  --accent:                #232445;   /* Charcoal */
+  --accent-foreground:     #AEB0F2;
+
+  --card:                  #17171B;   /* Graphite */
+  --card-foreground:       #F4F4F5;
+
+  --popover:               #17171B;
+  --popover-foreground:    #F4F4F5;
+
+  --muted:                 #19191E;
+  --muted-foreground:      #A1A1AA;   /* QAD neutral */
+
+  --destructive:            #F2A3A0;
+  --destructive-foreground: #121216;
+  --success:                #AEB0F2;
+  --success-foreground:     #121216;
+  --warning:                #E8C58A;
+  --warning-foreground:     #121216;
+  --info:                   #AEB0F2;
+  --info-foreground:        #121216;
+
+  --border:                #303038;
+  --input:                 #4A4A55;
+  --ring:                  #5C5FD1;
+
+  --chart-1:               #5C5FD1;
+  --chart-2:               #A8A8B2;
+  --chart-3:               #B8BAF1;
+  --chart-4:               #D3B16F;
+  --chart-5:               #E17E79;
+
+  --sidebar:                    #17171B;
+  --sidebar-foreground:         #F4F4F5;
+  --sidebar-primary:            #5C5FD1;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:             #232445;
+  --sidebar-accent-foreground:  #AEB0F2;
+  --sidebar-border:             #303038;
+  --sidebar-ring:               #5C5FD1;
+
+  --shadow-sm: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 22px 58px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-lg: 0 30px 72px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 32%, transparent);
+}
+
+/* ============================================================
+   PROJECT EXTRAS — QAD-specific tokens (available to components
+   that intentionally opt into QAD brand surfaces).
+   ============================================================ */
+:root {
+  --qad-glass:         rgba(255, 255, 255, 0.72);
+  --qad-glass-strong:  rgba(255, 255, 255, 0.86);
+  --qad-signal-red:    #B42318;
+  --qad-signal-orange: #A56612;
+  --qad-deep:          #40439D;
+  --qad-graphite-2:    #27272A;
+  --qad-charcoal:      #18181B;
+}
+

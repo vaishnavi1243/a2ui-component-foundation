@@ -8,8 +8,6 @@ import {
   type ComponentStyleProp,
 } from '../../src';
 import { Field, Segmented, SelectInput, SmallButton, TextInput } from './controls';
-import { CustomStyles } from './CustomStyles';
-import type { CustomRule } from './scopedCss';
 import type { ThemeEditor } from './useThemeConfig';
 
 export enum OverrideScope {
@@ -157,15 +155,11 @@ export const ComponentPanel = ({
   component,
   scope,
   onScopeChange,
-  customRules,
-  onCustomRulesChange,
 }: {
   editor: ThemeEditor;
   component: string | null;
   scope: OverrideScope;
   onScopeChange: (scope: OverrideScope) => void;
-  customRules: readonly CustomRule[];
-  onCustomRulesChange: (rules: CustomRule[]) => void;
 }) => {
   const key = component ? styleKeyFor(component) : null;
   if (component === null) {
@@ -178,13 +172,10 @@ export const ComponentPanel = ({
   }
   if (key === null) {
     return (
-      <div className="space-y-3 py-3">
-        <p className="text-xs text-muted-foreground" data-testid="component-panel-unsupported">
-          {component} has no preset styling. It follows the global theme: colour, radius, scaling
-          and type. Add custom styles below to go further.
-        </p>
-        <CustomStyles rules={customRules} onChange={onCustomRulesChange} />
-      </div>
+      <p className="py-3 text-xs text-muted-foreground" data-testid="component-panel-unsupported">
+        {component} has no component-specific styling. It follows the global theme: colour, radius,
+        scaling and type.
+      </p>
     );
   }
   const props = COMPONENT_STYLE_SCHEMA[key] ?? [];
@@ -231,7 +222,6 @@ export const ComponentPanel = ({
           })
           .join(' · ')}
       </p>
-      <CustomStyles rules={customRules} onChange={onCustomRulesChange} />
     </div>
   );
 };

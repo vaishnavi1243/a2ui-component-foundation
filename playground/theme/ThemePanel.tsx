@@ -25,8 +25,6 @@ import {
   Swatches,
   TextInput,
 } from './controls';
-import { ImportCss } from './ImportCss';
-import type { ImportedCss } from './scopedCss';
 import type { ThemeEditor } from './useThemeConfig';
 
 const ROLE_ROWS: readonly { role: ColorRole; label: string; token: string }[] = [
@@ -97,13 +95,9 @@ const download = (name: string, text: string) => {
 export const ThemePanel = ({
   editor,
   resolved,
-  importedCss,
-  onImportedCssChange,
 }: {
   editor: ThemeEditor;
   resolved: ResolvedTheme;
-  importedCss: ImportedCss | null;
-  onImportedCssChange: (next: ImportedCss | null) => void;
 }) => {
   const { config } = editor;
   const [importText, setImportText] = useState('');
@@ -307,10 +301,6 @@ export const ThemePanel = ({
           onChange={(lineHeight) => editor.updateTypography({ lineHeight })}
           testId="theme-line-height"
         />
-      </Section>
-
-      <Section title="Import CSS" testId="theme-section-css" open={false}>
-        <ImportCss imported={importedCss} onChange={onImportedCssChange} />
       </Section>
 
       <Section title="Save and import" testId="theme-section-manage" open={false}>

@@ -1,9 +1,8 @@
 /**
- * Custom styling for the playground preview: free-form declarations and an imported stylesheet, both confined to
- * the preview root. Confinement is CSS `@scope`, so a selector can only match inside the preview and nothing the user
- * types or imports can reach the playground controls or the host page. The CSS is always rebuilt from the browser's
- * own parse of the input (a probe element for declarations, a constructable stylesheet for files), never by pasting
- * user text into a rule, so a value cannot close its block and write a rule outside the scope.
+ * An imported stylesheet for the playground preview, confined to the preview root. Confinement is CSS `@scope`, so a
+ * selector can only match inside the preview and nothing imported can reach the playground controls or the host
+ * page. The CSS is rebuilt from the browser's own parse of the file (a constructable stylesheet), never by pasting
+ * the text into a rule, so nothing in it can close its block and write a rule outside the scope.
  */
 
 /** The attribute on the preview root that every scoped rule hangs from. */
@@ -16,20 +15,14 @@ const NAME_PREFIX = 'pgimp-';
 /** Largest file accepted. */
 export const MAX_IMPORT_BYTES = 512 * 1024;
 
-export interface CustomRule {
-  id: string;
-  /** A selector inside the preview; empty means the preview root itself. */
-  selector: string;
-  property: string;
-  value: string;
-}
-
 export interface ImportedCss {
   name: string;
   size: number;
   /** The scoped stylesheet text that is applied. */
   css: string;
   warnings: string[];
+  /** How many top-level rules the file contains. */
+  rules: number;
 }
 
 /** Whether this browser can confine styles to the preview (CSS `@scope` and constructable stylesheets). */
@@ -37,60 +30,6 @@ export const scopeSupported = (): boolean =>
   typeof CSSStyleSheet !== 'undefined' &&
   'replaceSync' in CSSStyleSheet.prototype &&
   'CSSScopeRule' in globalThis;
-
-const PROPERTY_NAME = /^(--[\w-]+|-?[a-z][a-z-]*)$/i;
-const IMPORTANT = /\s*!\s*important\s*$/i;
-
-/** One accepted declaration as the browser serialises it, or null when the browser does not take it. */
-export const declarationOf = (property: string, value: string): string | null => {
-  const name = property.trim();
-  const text = value.trim();
-  if (!PROPERTY_NAME.test(name) || text === '') return null;
-  const probe = document.createElement('div');
-  const important = IMPORTANT.test(text);
-  probe.style.setProperty(name, text.replace(IMPORTANT, ''), important ? 'important' : '');
-  const serialised = probe.style.cssText.trim();
-  // One declaration only: a value carrying a `;` or `}` is refused by the parser, so it never gets this far.
-  return serialised !== '' && !serialised.slice(0, -1).includes(';') ? serialised : null;
-};
-
-/** A selector that matches inside the preview, as the browser reads it; empty selects the root. */
-export const selectorOf = (selector: string): string | null => {
-  const text = selector.trim();
-  if (text === '') return ':scope';
-  if (/[{};@]/.test(text)) return null;
-  try {
-    document.createDocumentFragment().querySelector(text);
-  } catch {
-    return null;
-  }
-  return text;
-};
-
-export interface RuleCheck {
-  id: string;
-  selectorOk: boolean;
-  declarationOk: boolean;
-}
-
-/** Which rows the browser accepts, so the editor can mark the ones that apply to nothing. */
-export const checkRules = (rules: readonly CustomRule[]): RuleCheck[] =>
-  rules.map((rule) => ({
-    id: rule.id,
-    selectorOk: selectorOf(rule.selector) !== null,
-    declarationOk: declarationOf(rule.property, rule.value) !== null,
-  }));
-
-/** The scoped stylesheet for the custom rows; rows the browser rejects are left out. */
-export const customRulesToCss = (rules: readonly CustomRule[]): string => {
-  const blocks: string[] = [];
-  for (const rule of rules) {
-    const selector = selectorOf(rule.selector);
-    const declaration = declarationOf(rule.property, rule.value);
-    if (selector !== null && declaration !== null) blocks.push(`${selector} { ${declaration} }`);
-  }
-  return blocks.length === 0 ? '' : `@scope (${ROOT}) { ${blocks.join('\n')} }`;
-};
 
 const escapePattern = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -104,16 +43,57 @@ const isHoisted = (rule: CSSRule): boolean =>
 
 const unquote = (family: string) => family.trim().replace(/^["']|["']$/g, '');
 
+/** Removes comments and string contents, keeping line breaks so positions still map to lines. */
+const blankedOut = (text: string): string =>
+  text
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
+    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, ' '));
+
+/**
+ * Throws a readable error when the text is not a well-formed stylesheet. The browser's own parser silently drops
+ * what it cannot read, so this checks the structure first: braces must balance, there must be at least one rule,
+ * and every top-level block must have been understood as a rule.
+ */
+const assertWellFormed = (text: string, parsedRules: number): void => {
+  if (text.trim() === '') throw new Error('The file is empty.');
+  const clean = blankedOut(text);
+  const lineOf = (index: number) => clean.slice(0, index).split('\n').length;
+  const open: number[] = [];
+  let blocks = 0;
+  for (let i = 0; i < clean.length; i += 1) {
+    if (clean[i] === '{') {
+      if (open.length === 0) blocks += 1;
+      open.push(i);
+    } else if (clean[i] === '}') {
+      if (open.length === 0) throw new Error(`Unexpected "}" on line ${lineOf(i)}.`);
+      open.pop();
+    }
+  }
+  if (open.length > 0)
+    throw new Error(`The block opened on line ${lineOf(open[0] ?? 0)} is never closed with "}".`);
+  if (blocks === 0)
+    throw new Error(
+      'No CSS rules found. Write rules like "selector { property: value; }", for example ":root { --primary: #5c5fd1; }".',
+    );
+  if (parsedRules < blocks)
+    throw new Error(
+      `${blocks - parsedRules} of ${blocks} rules could not be read as CSS. Check the selectors and the at-rule names.`,
+    );
+};
+
 /**
  * Confines a whole stylesheet to the preview. Style, media, supports, layer and container rules go inside
  * `@scope`; `@font-face` and `@keyframes` are global in CSS, so they are lifted out and renamed with a prefix, and
  * the names are rewritten where `animation` and `font-family` use them. `@import` is dropped: a stylesheet may not
  * pull other files in from here.
  */
-export const scopeImportedCss = (text: string): { css: string; warnings: string[] } => {
+export const scopeImportedCss = (
+  text: string,
+): { css: string; warnings: string[]; rules: number } => {
   const warnings: string[] = [];
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(text);
+  assertWellFormed(text, sheet.cssRules.length);
   const renames = new Map<string, string>();
   const hoisted: string[] = [];
   for (const rule of Array.from(sheet.cssRules)) {
@@ -169,7 +149,9 @@ export const scopeImportedCss = (text: string): { css: string; warnings: string[
   }
   if (/@import\b/i.test(text))
     warnings.push('@import lines were ignored: a stylesheet cannot load other files here.');
-  if (sheet.cssRules.length === 0 && text.trim() !== '')
-    warnings.push('No CSS rules were found in this file.');
-  return { css: `${hoisted.join('\n')}\n@scope (${ROOT}) { ${scoped} }`, warnings };
+  return {
+    css: `${hoisted.join('\n')}\n@scope (${ROOT}) { ${scoped} }`,
+    warnings,
+    rules: sheet.cssRules.length,
+  };
 };

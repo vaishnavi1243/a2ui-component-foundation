@@ -31,7 +31,17 @@ export const ComponentScope = ({
     };
   }, [config, componentKey]);
   return (
-    <div ref={element} data-testid="component-scope-root" {...{ [SCOPE_ATTRIBUTE]: '' }}>
+    <div
+      ref={element}
+      data-testid="component-scope-root"
+      // Text inherits its colour and font from the nearest ancestor that sets them, so restate them here: tokens
+      // defined inside the preview (an imported theme) then reach the text, not only the elements that read them.
+      style={{
+        color: 'var(--foreground)',
+        fontFamily: 'var(--font-sans, var(--font-family-sans))',
+      }}
+      {...{ [SCOPE_ATTRIBUTE]: '' }}
+    >
       {children}
     </div>
   );
