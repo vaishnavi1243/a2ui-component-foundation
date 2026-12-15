@@ -32,7 +32,11 @@ describe('the playground samples', () => {
     const used = new Set(
       SAMPLES.flatMap((sample) => sample.components.map((component) => component.component)),
     );
-    expect([...used].sort()).toEqual([...CATALOG.components.keys()].sort());
+    // FlourishChart has no playground sample: it embeds a published visualization from flo.uri.sh and needs a real id.
+    const unsampled = new Set(['FlourishChart']);
+    expect([...used].sort()).toEqual(
+      [...CATALOG.components.keys()].filter((name) => !unsampled.has(name)).sort(),
+    );
   });
 
   it('cover all 18 official Basic Catalog components', () => {
@@ -41,19 +45,23 @@ describe('the playground samples', () => {
     expect(BASIC_COMPONENT_NAMES).toHaveLength(18);
   });
 
-  it.each(SAMPLES.map((sample) => [sample.title, sample] as const))(
-    '%s fits its component schema',
-    (_title, sample) => {
-      for (const { id, component, ...props } of sample.components) {
-        const schema = CATALOG.components.get(component)?.schema;
-        const result = schema?.safeParse(props);
-        expect(
-          result?.success,
-          `${id} (${component}): ${JSON.stringify(result?.error?.issues)}`,
-        ).toBe(true);
-      }
-    },
-  );
+  it.each(
+    SAMPLES.flatMap((sample) => [
+      [sample.title, sample.components] as const,
+      ...Object.entries(sample.drillDown ?? {}).map(
+        ([drill, components]) => [`${sample.title}, level "${drill}"`, components] as const,
+      ),
+    ]),
+  )('%s fits its component schema', (_title, components) => {
+    for (const { id, component, ...props } of components) {
+      const schema = CATALOG.components.get(component)?.schema;
+      const result = schema?.safeParse(props);
+      expect(
+        result?.success,
+        `${id} (${component}): ${JSON.stringify(result?.error?.issues)}`,
+      ).toBe(true);
+    }
+  });
 
   it.each(SAMPLES.map((sample) => [sample.title, sample] as const))(
     '%s renders through the strict processor',

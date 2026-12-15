@@ -67,7 +67,10 @@ export const ChartFigure = ({
 }: ChartFigureProps) => (
   <figure className={chartStyles} data-testid={testId}>
     <figcaption className={chartTitleStyles}>
-      {title} {unit === MIXED_UNIT ? null : <span className={chartUnitStyles}>({unit})</span>}
+      {title}{' '}
+      {unit === MIXED_UNIT || unit === '' ? null : (
+        <span className={chartUnitStyles}>({unit})</span>
+      )}
     </figcaption>
     {empty ? (
       <p className={chartEmptyStyles} role="status" data-testid={`${testId}-empty`}>

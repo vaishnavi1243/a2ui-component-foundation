@@ -47,6 +47,7 @@ export const DESCRIPTIONS: Readonly<Record<string, string>> = {
   SankeyChart: 'Flows between nodes, with band width showing the amount.',
   BumpChart: 'How ranks change across periods.',
   SunburstChart: 'A hierarchy as concentric rings.',
+  OrgChart: 'Who reports to whom: a top-down tree of people, folded or unfolded by clicking a box.',
   BarRaceChart: 'Ranked bars that reorder as the periods play.',
   YouDrawItChart:
     'A line the reader finishes by drawing an estimate before the actual values are shown.',

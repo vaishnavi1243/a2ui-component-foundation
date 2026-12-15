@@ -24,6 +24,11 @@ export interface Sample {
   group: SampleGroup;
   title: string;
   components: A2uiComponentJson[];
+  /**
+   * For a drill-down sample: the surface the app answers with when a drill id is clicked, by drill id. In a real
+   * deployment the agent chooses it; the playground uses this list to stand in for the agent.
+   */
+  drillDown?: Record<string, A2uiComponentJson[]>;
 }
 
 const root = (component: string, props: Record<string, unknown>): A2uiComponentJson => ({
@@ -36,42 +41,51 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 const UNIT = 'INR million';
 const SYNTHETIC_UNITS = ['North', 'South', 'East', 'West'];
 
-const storyOf = (mode: 'CLICK' | 'SCROLL'): A2uiComponentJson[] => [
-  root('StoryDeck', { title: 'Revenue story (synthetic)', mode, steps: ['step1', 'step2'] }),
-  {
-    id: 'step1',
-    component: 'StoryStep',
-    headline: 'Revenue grew every month',
-    caption: 'Six months of synthetic revenue.',
-    children: ['step1_chart'],
-  },
-  {
-    id: 'step1_chart',
-    component: 'LineChart',
-    title: 'Revenue by month',
+/**
+ * A drill-down told as one business story (synthetic figures, INR million): Q2 revenue was 53.4 against a plan of
+ * 56.5, a miss of 3.1. East alone missed by 4.4 (the other regions beat plan by 1.3 together); inside East the
+ * Enterprise line missed by 3.4 of that; and within Enterprise it was May, when renewals slipped, that broke the quarter.
+ */
+const DRILL_EVENT = 'drill_revenue_miss';
+
+const revenueMissByRegion: A2uiComponentJson[] = [
+  root('BarChart', {
+    title: 'Q2 revenue by region: 53.4 against a plan of 56.5, a miss of 3.1',
     unit: UNIT,
-    categories: MONTHS,
-    series: [{ name: 'Revenue', points: ['10', '12', '13.5', '15', '16.2', '18'] }],
-  },
-  {
-    id: 'step2',
-    component: 'StoryStep',
-    headline: 'North led the mix',
-    caption: 'Share of the last month by unit.',
-    children: ['step2_chart'],
-  },
-  {
-    id: 'step2_chart',
-    component: 'DonutChart',
-    title: 'Revenue by unit',
-    unit: UNIT,
-    slices: [
-      { label: 'North', value: '7' },
-      { label: 'South', value: '5' },
-      { label: 'East', value: '3.5' },
-      { label: 'West', value: '2.5' },
+    drillEvent: DRILL_EVENT,
+    drillHint:
+      'East is 4.4 below its plan of 15.5 while the other regions beat theirs. Click East to see why.',
+    bars: [
+      { label: 'North', value: '18.4', drill: 'north' },
+      { label: 'South', value: '14.3', drill: 'south' },
+      { label: 'East', value: '11.1', drill: 'east' },
+      { label: 'West', value: '9.6', drill: 'west' },
     ],
-  },
+  }),
+];
+
+const revenueMissEastByProduct: A2uiComponentJson[] = [
+  root('BarChart', {
+    title: 'East, Q2 by product line: Enterprise accounts for 3.4 of the 4.4 East shortfall',
+    unit: UNIT,
+    drillEvent: DRILL_EVENT,
+    drillHint: 'Mid-market and SMB were each 0.5 short. Click Enterprise to see when it slipped.',
+    bars: [
+      { label: 'Enterprise', value: '4.2', drill: 'east_enterprise' },
+      { label: 'Mid-market', value: '4', drill: 'east_midmarket' },
+      { label: 'SMB', value: '2.9', drill: 'east_smb' },
+    ],
+  }),
+];
+
+const revenueMissEastEnterpriseByMonth: A2uiComponentJson[] = [
+  root('LineChart', {
+    title: 'East Enterprise by month: May fell to 0.9 as renewals slipped to July',
+    unit: UNIT,
+    categories: ['Apr', 'May', 'Jun'],
+    series: [{ name: 'Actual', points: ['2', '0.9', '1.3'] }],
+    target: { label: 'Monthly plan', value: '2.5' },
+  }),
 ];
 
 /** A story told with bubbles: each step states one finding in a sentence, then shows the bubbles that prove it. */
@@ -457,6 +471,16 @@ const CATALOGUE_SAMPLES: readonly Sample[] = [
     ],
   },
   {
+    component: 'BarChart',
+    group: SampleGroup.Charts,
+    title: 'Bar chart, drill down',
+    components: revenueMissByRegion,
+    drillDown: {
+      east: revenueMissEastByProduct,
+      east_enterprise: revenueMissEastEnterpriseByMonth,
+    },
+  },
+  {
     component: 'LineChart',
     group: SampleGroup.Charts,
     title: 'Line chart',
@@ -736,6 +760,30 @@ const CATALOGUE_SAMPLES: readonly Sample[] = [
     ],
   },
   {
+    component: 'OrgChart',
+    group: SampleGroup.Advanced,
+    title: 'Org chart',
+    components: [
+      root('OrgChart', {
+        title:
+          'Sales organisation (synthetic): East Enterprise rests on one manager and two account executives',
+        people: [
+          { id: 'vp', parent: null, name: 'Anita Rao', role: 'VP Sales' },
+          { id: 'north', parent: 'vp', name: 'Karan Mehta', role: 'Head of North' },
+          { id: 'south', parent: 'vp', name: 'Priya Nair', role: 'Head of South' },
+          { id: 'east', parent: 'vp', name: 'Rohan Iyer', role: 'Head of East' },
+          { id: 'west', parent: 'vp', name: 'Meera Shah', role: 'Head of West' },
+          { id: 'ent', parent: 'east', name: 'Vikram Sen', role: 'Enterprise Manager' },
+          { id: 'mid', parent: 'east', name: 'Isha Bose', role: 'Mid-market Manager' },
+          { id: 'smb', parent: 'east', name: 'Neha Roy', role: 'SMB Manager' },
+          { id: 'ae1', parent: 'ent', name: 'Sana Khan', role: 'Account Executive' },
+          { id: 'ae2', parent: 'ent', name: 'Dev Patel', role: 'Account Executive' },
+          { id: 'ae3', parent: 'mid', name: 'Tarun Das', role: 'Account Executive' },
+        ],
+      }),
+    ],
+  },
+  {
     component: 'SunburstChart',
     group: SampleGroup.Advanced,
     title: 'Sunburst chart',
@@ -786,30 +834,6 @@ const CATALOGUE_SAMPLES: readonly Sample[] = [
         revealFrom: 3,
       }),
     ],
-  },
-  {
-    component: 'FlourishChart',
-    group: SampleGroup.Advanced,
-    title: 'Flourish embed',
-    components: [
-      root('FlourishChart', {
-        title: 'Flow (embed)',
-        visualizationId: '1234567',
-        template: 'sankey',
-      }),
-    ],
-  },
-  {
-    component: 'StoryDeck',
-    group: SampleGroup.Stories,
-    title: 'Story, click through',
-    components: storyOf('CLICK'),
-  },
-  {
-    component: 'StoryDeck',
-    group: SampleGroup.Stories,
-    title: 'Story, scroll',
-    components: storyOf('SCROLL'),
   },
   {
     component: 'StoryDeck',

@@ -506,11 +506,11 @@ describe('clickable bars of the by-unit chart (catalogue 1.2.0)', () => {
 describe('the catalogue built from a real service document', () => {
   const retrieve = async () => ({ loaded: { document: PINNED_CATALOGUE } });
 
-  it('constructs all twenty-nine components, in the document order, each with the schema the document gives it', async () => {
+  it('constructs all thirty components, in the document order, each with the schema the document gives it', async () => {
     const { loaded } = await retrieve();
     const catalog = buildCatalog(loaded.document);
     expect([...catalog.components.keys()]).toEqual(Object.keys(loaded.document.components));
-    expect(catalog.components.size).toBe(29);
+    expect(catalog.components.size).toBe(30);
     expect(catalog.id).toBe(PINNED_CATALOGUE.catalogId);
     for (const component of catalog.components.values())
       expect(typeof component.schema.safeParse).toBe('function');
@@ -625,6 +625,7 @@ describe('the catalogue built from a real service document', () => {
       SankeyChart: { title: 't', unit: 'u', nodes: [], links: [] },
       BumpChart: { title: 't', categories: [], series: [] },
       SunburstChart: { title: 't', unit: 'u', nodes: [] },
+      OrgChart: { title: 't', people: [] },
       BarRaceChart: { title: 't', unit: 'u', frames: [] },
       YouDrawItChart: {
         title: 't',

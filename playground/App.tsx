@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { A2uiSurface, RendererKind, basicComponentSchemas, kindOfComponent } from '../src/a2ui';
 import {
   Alert,
@@ -16,6 +16,13 @@ import { PropsTable } from './PropsTable';
 import { Tabs } from './Tabs';
 import { ComponentPanel, OverrideScope } from './theme/ComponentPanel';
 import { ComponentScope } from './theme/ComponentScope';
+import {
+  customRulesToCss,
+  scopeSupported,
+  type CustomRule,
+  type ImportedCss,
+} from './theme/scopedCss';
+import { useAdoptedSheet } from './theme/useAdoptedSheet';
 import { Gallery } from './theme/Gallery';
 import { ThemePanel } from './theme/ThemePanel';
 import { useThemeConfig } from './theme/useThemeConfig';
@@ -77,12 +84,29 @@ export const App = () => {
   const [panelTab, setPanelTab] = useState<PanelTab>(PanelTab.Global);
   const [scope, setScope] = useState<OverrideScope>(OverrideScope.Preview);
   const [tab, setTab] = useState<string>('preview');
+  // Free-form styling for the preview: custom rows per component page, and one imported stylesheet for every page.
+  const [customRules, setCustomRules] = useState<Record<string, CustomRule[]>>({});
+  const [importedCss, setImportedCss] = useState<ImportedCss | null>(null);
   const sample = SAMPLES[selected] ?? SAMPLES[0];
   const [text, setText] = useState(() => pretty(sample?.components ?? []));
   const [log, setLog] = useState<string[]>([]);
+  // Drill-down samples: the playground plays the agent, answering a drill click with the next level's surface.
+  const [trail, setTrail] = useState<string[]>([]);
+  const textRef = useRef(text);
+  useEffect(() => {
+    textRef.current = text;
+  }, [text]);
+  const drillDown = sample?.drillDown;
   const onAction = useCallback(
-    (summary: string) => setLog((previous) => [summary, ...previous].slice(0, 20)),
-    [],
+    (summary: string) => {
+      setLog((previous) => [summary, ...previous].slice(0, 20));
+      const drill = (JSON.parse(summary) as { context?: { question?: string } }).context?.question;
+      const next = drill === undefined ? undefined : drillDown?.[drill];
+      if (!next) return;
+      setTrail((previous) => [...previous, textRef.current]);
+      setText(pretty(next));
+    },
+    [drillDown],
   );
   const result = useSurface(text, onAction);
   const resolved = useMemo(() => resolveTheme(editor.config, prefersDark()), [editor.config]);
@@ -100,9 +124,20 @@ export const App = () => {
     setSelected(index);
     setText(pretty(SAMPLES[index]?.components ?? []));
     setLog([]);
+    setTrail([]);
     setTab('preview');
   };
+  const drillUp = () => {
+    const previous = trail[trail.length - 1];
+    if (previous === undefined) return;
+    setTrail(trail.slice(0, -1));
+    setText(previous);
+  };
   const component = sample?.component ?? '';
+  const rulesHere = useMemo(() => customRules[component] ?? [], [customRules, component]);
+  const supported = scopeSupported();
+  useAdoptedSheet(supported ? (importedCss?.css ?? null) : null);
+  useAdoptedSheet(supported ? customRulesToCss(rulesHere) || null : null);
 
   return (
     <div
@@ -180,11 +215,13 @@ export const App = () => {
             </div>
           ))}
         </nav>
-        <ThemeProvider config={providerConfig} className="min-w-0 flex-1 overflow-y-auto">
+        <div className="min-w-0 flex-1 overflow-y-auto">
           <main className="min-h-full" data-testid="playground-main">
             {view === View.Gallery ? (
               <div className="mx-auto max-w-5xl px-6 py-8">
-                <Gallery />
+                <ThemeProvider config={providerConfig}>
+                  <Gallery />
+                </ThemeProvider>
               </div>
             ) : (
               <div className="mx-auto max-w-4xl space-y-6 px-6 py-8">
@@ -244,20 +281,41 @@ export const App = () => {
                         {result.error}
                       </Alert>
                     )}
-                    {result.surface !== null && (
+                    {trail.length > 0 && (
                       <div
-                        className="rounded-lg border border-border bg-card p-6"
-                        data-testid="playground-surface"
+                        className="flex items-center gap-3 text-sm"
+                        data-testid="playground-drill"
                       >
-                        <ComponentScope
-                          config={editor.config}
-                          componentKey={
-                            scope === OverrideScope.Preview ? styleKeyFor(component) : null
-                          }
+                        <button
+                          type="button"
+                          className="rounded-md border border-border px-2 py-1 font-medium"
+                          onClick={drillUp}
+                          data-testid="playground-drill-back"
                         >
-                          <A2uiSurface surface={result.surface} />
-                        </ComponentScope>
+                          Back
+                        </button>
+                        <span className="text-muted-foreground">
+                          Drill level {trail.length + 1} of{' '}
+                          {Object.keys(drillDown ?? {}).length + 1}
+                        </span>
                       </div>
+                    )}
+                    {result.surface !== null && (
+                      <ThemeProvider config={providerConfig}>
+                        <div
+                          className="rounded-lg border border-border bg-card p-6 text-foreground"
+                          data-testid="playground-surface"
+                        >
+                          <ComponentScope
+                            config={editor.config}
+                            componentKey={
+                              scope === OverrideScope.Preview ? styleKeyFor(component) : null
+                            }
+                          >
+                            <A2uiSurface surface={result.surface} />
+                          </ComponentScope>
+                        </div>
+                      </ThemeProvider>
                     )}
                     <div className="space-y-1">
                       <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -300,7 +358,7 @@ export const App = () => {
               </div>
             )}
           </main>
-        </ThemeProvider>
+        </div>
         {panelOpen ? (
           <aside
             aria-label="Theme"
@@ -314,13 +372,22 @@ export const App = () => {
               testId="theme-panel-tabs"
             />
             {panelTab === PanelTab.Global ? (
-              <ThemePanel editor={editor} resolved={resolved} />
+              <ThemePanel
+                editor={editor}
+                resolved={resolved}
+                importedCss={importedCss}
+                onImportedCssChange={setImportedCss}
+              />
             ) : (
               <ComponentPanel
                 editor={editor}
                 component={view === View.Components ? component : null}
                 scope={scope}
                 onScopeChange={setScope}
+                customRules={rulesHere}
+                onCustomRulesChange={(rules) =>
+                  setCustomRules((previous) => ({ ...previous, [component]: rules }))
+                }
               />
             )}
           </aside>

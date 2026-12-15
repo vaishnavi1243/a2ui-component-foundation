@@ -27,6 +27,7 @@ export enum ComponentType {
   SunburstChart = 'SunburstChart',
   BarRaceChart = 'BarRaceChart',
   YouDrawItChart = 'YouDrawItChart',
+  OrgChart = 'OrgChart',
 }
 
 export enum NoticeTone {
@@ -488,6 +489,21 @@ export interface SunburstChartComponent {
   title: string;
   unit: string;
   nodes: SunburstNode[];
+}
+
+/** One person of a flat org list; a null parent marks the head of the organisation. */
+export interface OrgPerson {
+  id: string;
+  parent: string | null;
+  name: string;
+  role: string;
+}
+
+export interface OrgChartComponent {
+  id: string;
+  type: ComponentType.OrgChart;
+  title: string;
+  people: OrgPerson[];
 }
 
 export interface BarRaceEntry {

@@ -219,6 +219,7 @@ const CHART_COMPONENTS: ReadonlySet<string> = new Set([
   'SankeyChart',
   'BumpChart',
   'SunburstChart',
+  'OrgChart',
   'BarRaceChart',
   'YouDrawItChart',
   'PackedBubbleChart',

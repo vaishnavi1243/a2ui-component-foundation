@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2ui-component-foundation.local/schema/component-request.schema.json",
+  "title": "ComponentRequest",
+  "description": "A request for a new A2UI component, raised when no catalogue component fits a question. Data only: it never carries code. See docs/architecture/component-request.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requestId", "status", "kind", "name", "question", "gap", "data", "businessStory", "requestedBy", "createdAt"],
+  "properties": {
+    "requestId": { "type": "string", "pattern": "^cr_[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}$" },
+    "status": { "enum": ["SUBMITTED", "IN_REVIEW", "BUILDING", "RELEASED", "REJECTED"] },
+    "kind": { "enum": ["CHART", "KPI", "TABLE", "LAYOUT", "INPUT", "OTHER"] },
+    "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{2,39}$", "description": "Proposed PascalCase component name; uniqueness in the catalogue is checked by the catalogue service." },
+    "question": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["triedComponents", "whyNotEnough"],
+      "properties": {
+        "triedComponents": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,39}$" }
+        },
+        "whyNotEnough": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape", "fields", "sample"],
+      "properties": {
+        "shape": { "enum": ["CATEGORY_VALUE", "TIME_SERIES", "ORDERED_STAGES", "FLOW", "HIERARCHY", "MATRIX", "SINGLE_VALUE", "OTHER"] },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type", "role"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]{0,39}$" },
+              "type": { "enum": ["string", "number", "date", "boolean"] },
+              "role": { "enum": ["category", "value", "series", "target", "label"] },
+              "unit": { "type": "string", "maxLength": 40 }
+            }
+          }
+        },
+        "sample": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "maxProperties": 12,
+            "additionalProperties": { "type": ["string", "number", "boolean"], "maxLength": 200 }
+          }
+        },
+        "maxRows": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "enum": ["HOVER_DETAIL", "DRILL", "FILTER", "SELECT", "NONE"] }
+    },
+    "businessStory": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "requestedBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["userId", "app"],
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "app": { "type": "string", "minLength": 1, "maxLength": 100 }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" }
+  }
+}

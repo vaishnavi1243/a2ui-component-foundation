@@ -2,6 +2,7 @@ import { useId, useMemo } from 'react';
 import type {
   BubbleChartComponent,
   BulletChartComponent,
+  OrgChartComponent,
   BumpChartComponent,
   PackedBubbleChartComponent,
   PictogramChartComponent,
@@ -12,6 +13,7 @@ import type {
 } from '../types';
 import { PackedBubbleLayout } from '../types';
 import { bubbleChartOption } from './bubbleChartOption';
+import { orgChartOption } from './orgChartOption';
 import { packedBubbleChartOption } from './packedBubbleChartOption';
 import { packedBubbleMorph } from './packedBubbleMorph';
 import { bulletBandCount, bulletChartOption } from './bulletChartOption';
@@ -436,6 +438,49 @@ export const SunburstChartPart = ({
                 <td>{node.parent === null ? '' : (labelOf.get(node.parent) ?? node.parent)}</td>
                 <th scope="row">{node.label}</th>
                 <td>{node.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      }
+    />
+  );
+};
+
+export const OrgChartPart = ({
+  part,
+  testId = 'org-chart',
+}: {
+  part: OrgChartComponent;
+  testId?: string;
+}) => {
+  const canvas = useChart(part, orgChartOption);
+  const nameOf = new Map(part.people.map((person) => [person.id, person.name]));
+  return (
+    <ChartFigure
+      title={part.title}
+      unit=""
+      testId={testId}
+      canvas={canvas}
+      empty={part.people.length === 0}
+      values={
+        <table className={chartFallbackStyles} data-testid={`${testId}-values`}>
+          <caption>{part.title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{CHART_TEXT.tableName}</th>
+              <th scope="col">{CHART_TEXT.tableRole}</th>
+              <th scope="col">{CHART_TEXT.tableReportsTo}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {part.people.map((person) => (
+              <tr key={person.id} data-testid={`${testId}-person-${person.id}`}>
+                <th scope="row">{person.name}</th>
+                <td>{person.role}</td>
+                <td>
+                  {person.parent === null ? '' : (nameOf.get(person.parent) ?? person.parent)}
+                </td>
               </tr>
             ))}
           </tbody>

@@ -1,0 +1,53 @@
+{
+  "requestId": "cr_2026-12-15_0001",
+  "status": "DONE",
+  "kind": "CHART",
+  "name": "FunnelChart",
+  "question": "Show how many leads reach each sales stage this quarter",
+  "gap": {
+    "triedComponents": ["BarChart", "WaterfallChart"],
+    "whyNotEnough": "Bars do not show stage-to-stage drop-off as a share of the previous stage."
+  },
+  "data": {
+    "shape": "ORDERED_STAGES",
+    "fields": [
+      {
+        "name": "stage",
+        "type": "string",
+        "role": "category"
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "role": "value",
+        "unit": "leads"
+      }
+    ],
+    "sample": [
+      {
+        "stage": "Lead",
+        "count": 1200
+      },
+      {
+        "stage": "Qualified",
+        "count": 640
+      },
+      {
+        "stage": "Proposal",
+        "count": 280
+      },
+      {
+        "stage": "Won",
+        "count": 96
+      }
+    ],
+    "maxRows": 12
+  },
+  "interactions": ["HOVER_DETAIL", "DRILL"],
+  "businessStory": "Leads fall hardest between Qualified and Proposal, so that is where the team should look first.",
+  "requestedBy": {
+    "userId": "demo-user",
+    "app": "ask-arka"
+  },
+  "createdAt": "2026-12-15T09:30:00Z"
+}

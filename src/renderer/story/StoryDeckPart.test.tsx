@@ -14,6 +14,13 @@ afterEach(() => {
 });
 
 describe('StoryDeckPart CLICK', () => {
+  it('omits redundant progress boxes while keeping the step controls', () => {
+    render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
+    expect(screen.queryByRole('list', { name: 'Story progress' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('d-previous')).toBeInTheDocument();
+    expect(screen.getByTestId('d-next')).toBeInTheDocument();
+  });
+
   it('shows one step, steps with the buttons and disables them at the ends', async () => {
     const user = userEvent.setup();
     render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
@@ -23,27 +30,28 @@ describe('StoryDeckPart CLICK', () => {
     expect(screen.queryByRole('heading', { name: 'Two' })).not.toBeInTheDocument();
     await user.click(screen.getByTestId('d-next'));
     expect(screen.getByRole('heading', { name: 'Two' })).toBeInTheDocument();
-    expect(screen.getByTestId('d-progress-1')).toHaveAttribute('aria-current', 'step');
-    await user.click(screen.getByTestId('d-progress-2'));
+    await user.click(screen.getByTestId('d-next'));
     expect(screen.getByTestId('d-next')).toBeDisabled();
   });
 
-  it('moves with the arrow keys from a progress button and keeps focus on it', async () => {
+  it('moves with the arrow keys from the step controls', async () => {
     const user = userEvent.setup();
     render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
-    screen.getByTestId('d-progress-0').focus();
+    screen.getByTestId('d-next').focus();
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('heading', { name: 'Two' })).toBeInTheDocument();
-    expect(screen.getByTestId('d-progress-1')).toHaveFocus();
-    await user.keyboard('{ArrowLeft}{ArrowLeft}');
+    expect(screen.getByRole('heading', { name: 'Two' })).toHaveFocus();
+    screen.getByTestId('d-previous').focus();
+    await user.keyboard('{ArrowLeft}');
     expect(screen.getByRole('heading', { name: 'One' })).toBeInTheDocument();
-    expect(screen.getByTestId('d-progress-0')).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'One' })).toHaveFocus();
   });
 
   it('clamps the position when the step list gets shorter', async () => {
     const user = userEvent.setup();
     const { rerender } = render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
-    await user.click(screen.getByTestId('d-progress-2'));
+    await user.click(screen.getByTestId('d-next'));
+    await user.click(screen.getByTestId('d-next'));
     rerender(<StoryDeckPart title="Story" steps={steps.slice(0, 2)} testId="d" />);
     expect(screen.getByTestId('d-indicator')).toHaveTextContent('Step 2 of 2');
     expect(screen.getByRole('heading', { name: 'Two' })).toBeInTheDocument();
@@ -68,14 +76,10 @@ describe('StoryDeckPart CLICK', () => {
 });
 
 describe('StoryDeckPart accessibility', () => {
-  it('names every progress button "Step n of N" and marks the current one', () => {
+  it('announces the current step and omits the redundant progress list', () => {
     render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
-    expect(screen.getByRole('button', { name: 'Step 1 of 3' })).toHaveAttribute(
-      'aria-current',
-      'step',
-    );
-    expect(screen.getByRole('button', { name: 'Step 3 of 3' })).not.toHaveAttribute('aria-current');
-    expect(screen.getByRole('list', { name: 'Story progress' })).toBeInTheDocument();
+    expect(screen.getByTestId('d-indicator')).toHaveTextContent('Step 1 of 3');
+    expect(screen.queryByRole('list', { name: 'Story progress' })).not.toBeInTheDocument();
   });
 
   it('announces the current step in one polite live output, not the whole stage', async () => {
@@ -89,19 +93,17 @@ describe('StoryDeckPart accessibility', () => {
     expect(screen.getAllByRole('status')).toContain(indicator);
   });
 
-  it('keeps one tab stop in the progress list (roving) and moves with Home and End', async () => {
+  it('supports Home and End from the step controls', async () => {
     const user = userEvent.setup();
     render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
-    expect(screen.getByTestId('d-progress-0')).toHaveAttribute('tabindex', '0');
-    expect(screen.getByTestId('d-progress-1')).toHaveAttribute('tabindex', '-1');
-    screen.getByTestId('d-progress-0').focus();
+    screen.getByTestId('d-next').focus();
     await user.keyboard('{End}');
     expect(screen.getByTestId('d-indicator')).toHaveTextContent('Step 3 of 3');
-    expect(screen.getByTestId('d-progress-2')).toHaveAttribute('tabindex', '0');
-    expect(screen.getByTestId('d-progress-0')).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('heading', { name: 'Three' })).toHaveFocus();
+    screen.getByTestId('d-previous').focus();
     await user.keyboard('{Home}');
     expect(screen.getByTestId('d-indicator')).toHaveTextContent('Step 1 of 3');
-    expect(screen.getByTestId('d-progress-0')).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'One' })).toHaveFocus();
   });
 
   it('moves focus to the new step heading after a change, and not on first render', async () => {
@@ -110,9 +112,10 @@ describe('StoryDeckPart accessibility', () => {
     expect(document.body).toHaveFocus();
     await user.click(screen.getByTestId('d-next'));
     expect(screen.getByRole('heading', { name: 'Two' })).toHaveFocus();
-    await user.click(screen.getByTestId('d-progress-2'));
+    await user.click(screen.getByTestId('d-next'));
     expect(screen.getByRole('heading', { name: 'Three' })).toHaveFocus();
-    await user.click(screen.getByTestId('d-progress-0'));
+    await user.click(screen.getByTestId('d-previous'));
+    await user.click(screen.getByTestId('d-previous'));
     expect(screen.getByRole('heading', { name: 'One' })).toHaveFocus();
   });
 
@@ -129,9 +132,9 @@ describe('StoryDeckPart accessibility', () => {
     await user.tab();
     expect(screen.getByRole('button', { name: 'after' })).toHaveFocus();
     await user.tab({ shift: true });
-    expect(screen.getByTestId('d-progress-1')).toHaveFocus();
-    await user.tab({ shift: true });
     expect(screen.getByTestId('d-next')).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(screen.getByTestId('d-previous')).toHaveFocus();
   });
 
   it('leaves the arrow keys alone inside a step (a chart keeps its own keys)', () => {
@@ -148,20 +151,15 @@ describe('StoryDeckPart accessibility', () => {
 
   it('makes every control at least 44px (size-11 / h-11) and wraps at narrow widths', () => {
     render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
-    expect(screen.getByTestId('d-progress-0')).toHaveClass('min-h-11');
     expect(screen.getByTestId('d-previous')).toHaveClass('h-11', 'min-w-11');
     expect(screen.getByTestId('d-next')).toHaveClass('h-11', 'min-w-11');
-    expect(screen.getByTestId('d-progress')).toHaveClass('flex-wrap');
     expect(screen.getByTestId('d')).toHaveClass('min-w-0', 'max-w-full');
     expect(screen.getByTestId('d-stage')).toHaveClass('min-w-0');
   });
 
-  it('says the current step in words and a border, not by colour alone', () => {
+  it('communicates the current step in text, not by colour alone', () => {
     render(<StoryDeckPart title="Story" steps={steps} testId="d" />);
     expect(screen.getByTestId('d-indicator')).toHaveTextContent('Step 1 of 3');
-    expect(screen.getByTestId('d-progress-0').firstElementChild).toHaveClass(
-      'group-aria-[current=step]:border-foreground',
-    );
   });
 
   it('turns the fade off for people who ask for less motion', () => {

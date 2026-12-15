@@ -81,7 +81,7 @@ export const storyDeckStyles = cn(
 export const storyTitleStyles = cn('text-lg font-semibold');
 export const storyNavStyles = cn('flex flex-wrap items-center gap-3');
 export const storyIndicatorStyles = cn('text-sm text-muted-foreground tabular-nums');
-// The stepper: one numbered, titled tab per step, the current one underlined and filled.
+// The scroll-mode progress list: one titled button per step, the current one underlined.
 export const storyProgressStyles = cn(
   'm-0 flex basis-full list-none flex-wrap items-stretch gap-x-1 gap-y-1 border-b border-border p-0',
 );
@@ -90,11 +90,7 @@ export const storyProgressItemStyles = cn(
   'hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring',
   'aria-[current=step]:border-foreground aria-[current=step]:font-semibold aria-[current=step]:text-foreground',
 );
-export const storyProgressDotStyles = cn(
-  'flex size-6 shrink-0 items-center justify-center border border-border bg-muted text-xs font-semibold tabular-nums',
-  'group-aria-[current=step]:border-foreground group-aria-[current=step]:bg-primary group-aria-[current=step]:text-primary-foreground',
-);
-export const storyProgressTitleStyles = cn('hidden max-w-48 truncate sm:inline');
+export const storyProgressTitleStyles = cn('max-w-48 truncate');
 export const storyNavButtonStyles = cn('h-11 min-w-11');
 export const storyStageStyles = cn(
   'min-w-0 transition-opacity duration-200 motion-reduce:transition-none',

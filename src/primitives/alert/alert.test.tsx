@@ -14,7 +14,7 @@ describe('Alert', () => {
   });
 
   it.each([
-    [AlertTone.Info, 'border-l-primary'],
+    [AlertTone.Info, 'bg-info'],
     [AlertTone.Warning, 'border-dashed'],
     [AlertTone.Error, 'bg-danger'],
   ])('shows %s by its own edge and fill, from palette tokens only', (tone, expected) => {

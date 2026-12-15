@@ -7,7 +7,7 @@ import { cn } from '../cn';
 export const alertVariants = cva(cn('my-3 w-full rounded-lg border px-4 py-3 text-sm'), {
   variants: {
     tone: {
-      info: 'border-transparent border-l-4 border-l-primary bg-secondary text-secondary-foreground',
+      info: 'border-transparent border-l-4 border-l-foreground bg-info text-info-foreground',
       warning: 'border-dashed border-foreground bg-warning text-warning-foreground',
       error: 'border-l-4 border-foreground bg-danger text-danger-foreground',
     },

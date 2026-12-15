@@ -27,6 +27,7 @@ const load = async (): Promise<ECharts> => {
     charts.SankeyChart,
     charts.ScatterChart,
     charts.SunburstChart,
+    charts.TreeChart,
     charts.TreemapChart,
     components.GridComponent,
     components.LegendComponent,

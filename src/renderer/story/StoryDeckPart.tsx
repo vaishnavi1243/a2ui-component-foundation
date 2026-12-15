@@ -14,7 +14,6 @@ import {
   storyIndicatorStyles,
   storyNavButtonStyles,
   storyNavStyles,
-  storyProgressDotStyles,
   storyProgressItemStyles,
   storyProgressStyles,
   storyProgressTitleStyles,
@@ -36,8 +35,6 @@ const headlineOf = (step: ReactNode): string | undefined => {
 };
 
 const HEADING_SELECTOR = '[data-story-heading]';
-const DOT_ATTRIBUTE = 'data-story-dot';
-type FocusTarget = 'heading' | 'dot';
 const STEP_KEYS: Readonly<Record<string, (current: number, count: number) => number>> = {
   ArrowLeft: (current) => current - 1,
   ArrowRight: (current) => current + 1,
@@ -79,22 +76,18 @@ export const StoryDeckPart = ({
   const stepIds = steps.map((_, index) => `${instance}-step-${index}`);
   useScrollSpy(stepIds, goTo, scrolling);
   const stageRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLDivElement>(null);
-  const focusAfterChange = useRef<FocusTarget | null>(null);
+  const focusAfterChange = useRef(false);
 
   // Focus follows a step change made by the person, never the first render or a scroll-spy update.
   useEffect(() => {
-    const target = focusAfterChange.current;
-    focusAfterChange.current = null;
-    if (target === 'heading')
-      stageRef.current?.querySelector<HTMLElement>(HEADING_SELECTOR)?.focus();
-    if (target === 'dot')
-      navRef.current?.querySelector<HTMLElement>(`[${DOT_ATTRIBUTE}="${current}"]`)?.focus();
+    if (!focusAfterChange.current) return;
+    focusAfterChange.current = false;
+    stageRef.current?.querySelector<HTMLElement>(HEADING_SELECTOR)?.focus();
   }, [current]);
 
-  const moveTo = (index: number, focus: FocusTarget = 'heading') => {
+  const moveTo = (index: number) => {
     if (clampIndex(index, steps.length) === current) return;
-    focusAfterChange.current = focus;
+    focusAfterChange.current = true;
     goTo(index);
   };
 
@@ -114,7 +107,7 @@ export const StoryDeckPart = ({
     const destination = STEP_KEYS[event.key]?.(current, steps.length);
     if (destination === undefined) return;
     event.preventDefault();
-    moveTo(destination, 'dot');
+    moveTo(destination);
   };
 
   const showStep = (index: number) => {
@@ -154,9 +147,6 @@ export const StoryDeckPart = ({
             data-story-dot={index}
             data-testid={`${testId}-progress-${index}`}
           >
-            <span aria-hidden className={storyProgressDotStyles}>
-              {index + 1}
-            </span>
             <span aria-hidden className={storyProgressTitleStyles}>
               {headlineOf(steps[index])}
             </span>
@@ -193,7 +183,7 @@ export const StoryDeckPart = ({
   return (
     <section className={storyDeckStyles} aria-label={title} data-testid={testId}>
       <h2 className={storyTitleStyles}>{title}</h2>
-      <div ref={navRef} className={storyNavStyles}>
+      <div className={storyNavStyles}>
         <Button
           type="button"
           variant={ButtonVariant.Outline}
@@ -219,7 +209,6 @@ export const StoryDeckPart = ({
         >
           {STORY_TEXT.next}
         </Button>
-        {progress}
       </div>
       <div
         className={`${storyStageStyles} ${stageVisible ? storyStageShownStyles : storyStageHiddenStyles}`}

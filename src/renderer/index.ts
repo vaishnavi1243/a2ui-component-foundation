@@ -22,6 +22,7 @@ export {
   BubbleChartPart,
   BulletChartPart,
   BumpChartPart,
+  OrgChartPart,
   PackedBubbleChartPart,
   PictogramChartPart,
   RadarChartPart,
@@ -35,6 +36,7 @@ export { bulletChartOption } from './components/bulletChartOption';
 export { bumpChartOption } from './components/bumpChartOption';
 export { radarChartOption } from './components/radarChartOption';
 export { sankeyChartOption } from './components/sankeyChartOption';
+export { orgChartOption, orgTree } from './components/orgChartOption';
 export { sunburstChartOption, sunburstTree } from './components/sunburstChartOption';
 export { barRaceChartOption } from './components/barRaceChartOption';
 export { youDrawItChartOption } from './components/youDrawItChartOption';

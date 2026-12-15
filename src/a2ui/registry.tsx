@@ -129,6 +129,10 @@ export const RENDERER_ENTRIES: Readonly<Record<string, RendererEntry>> = {
     kind: RendererKind.Analytics,
     load: () => import('./renderers/analytics/BumpChart'),
   },
+  OrgChart: {
+    kind: RendererKind.Analytics,
+    load: () => import('./renderers/analytics/OrgChart'),
+  },
   SunburstChart: {
     kind: RendererKind.Analytics,
     load: () => import('./renderers/analytics/SunburstChart'),

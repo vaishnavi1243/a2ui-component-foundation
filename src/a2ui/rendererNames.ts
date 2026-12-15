@@ -33,6 +33,7 @@ export const RENDERER_COMPONENT_NAMES: readonly string[] = [
   'SankeyChart',
   'BumpChart',
   'SunburstChart',
+  'OrgChart',
   'BarRaceChart',
   'YouDrawItChart',
   'PackedBubbleChart',

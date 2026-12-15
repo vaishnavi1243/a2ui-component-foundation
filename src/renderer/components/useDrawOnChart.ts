@@ -33,16 +33,22 @@ export const useDrawOnChart = (canvas: RefObject<HTMLDivElement | null>, options
     let drawing = false;
     const pointOf = (event: PointerEvent): DrawPoint | null => {
       const chart = loadedECharts()?.getInstanceByDom(element);
-      if (!chart) return null;
+      if (!chart || chart.isDisposed()) return null;
       const box = element.getBoundingClientRect();
       const pixel = [event.clientX - box.left, event.clientY - box.top];
-      const inside = chart.containPixel({ gridIndex: 0 }, pixel);
-      if (!inside) return null;
-      const converted = chart.convertFromPixel({ gridIndex: 0 }, pixel);
-      if (!Array.isArray(converted)) return null;
-      const [index, value] = converted as number[];
-      if (index === undefined || value === undefined || !Number.isFinite(value)) return null;
-      return { at: Math.round(index), value };
+      // Each estimate changes the chart's data, which remounts it; until the new chart has drawn it has no model
+      // to convert against and ECharts throws. That move is skipped; the next one lands on the new chart.
+      try {
+        const inside = chart.containPixel({ gridIndex: 0 }, pixel);
+        if (!inside) return null;
+        const converted = chart.convertFromPixel({ gridIndex: 0 }, pixel);
+        if (!Array.isArray(converted)) return null;
+        const [index, value] = converted as number[];
+        if (index === undefined || value === undefined || !Number.isFinite(value)) return null;
+        return { at: Math.round(index), value };
+      } catch {
+        return null;
+      }
     };
     const apply = (event: PointerEvent) => {
       const point = pointOf(event);

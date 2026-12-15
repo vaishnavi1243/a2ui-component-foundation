@@ -16,6 +16,14 @@ export const lineChartOption = (part: LineChartComponent): EChartsCoreOption => 
       new Map(part.categories.map((category, index) => [category, series.points[index] ?? ''])),
     ]),
   );
+  // The axis fits the data, so a target beyond every point would be drawn off the chart; the axis takes it in too.
+  const target = part.target ? Number(part.target.value) : Number.NaN;
+  const reachTarget = Number.isFinite(target)
+    ? {
+        min: (range: { min: number }) => Math.min(range.min, target),
+        max: (range: { max: number }) => Math.max(range.max, target),
+      }
+    : {};
   return {
     ...chartMotion(),
     grid: GRID,
@@ -26,7 +34,7 @@ export const lineChartOption = (part: LineChartComponent): EChartsCoreOption => 
         `${item.seriesName}, ${item.name}: ${given.get(item.seriesName)?.get(item.name) ?? ''} ${part.unit}`,
     },
     xAxis: { type: 'category', data: part.categories },
-    yAxis: { type: 'value', name: part.unit, nameLocation: 'end' },
+    yAxis: { type: 'value', name: part.unit, nameLocation: 'end', ...reachTarget },
     series: part.series.map((series, index) => ({
       type: 'line',
       name: series.name,
@@ -39,7 +47,10 @@ export const lineChartOption = (part: LineChartComponent): EChartsCoreOption => 
               symbol: 'none',
               silent: true,
               data: [{ yAxis: Number(part.target.value) }],
-              label: { formatter: () => `${part.target?.label}: ${part.target?.value}` },
+              label: {
+                position: 'insideEndTop',
+                formatter: () => `${part.target?.label}: ${part.target?.value}`,
+              },
             },
           }
         : {}),

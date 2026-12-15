@@ -1673,6 +1673,81 @@
             }
           }
         },
+        "OrgChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "string",
+              "description": "Height"
+            },
+            "maxWidth": {
+              "type": "string",
+              "description": "Maximum width"
+            },
+            "background": {
+              "type": "string",
+              "description": "Background"
+            },
+            "gridVisible": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Grid lines"
+            },
+            "legendPosition": {
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "hidden"
+              ],
+              "description": "Legend position"
+            },
+            "labelSize": {
+              "type": "string",
+              "description": "Label size"
+            },
+            "tooltipBackground": {
+              "type": "string",
+              "description": "Tooltip background"
+            },
+            "tooltipText": {
+              "type": "string",
+              "description": "Tooltip text"
+            },
+            "tooltipBorder": {
+              "type": "string",
+              "description": "Tooltip border"
+            },
+            "color1": {
+              "type": "string",
+              "description": "Series colour 1"
+            },
+            "color2": {
+              "type": "string",
+              "description": "Series colour 2"
+            },
+            "color3": {
+              "type": "string",
+              "description": "Series colour 3"
+            },
+            "color4": {
+              "type": "string",
+              "description": "Series colour 4"
+            },
+            "color5": {
+              "type": "string",
+              "description": "Series colour 5"
+            },
+            "color6": {
+              "type": "string",
+              "description": "Series colour 6"
+            }
+          }
+        },
         "BarRaceChart": {
           "type": "object",
           "additionalProperties": false,

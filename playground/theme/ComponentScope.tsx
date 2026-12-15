@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { componentVariables, type ThemeConfig } from '../../src';
+import { SCOPE_ATTRIBUTE } from './scopedCss';
 
 /**
  * Applies one component's style overrides to the elements inside it only. The playground uses it so styling a
@@ -30,7 +31,7 @@ export const ComponentScope = ({
     };
   }, [config, componentKey]);
   return (
-    <div ref={element} data-testid="component-scope-root">
+    <div ref={element} data-testid="component-scope-root" {...{ [SCOPE_ATTRIBUTE]: '' }}>
       {children}
     </div>
   );

@@ -56,4 +56,20 @@ describe('lineChartOption', () => {
     const option = lineChartOption(chart) as unknown as { series: { markLine?: unknown }[] };
     expect(option.series.every((line) => line.markLine === undefined)).toBe(true);
   });
+
+  it('widens the value axis to take in a target that lies beyond every point', () => {
+    const option = lineChartOption({
+      ...chart,
+      series: [{ name: 'Actual', points: ['2', '0.9', '1.3'] }],
+      categories: ['Apr', 'May', 'Jun'],
+      target: { label: 'Plan', value: '2.5' },
+    }) as unknown as {
+      yAxis: { min: (range: { min: number }) => number; max: (range: { max: number }) => number };
+    };
+    expect(option.yAxis.max({ max: 2 })).toBe(2.5);
+    expect(option.yAxis.min({ min: 0.9 })).toBe(0.9);
+    expect(
+      (lineChartOption(chart) as unknown as { yAxis: { max?: unknown } }).yAxis.max,
+    ).toBeUndefined();
+  });
 });

@@ -38,7 +38,7 @@ Kind: `core` is the official A2UI Basic Catalog (18 standard components, with th
 | [StackedBarChart](#stackedbarchart) | Charts | analytics |
 | [GaugeChart](#gaugechart) | Charts | analytics |
 | [VegaLiteChart](#vegalitechart) | Charts | third-party embed |
-| [FlourishChart](#flourishchart) | Advanced | third-party embed |
+| [FlourishChart](#flourishchart) | Basics | third-party embed |
 | [StoryDeck](#storydeck) | Stories | analytics |
 | [StoryStep](#storystep) | Basics | analytics |
 | [BulletChart](#bulletchart) | Advanced | analytics |
@@ -48,6 +48,7 @@ Kind: `core` is the official A2UI Basic Catalog (18 standard components, with th
 | [SankeyChart](#sankeychart) | Advanced | analytics |
 | [BumpChart](#bumpchart) | Advanced | analytics |
 | [SunburstChart](#sunburstchart) | Advanced | analytics |
+| [OrgChart](#orgchart) | Advanced | analytics |
 | [BarRaceChart](#barracechart) | Advanced | analytics |
 | [YouDrawItChart](#youdrawitchart) | Advanced | analytics |
 | [PackedBubbleChart](#packedbubblechart) | Advanced | analytics |
@@ -756,6 +757,43 @@ Example (Bar chart):
 ]
 ```
 
+Example (Bar chart, drill down):
+
+```json
+[
+  {
+    "id": "root",
+    "component": "BarChart",
+    "title": "Q2 revenue by region: 53.4 against a plan of 56.5, a miss of 3.1",
+    "unit": "INR million",
+    "drillEvent": "drill_revenue_miss",
+    "drillHint": "East is 4.4 below its plan of 15.5 while the other regions beat theirs. Click East to see why.",
+    "bars": [
+      {
+        "label": "North",
+        "value": "18.4",
+        "drill": "north"
+      },
+      {
+        "label": "South",
+        "value": "14.3",
+        "drill": "south"
+      },
+      {
+        "label": "East",
+        "value": "11.1",
+        "drill": "east"
+      },
+      {
+        "label": "West",
+        "value": "9.6",
+        "drill": "west"
+      }
+    ]
+  }
+]
+```
+
 ## LineChart
 
 | Property | Required | Type |
@@ -1218,20 +1256,6 @@ Example (Vega-Lite chart):
 | `visualizationId` | yes | string |
 | `template` | yes | "sankey" |
 
-Example (Flourish embed):
-
-```json
-[
-  {
-    "id": "root",
-    "component": "FlourishChart",
-    "title": "Flow (embed)",
-    "visualizationId": "1234567",
-    "template": "sankey"
-  }
-]
-```
-
 ## StoryDeck
 
 | Property | Required | Type |
@@ -1239,178 +1263,6 @@ Example (Flourish embed):
 | `title` | yes | DynamicString |
 | `steps` | yes | ChildList |
 | `mode` | no | "CLICK" or "SCROLL" |
-
-Example (Story, click through):
-
-```json
-[
-  {
-    "id": "root",
-    "component": "StoryDeck",
-    "title": "Revenue story (synthetic)",
-    "mode": "CLICK",
-    "steps": [
-      "step1",
-      "step2"
-    ]
-  },
-  {
-    "id": "step1",
-    "component": "StoryStep",
-    "headline": "Revenue grew every month",
-    "caption": "Six months of synthetic revenue.",
-    "children": [
-      "step1_chart"
-    ]
-  },
-  {
-    "id": "step1_chart",
-    "component": "LineChart",
-    "title": "Revenue by month",
-    "unit": "INR million",
-    "categories": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun"
-    ],
-    "series": [
-      {
-        "name": "Revenue",
-        "points": [
-          "10",
-          "12",
-          "13.5",
-          "15",
-          "16.2",
-          "18"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "step2",
-    "component": "StoryStep",
-    "headline": "North led the mix",
-    "caption": "Share of the last month by unit.",
-    "children": [
-      "step2_chart"
-    ]
-  },
-  {
-    "id": "step2_chart",
-    "component": "DonutChart",
-    "title": "Revenue by unit",
-    "unit": "INR million",
-    "slices": [
-      {
-        "label": "North",
-        "value": "7"
-      },
-      {
-        "label": "South",
-        "value": "5"
-      },
-      {
-        "label": "East",
-        "value": "3.5"
-      },
-      {
-        "label": "West",
-        "value": "2.5"
-      }
-    ]
-  }
-]
-```
-
-Example (Story, scroll):
-
-```json
-[
-  {
-    "id": "root",
-    "component": "StoryDeck",
-    "title": "Revenue story (synthetic)",
-    "mode": "SCROLL",
-    "steps": [
-      "step1",
-      "step2"
-    ]
-  },
-  {
-    "id": "step1",
-    "component": "StoryStep",
-    "headline": "Revenue grew every month",
-    "caption": "Six months of synthetic revenue.",
-    "children": [
-      "step1_chart"
-    ]
-  },
-  {
-    "id": "step1_chart",
-    "component": "LineChart",
-    "title": "Revenue by month",
-    "unit": "INR million",
-    "categories": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun"
-    ],
-    "series": [
-      {
-        "name": "Revenue",
-        "points": [
-          "10",
-          "12",
-          "13.5",
-          "15",
-          "16.2",
-          "18"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "step2",
-    "component": "StoryStep",
-    "headline": "North led the mix",
-    "caption": "Share of the last month by unit.",
-    "children": [
-      "step2_chart"
-    ]
-  },
-  {
-    "id": "step2_chart",
-    "component": "DonutChart",
-    "title": "Revenue by unit",
-    "unit": "INR million",
-    "slices": [
-      {
-        "label": "North",
-        "value": "7"
-      },
-      {
-        "label": "South",
-        "value": "5"
-      },
-      {
-        "label": "East",
-        "value": "3.5"
-      },
-      {
-        "label": "West",
-        "value": "2.5"
-      }
-    ]
-  }
-]
-```
 
 Example (Story, bubbles):
 
@@ -1925,6 +1777,93 @@ Example (Sunburst chart):
         "parent": "hw",
         "label": "Beta",
         "value": "15"
+      }
+    ]
+  }
+]
+```
+
+## OrgChart
+
+| Property | Required | Type |
+| --- | --- | --- |
+| `title` | yes | DynamicString |
+| `people` | yes | DynamicValue |
+
+Example (Org chart):
+
+```json
+[
+  {
+    "id": "root",
+    "component": "OrgChart",
+    "title": "Sales organisation (synthetic): East Enterprise rests on one manager and two account executives",
+    "people": [
+      {
+        "id": "vp",
+        "parent": null,
+        "name": "Anita Rao",
+        "role": "VP Sales"
+      },
+      {
+        "id": "north",
+        "parent": "vp",
+        "name": "Karan Mehta",
+        "role": "Head of North"
+      },
+      {
+        "id": "south",
+        "parent": "vp",
+        "name": "Priya Nair",
+        "role": "Head of South"
+      },
+      {
+        "id": "east",
+        "parent": "vp",
+        "name": "Rohan Iyer",
+        "role": "Head of East"
+      },
+      {
+        "id": "west",
+        "parent": "vp",
+        "name": "Meera Shah",
+        "role": "Head of West"
+      },
+      {
+        "id": "ent",
+        "parent": "east",
+        "name": "Vikram Sen",
+        "role": "Enterprise Manager"
+      },
+      {
+        "id": "mid",
+        "parent": "east",
+        "name": "Isha Bose",
+        "role": "Mid-market Manager"
+      },
+      {
+        "id": "smb",
+        "parent": "east",
+        "name": "Neha Roy",
+        "role": "SMB Manager"
+      },
+      {
+        "id": "ae1",
+        "parent": "ent",
+        "name": "Sana Khan",
+        "role": "Account Executive"
+      },
+      {
+        "id": "ae2",
+        "parent": "ent",
+        "name": "Dev Patel",
+        "role": "Account Executive"
+      },
+      {
+        "id": "ae3",
+        "parent": "mid",
+        "name": "Tarun Das",
+        "role": "Account Executive"
       }
     ]
   }
