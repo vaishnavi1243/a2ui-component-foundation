@@ -33,7 +33,7 @@ Spelling matters: a name that is not in this list is ignored.
 | Lines    | `--border` `--input` `--ring`                                                                                                                                                   |
 | Charts   | `--chart-1` to `--chart-5`: the series colours, in order                                                                                                                        |
 | Shape    | `--radius` (cards), `--radius-sm` `--radius-md` `--radius-lg`, `--radius-control` (buttons and inputs)                                                                          |
-| Type     | `--font-sans` `--font-mono` `--font-weight-medium`. A font only shows if it is installed on the machine; the file cannot load one from the internet.                           |
+| Type     | `--font-sans` `--font-mono` `--font-weight-medium`. A font shows if it is installed on the machine or loaded by an `@font-face` rule in the file.                           |
 
 ## Per-component variables
 

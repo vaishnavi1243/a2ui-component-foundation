@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { ImportCss } from '../playground/theme/ImportCss';
 import { StylesLock } from '../playground/theme/StylesLock';
-import type { ImportedCss } from '../playground/theme/scopedCss';
+import { assertWellFormed, type ImportedCss } from '../playground/theme/scopedCss';
 
 describe('the Import CSS control', () => {
   const imported: ImportedCss = {
@@ -96,5 +96,27 @@ describe('the styles lock', () => {
     );
     await user.click(screen.getByTestId('styles-locked-open'));
     expect(opened).toBe(true);
+  });
+});
+
+describe('structure check', () => {
+  it('accepts well-formed CSS, including braces inside strings and comments', () => {
+    expect(() =>
+      assertWellFormed('a { content: "}"; } /* { */ b { color: red; }', 2),
+    ).not.toThrow();
+    expect(() =>
+      assertWellFormed('a { content: "/*"; }\nb { color: red; } /* ok */', 2),
+    ).not.toThrow();
+  });
+
+  it('names the line of an unclosed block or a stray brace', () => {
+    expect(() => assertWellFormed('a { color: red; }\nb {\n color: blue;\n', 1)).toThrow('line 2');
+    expect(() => assertWellFormed('a { color: red; }\n}\n', 1)).toThrow('line 2');
+  });
+
+  it('rejects an empty file, a file with no rules and a file with unreadable rules', () => {
+    expect(() => assertWellFormed('  ', 0)).toThrow('empty');
+    expect(() => assertWellFormed('/* nothing */', 0)).toThrow('No CSS rules');
+    expect(() => assertWellFormed('a { color: red; } !!! { color: blue; }', 1)).toThrow('1 of 2');
   });
 });

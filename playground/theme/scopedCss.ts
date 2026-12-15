@@ -45,16 +45,17 @@ const unquote = (family: string) => family.trim().replace(/^["']|["']$/g, '');
 
 /** Removes comments and string contents, keeping line breaks so positions still map to lines. */
 const blankedOut = (text: string): string =>
-  text
-    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) => m.replace(/[^\n]/g, ' '));
+  // One pass, so a "/*" inside a string is not a comment and a quote inside a comment is not a string.
+  text.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (m) =>
+    m.replace(/[^\n]/g, ' '),
+  );
 
 /**
  * Throws a readable error when the text is not a well-formed stylesheet. The browser's own parser silently drops
  * what it cannot read, so this checks the structure first: braces must balance, there must be at least one rule,
  * and every top-level block must have been understood as a rule.
  */
-const assertWellFormed = (text: string, parsedRules: number): void => {
+export const assertWellFormed = (text: string, parsedRules: number): void => {
   if (text.trim() === '') throw new Error('The file is empty.');
   const clean = blankedOut(text);
   const lineOf = (index: number) => clean.slice(0, index).split('\n').length;
@@ -93,7 +94,11 @@ export const scopeImportedCss = (
   const warnings: string[] = [];
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(text);
-  assertWellFormed(text, sheet.cssRules.length);
+  // Statement at-rules (`@layer a, b;`, `@namespace`) have no block, so they must not offset a dropped rule.
+  const blockRules = Array.from(sheet.cssRules).filter(
+    (rule) => !rule.cssText.trimEnd().endsWith(';'),
+  );
+  assertWellFormed(text, blockRules.length);
   const renames = new Map<string, string>();
   const hoisted: string[] = [];
   for (const rule of Array.from(sheet.cssRules)) {

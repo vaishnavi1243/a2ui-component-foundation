@@ -303,6 +303,7 @@ export const App = () => {
                           data-testid="playground-surface"
                         >
                           <ComponentScope
+                            restateInherited={importedCss !== null}
                             config={editor.config}
                             componentKey={
                               scope === OverrideScope.Preview ? styleKeyFor(component) : null
