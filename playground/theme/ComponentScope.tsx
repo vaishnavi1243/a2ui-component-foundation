@@ -10,10 +10,13 @@ import { SCOPE_ATTRIBUTE } from './scopedCss';
 export const ComponentScope = ({
   config,
   componentKey,
+  restateInherited = false,
   children,
 }: {
   config: ThemeConfig;
   componentKey: string | null;
+  /** Restate the inherited text colour and font here, so tokens an imported stylesheet sets reach the text. */
+  restateInherited?: boolean;
   children: ReactNode;
 }) => {
   const element = useRef<HTMLDivElement>(null);
@@ -31,7 +34,19 @@ export const ComponentScope = ({
     };
   }, [config, componentKey]);
   return (
-    <div ref={element} data-testid="component-scope-root" {...{ [SCOPE_ATTRIBUTE]: '' }}>
+    <div
+      ref={element}
+      data-testid="component-scope-root"
+      // Text inherits its colour and font from the nearest ancestor that sets them, so an imported stylesheet's
+      // tokens only reach it if they are restated here. Only while one is applied: otherwise the theme's own
+      // typography (set on the provider) must stay in charge.
+      style={
+        restateInherited
+          ? { color: 'var(--foreground)', fontFamily: 'var(--font-sans, var(--font-family-sans))' }
+          : undefined
+      }
+      {...{ [SCOPE_ATTRIBUTE]: '' }}
+    >
       {children}
     </div>
   );

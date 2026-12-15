@@ -16,13 +16,10 @@ import { PropsTable } from './PropsTable';
 import { Tabs } from './Tabs';
 import { ComponentPanel, OverrideScope } from './theme/ComponentPanel';
 import { ComponentScope } from './theme/ComponentScope';
-import {
-  customRulesToCss,
-  scopeSupported,
-  type CustomRule,
-  type ImportedCss,
-} from './theme/scopedCss';
+import { scopeSupported, type ImportedCss } from './theme/scopedCss';
 import { useAdoptedSheet } from './theme/useAdoptedSheet';
+import { ImportCss } from './theme/ImportCss';
+import { StylesLock } from './theme/StylesLock';
 import { Gallery } from './theme/Gallery';
 import { ThemePanel } from './theme/ThemePanel';
 import { useThemeConfig } from './theme/useThemeConfig';
@@ -62,6 +59,7 @@ enum View {
 enum PanelTab {
   Global = 'global',
   Component = 'component',
+  Css = 'css',
 }
 const VIEWS = [
   { id: View.Components, label: 'Components' },
@@ -70,6 +68,7 @@ const VIEWS = [
 const PANEL_TABS = [
   { id: PanelTab.Global, label: 'Global theme' },
   { id: PanelTab.Component, label: 'Component' },
+  { id: PanelTab.Css, label: 'Import CSS' },
 ] as const;
 const prefersDark = (): boolean =>
   typeof window.matchMedia === 'function' &&
@@ -84,8 +83,7 @@ export const App = () => {
   const [panelTab, setPanelTab] = useState<PanelTab>(PanelTab.Global);
   const [scope, setScope] = useState<OverrideScope>(OverrideScope.Preview);
   const [tab, setTab] = useState<string>('preview');
-  // Free-form styling for the preview: custom rows per component page, and one imported stylesheet for every page.
-  const [customRules, setCustomRules] = useState<Record<string, CustomRule[]>>({});
+  // One imported stylesheet, applied to the preview on every component page.
   const [importedCss, setImportedCss] = useState<ImportedCss | null>(null);
   const sample = SAMPLES[selected] ?? SAMPLES[0];
   const [text, setText] = useState(() => pretty(sample?.components ?? []));
@@ -134,10 +132,8 @@ export const App = () => {
     setText(previous);
   };
   const component = sample?.component ?? '';
-  const rulesHere = useMemo(() => customRules[component] ?? [], [customRules, component]);
   const supported = scopeSupported();
   useAdoptedSheet(supported ? (importedCss?.css ?? null) : null);
-  useAdoptedSheet(supported ? customRulesToCss(rulesHere) || null : null);
 
   return (
     <div
@@ -307,6 +303,7 @@ export const App = () => {
                           data-testid="playground-surface"
                         >
                           <ComponentScope
+                            restateInherited={importedCss !== null}
                             config={editor.config}
                             componentKey={
                               scope === OverrideScope.Preview ? styleKeyFor(component) : null
@@ -370,25 +367,25 @@ export const App = () => {
               active={panelTab}
               onChange={(id) => setPanelTab(id as PanelTab)}
               testId="theme-panel-tabs"
+              compact
             />
-            {panelTab === PanelTab.Global ? (
-              <ThemePanel
-                editor={editor}
-                resolved={resolved}
-                importedCss={importedCss}
-                onImportedCssChange={setImportedCss}
-              />
+            {panelTab === PanelTab.Css ? (
+              <div className="py-3">
+                <ImportCss imported={importedCss} onChange={setImportedCss} />
+              </div>
             ) : (
-              <ComponentPanel
-                editor={editor}
-                component={view === View.Components ? component : null}
-                scope={scope}
-                onScopeChange={setScope}
-                customRules={rulesHere}
-                onCustomRulesChange={(rules) =>
-                  setCustomRules((previous) => ({ ...previous, [component]: rules }))
-                }
-              />
+              <StylesLock imported={importedCss} onOpenImport={() => setPanelTab(PanelTab.Css)}>
+                {panelTab === PanelTab.Global ? (
+                  <ThemePanel editor={editor} resolved={resolved} />
+                ) : (
+                  <ComponentPanel
+                    editor={editor}
+                    component={view === View.Components ? component : null}
+                    scope={scope}
+                    onScopeChange={setScope}
+                  />
+                )}
+              </StylesLock>
             )}
           </aside>
         ) : null}

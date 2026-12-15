@@ -740,11 +740,7 @@
           "description": "A value that can be a literal, a path, or a function call returning any type."
         }
       },
-      "required": [
-        "component",
-        "title",
-        "people"
-      ],
+      "required": ["component", "title", "people"],
       "unevaluatedProperties": false
     },
     "BarRaceChart": {
@@ -2302,18 +2298,11 @@
         "kind": "custom",
         "source": "developer",
         "category": "charts",
-        "tags": [
-          "chart",
-          "org",
-          "hierarchy",
-          "people"
-        ],
+        "tags": ["chart", "org", "hierarchy", "people"],
         "version": "1.9.0",
         "renderer": {
           "renderer_id": "arka.analytics.OrgChart",
-          "frameworks": [
-            "react"
-          ],
+          "frameworks": ["react"],
           "min_renderer_version": null
         },
         "examples": [
