@@ -83,7 +83,7 @@ export const storyNavStyles = cn('flex flex-wrap items-center gap-3');
 export const storyIndicatorStyles = cn('text-sm text-muted-foreground tabular-nums');
 // The stepper: one numbered, titled tab per step, the current one underlined and filled.
 export const storyProgressStyles = cn(
-  'flex basis-full flex-wrap items-stretch gap-x-1 gap-y-1 border-b border-border',
+  'm-0 flex basis-full list-none flex-wrap items-stretch gap-x-1 gap-y-1 border-b border-border p-0',
 );
 export const storyProgressItemStyles = cn(
   '[font-family:inherit] group -mb-px flex min-h-11 items-center gap-2 border-b-2 border-transparent px-3 text-left text-sm text-muted-foreground',

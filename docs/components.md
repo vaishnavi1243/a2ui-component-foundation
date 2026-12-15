@@ -1412,6 +1412,159 @@ Example (Story, scroll):
 ]
 ```
 
+Example (Story, bubbles):
+
+```json
+[
+  {
+    "id": "root",
+    "component": "StoryDeck",
+    "title": "Where the revenue comes from (synthetic)",
+    "mode": "CLICK",
+    "steps": [
+      "b1",
+      "b2",
+      "b3"
+    ]
+  },
+  {
+    "id": "b1",
+    "component": "StoryStep",
+    "headline": "Four customers carry the book",
+    "caption": "Every bubble is a customer, sized by revenue. Acme is the biggest by a clear margin.",
+    "notes": [
+      {
+        "label": "Why it matters",
+        "text": "One customer is more than a third of the total."
+      }
+    ],
+    "children": [
+      "b1_chart"
+    ]
+  },
+  {
+    "id": "b1_chart",
+    "component": "PackedBubbleChart",
+    "title": "Customers by revenue",
+    "unit": "INR million",
+    "layout": "packed",
+    "sizeLabel": "Revenue",
+    "groupLabel": "Customer",
+    "valueLabel": "Revenue",
+    "points": [
+      {
+        "label": "Acme",
+        "size": "8",
+        "group": "Acme",
+        "value": "8"
+      },
+      {
+        "label": "Bolt",
+        "size": "5",
+        "group": "Bolt",
+        "value": "5"
+      },
+      {
+        "label": "Crest",
+        "size": "6",
+        "group": "Crest",
+        "value": "6"
+      },
+      {
+        "label": "Dune",
+        "size": "3",
+        "group": "Dune",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "b2",
+    "component": "StoryStep",
+    "headline": "The North is built on two customers",
+    "caption": "The same bubbles, now grouped by region. Click a bubble to follow one customer.",
+    "notes": [
+      {
+        "label": "Why it matters",
+        "text": "Losing either North customer removes most of the region."
+      }
+    ],
+    "children": [
+      "b2_chart"
+    ]
+  },
+  {
+    "id": "b2_chart",
+    "component": "PackedBubbleChart",
+    "title": "Customers by region",
+    "unit": "INR million",
+    "layout": "grouped",
+    "sizeLabel": "Revenue",
+    "groupLabel": "Region",
+    "valueLabel": "Revenue",
+    "points": [
+      {
+        "label": "Acme",
+        "size": "8",
+        "group": "North",
+        "value": "8"
+      },
+      {
+        "label": "Bolt",
+        "size": "5",
+        "group": "North",
+        "value": "5"
+      },
+      {
+        "label": "Crest",
+        "size": "6",
+        "group": "South",
+        "value": "6"
+      },
+      {
+        "label": "Dune",
+        "size": "3",
+        "group": "South",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "b3",
+    "component": "StoryStep",
+    "headline": "Ranked, the gap is plain",
+    "caption": "The same figures as bars, so the order can be read exactly.",
+    "children": [
+      "b3_chart"
+    ]
+  },
+  {
+    "id": "b3_chart",
+    "component": "BarChart",
+    "title": "Revenue by customer",
+    "unit": "INR million",
+    "bars": [
+      {
+        "label": "Acme",
+        "value": "8"
+      },
+      {
+        "label": "Crest",
+        "value": "6"
+      },
+      {
+        "label": "Bolt",
+        "value": "5"
+      },
+      {
+        "label": "Dune",
+        "value": "3"
+      }
+    ]
+  }
+]
+```
+
 ## StoryStep
 
 | Property | Required | Type |
