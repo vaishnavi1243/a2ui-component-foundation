@@ -52,6 +52,8 @@
   /* ---------- 5. FEEDBACK / STATUS COLORS ---------- */
   --destructive:            #B42318;  /* QAD signal red — risk/danger */
   --destructive-foreground: #FFFFFF;
+  --danger:                #B42318;  /* read by the a2ui components (error notice, danger button) */
+  --danger-foreground:     #FFFFFF;
 
   --success:                #5C5FD1;  /* success */
   --success-foreground:     #FFFFFF;

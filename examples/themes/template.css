@@ -1,0 +1,86 @@
+/* ============================================================
+   A2UI playground: stylesheet template
+   Import it in the playground: Theme panel > Import CSS.
+   Every value below is a placeholder: change the colours, keep the names.
+   Names that are not listed here are ignored, so spelling matters.
+   ============================================================ */
+
+:root {
+  /* ---------- Surfaces and text ---------- */
+  --background: #f7f7f8; /* page canvas */
+  --foreground: #17171c; /* default text */
+  --card: #ffffff; /* cards, panels */
+  --card-foreground: #17171c;
+  --popover: #ffffff; /* menus, dialogs */
+  --popover-foreground: #17171c;
+  --muted: #fafafa; /* quiet backgrounds */
+  --muted-foreground: #71717a; /* secondary text */
+
+  /* ---------- Actions ---------- */
+  --primary: #5c5fd1; /* main button, selected state */
+  --primary-foreground: #ffffff; /* text on primary */
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --accent: #f0f0fc; /* hover surface */
+  --accent-foreground: #40439d;
+
+  /* ---------- Feedback (Notice, deltas, badges) ---------- */
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --warning: #a56612;
+  --warning-foreground: #17171c;
+  --danger: #b42318; /* the components read --danger, not --destructive */
+  --danger-foreground: #ffffff;
+  --info: #0369a1;
+  --info-foreground: #ffffff;
+
+  /* ---------- Lines and focus ---------- */
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #5c5fd1;
+
+  /* ---------- Chart series colours, in order ---------- */
+  --chart-1: #5c5fd1;
+  --chart-2: #6b7280;
+  --chart-3: #aeb0f2;
+  --chart-4: #a56612;
+  --chart-5: #c2413b;
+
+  /* ---------- Shape ---------- */
+  --radius: 4px; /* cards and containers */
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-control: 4px; /* buttons and inputs */
+
+  /* ---------- Type ---------- */
+  --font-sans: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-weight-medium: 500;
+}
+
+/* ============================================================
+   Optional: per-component adjustments. Delete what you do not need.
+   Each variable changes one component only.
+   ============================================================ */
+:root {
+  /* --a2ui-button-radius: 4px; */
+  /* --a2ui-button-height: 36px; */
+  /* --a2ui-button-padding-x: 16px; */
+  /* --a2ui-card-radius: 4px; */
+  /* --a2ui-card-padding: 24px; */
+  /* --a2ui-card-border-color: #e4e4e7; */
+  /* --a2ui-card-background: #ffffff; */
+  /* --a2ui-input-radius: 4px; */
+  /* --a2ui-input-border-color: #e4e4e7; */
+  /* --a2ui-kpi-card-radius: 4px; */
+  /* --a2ui-kpi-card-value-size: 2rem; */
+  /* --a2ui-data-table-header-background: #fafafa; */
+  /* --a2ui-data-table-divider-color: #e4e4e7; */
+  /* --a2ui-bar-chart-color1: #5c5fd1; */
+}
+
+/* ============================================================
+   Optional: ordinary rules. They apply to the preview only.
+   ============================================================ */
+/* button { letter-spacing: 0.01em; } */
